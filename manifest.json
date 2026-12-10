@@ -1,0 +1,48 @@
+{
+  "id": "./",
+  "name": "KantaTuga",
+  "short_name": "KantaTuga",
+  "description": "Catálogo de músicas e pedidos KantaTuga",
+  "lang": "pt-PT",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "background_color": "#f8fafc",
+  "theme_color": "#7c3aed",
+  "categories": [
+    "entertainment",
+    "music",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./pwa-192x192.png?v=13",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png?v=13",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catálogo de Músicas",
+      "short_name": "Catálogo",
+      "url": "./",
+      "icons": [
+        {
+          "src": "./pwa-192x192.png?v=13",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
