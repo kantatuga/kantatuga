@@ -1,0 +1,87 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Pede uma música para cantar num evento KantaTuga."><title>KantaTuga · Pedir música</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MEEbJw/mCto3g3qt8cUqhl3X413/J6W8rgKC+h6j5ng=' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'sha256-oJrdD9DByJP7GjmMMfMXJuEnNPg1X7KrQbMhg2sG+WY='; connect-src https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebasedatabase.app; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171421;color:#f6f2ff;font:16px/1.5 system-ui}main{width:min(100%,36rem);padding:1rem;margin:5vh auto}header,form,#estado,footer{margin:0;padding:1rem;border:1px solid #554467;background:#271e35}header{border-top:4px solid #be9bff}header span{font-size:.875rem;letter-spacing:.14em}h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;margin:.25rem 0}label{display:block;margin-bottom:1rem}input,select,button{display:block;font:inherit;width:100%;margin-top:.25rem;border-radius:0;border:1px solid #b098c4;padding:.6rem}button{background:#c59fff;color:#22142f;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}footer{font-size:.875rem}#resposta:empty{display:none}:focus-visible{outline:2px solid #e6d0ff;outline-offset:3px}
+
+</style>
+<main><header><span>KANTATUGA</span><h1>Pedir uma música</h1></header>
+<p id="estado" role="status">A verificar se os pedidos estão abertos…</p>
+<form id="pedido" hidden><label>Procurar por música ou artista<input id="procurar" type="search" autocomplete="off"></label>
+<label>Música<select id="tema" required></select></label>
+<label>Nome ou alcunha para a chamada<input id="nome" required maxlength="50" autocomplete="off"></label>
+<p>O teu nome é enviado ao operador para te chamar ao palco.</p>
+<button id="enviar" disabled>Enviar pedido</button></form>
+<p id="resposta" role="status" aria-live="polite"></p>
+<footer>© 2026 KantaTuga</footer></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,browserSessionPersistence,setPersistence,signInAnonymously} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getDatabase,ref,onValue,get,set,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+const firebaseConfig = {
+  "apiKey": "AIzaSyAt8oFOg33l6CHsgUJPpkMTb_Ff44ISD30",
+  "authDomain": "kantatuga-producao.firebaseapp.com",
+  "databaseURL": "https://kantatuga-producao-default-rtdb.europe-west1.firebasedatabase.app",
+  "projectId": "kantatuga-producao",
+  "appId": "1:722057773516:web:db31fb04a33741b24b5d69"
+};
+
+const app=initializeApp(firebaseConfig), db=getDatabase(app), auth=getAuth(app);
+const node=id=>document.getElementById(id), at=path=>ref(db,'kt-v1/kantatuga/'+path);
+const say=(id,s)=>{if(node(id).textContent!==s)node(id).textContent=s;};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let state,catalog=[],catalogLoaded=false,loading=false,sending=false,waitUntil=0,connected=false;
+const valid=()=>connected&&state?.aberto===true&&state.ate>Date.now();
+const update=()=>{
+ node('pedido').hidden=!valid()||!catalog.length;
+ node('enviar').disabled=!valid()||!node('tema').value||sending||Date.now()<waitUntil;
+ say('estado',!connected?'A ligar ao KantaTuga…':!valid()?'Pedidos fechados.':!catalogLoaded?'A carregar o catálogo…':catalog.length?'Pedidos abertos.':'O catálogo ainda não foi publicado.');
+ if(valid()&&!catalogLoaded&&!loading){
+  loading=true;
+  get(at('catalogo')).then(s=>{
+   catalog=Object.entries(s.val()||{}).filter(([id])=>id!=='verificacao1').map(([id,t])=>({id,...t,key:norm(t.titulo+' '+t.artista)}));
+   catalog.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-PT'));
+   catalogLoaded=true;draw();
+  }).catch(()=>{say('resposta','Não foi possível carregar o catálogo. Tenta novamente mais tarde.');catalogLoaded=true;}).finally(()=>{loading=false;});
+ }
+};
+function draw(){
+ const old=node('tema').value,q=norm(node('procurar').value.trim());
+ const items=catalog.filter(t=>t.key.includes(q)).slice(0,120);
+ node('tema').replaceChildren(new Option(items.length?'Escolhe uma música':'Sem resultados',''));
+ for(const t of items)node('tema').add(new Option(t.titulo+' · '+t.artista,t.id));
+ if(items.some(t=>t.id===old))node('tema').value=old;
+ update();
+}
+node('procurar').addEventListener('input',draw);
+node('tema').addEventListener('change',update);
+onValue(ref(db,'.info/connected'),s=>{connected=s.val()===true;update();});
+onValue(at('estado'),s=>{const next=s.val();if(next?.evento!==state?.evento){catalogLoaded=false;catalog=[];}state=next;update();},()=>{connected=false;say('resposta','Não foi possível verificar os pedidos.');update();});
+setInterval(update,1000);
+const delay=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+async function awaitReceipt(event,uid,id){
+ const read=at('recibo/'+event+'/'+uid);
+ for(let i=0;i<15;i++){
+  const result=(await get(read)).val();
+  if(result?.id===id)return result.estado;
+  await delay(800);
+ }
+}
+node('pedido').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const tema=node('tema').value,nome=node('nome').value.trim(),evento=state?.evento;
+ if(!valid()||sending||!tema||!nome)return;
+ sending=true;update();say('resposta','A enviar o pedido…');
+ try{
+  await setPersistence(auth,browserSessionPersistence).catch(()=>{});
+  await auth.authStateReady();
+  const user=auth.currentUser?.isAnonymous?auth.currentUser:(await signInAnonymously(auth)).user;
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  await set(at('entrada/'+evento+'/'+user.uid),{nome,tema,id,criado:serverTimestamp()});
+  waitUntil=Date.now()+10000;
+  const result=await awaitReceipt(evento,user.uid,id);
+  say('resposta',result==='aceite'?'Pedido recebido pelo Palco Principal.':result==='aprovar'?'Pedido recebido. Aguarda aprovação.':result==='recusado'?'O pedido não entrou na fila.':'Ainda sem confirmação. Não repitas o pedido; confirma com o operador.');
+ }catch{say('resposta','Não foi possível enviar. Verifica se os pedidos estão abertos ou se já tens um pedido pendente.');}
+ finally{sending=false;update();}
+});
+
+</script></html>
