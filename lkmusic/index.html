@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt" translate="no">
+  <head>
+    <base href="/kantatuga/">
+    <script>window.__KANTATUGA_CLIENTE_CAMINHO__='lkmusic';</script>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico?v=13" />
+    <link rel="icon" type="image/png" href="./pwa-192x192.png?v=13" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7c3aed" />
+    <link rel="manifest" crossorigin="use-credentials" href="./manifest.json?v=13" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=13" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Karaoke" />
+    <meta name="application-name" content="KantaTuga" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>KantaTuga</title>
+    <meta name="description" content="Catálogo de KantaTuga · Pedidos ao vivo por QR Code" />
+    <meta property="og:title" content="KantaTuga" />
+    <meta property="og:description" content="Catálogo de KantaTuga · Pedidos ao vivo por QR Code" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./assets/aistudio/KantaTuga_transparent.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        window.__ANIMASOM_STATIC_HOST__ = true;
+        window.__KANTATUGA_CATALOGO_PUBLICADO__ = true;
+        window.__ANIMASOM_FIREBASE_DISABLED__ = true;
+        window.__pwaDeferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__pwaDeferredPrompt = e;
+          window.dispatchEvent(new CustomEvent('pwa-install-available'));
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__pwaDeferredPrompt = null;
+          window.dispatchEvent(new CustomEvent('pwa-app-installed'));
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-B3mVR8le.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/ui-react-Besd9cb8.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-firestore-BhloDe1Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-auth-Q75Gg9Mh.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-database-Dy7c_DE7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B4vA5iPg.css">
+  </head>
+  <body class="bg-[#f8fafc] text-slate-900 antialiased selection:bg-violet-600 selection:text-white">
+    <div id="root"><main id="kt-loading" style="max-width:38rem;margin:10vh auto;padding:1rem;font:16px/1.5 system-ui;color:#281a3c">
+      <h1>KantaTuga</h1><p id="kt-loading-message">A carregar a página e o catálogo…</p>
+      <noscript>Ativa o JavaScript para consultar o catálogo.</noscript>
+    </main></div>
+    <script>
+      (function () {
+        function fallback(message) {
+          var node = document.getElementById('kt-loading-message');
+          if (node) node.textContent = message;
+        }
+        window.addEventListener('error', function (e) {
+          if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName || '')) {
+            fallback('Não foi possível carregar todos os ficheiros. Atualiza a página e confirma se continuas com sessão iniciada.');
+          } else if (e.target === window) {
+            fallback('O Brave não conseguiu iniciar a página. Atualiza e, se persistir, envia uma captura deste ecrã.');
+          }
+        }, true);
+        window.setTimeout(function () {
+          fallback('A página continua a carregar. Se ficar assim, atualiza-a no Brave.');
+        }, 12000);
+      })();
+    </script>
+  </body>
+</html>
