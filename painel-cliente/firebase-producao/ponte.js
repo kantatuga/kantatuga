@@ -1,3 +1,5 @@
+import {installCustomerContent} from './editor-conteudos.js';
+import {installSupport} from './mensagens.js';
 import {installApprovedSongs} from './aprovadas.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,browserSessionPersistence,setPersistence,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -12,6 +14,9 @@ const showStage=show=>{
 };
 const authNotice=s=>{entryNotice.textContent=s;};
 const app=initializeApp(firebaseConfig,'kantatuga-operador'), auth=getAuth(app), db=getDatabase(app);
+const editor=installCustomerContent({db,auth,slug:ktTenantSlug});
+const support=installSupport({db,auth,element:getEl('kt-operador-support'),author:'cliente'});
+const routeSupport=()=>{if(ready&&location.hash==='#suporte')support.open(ktTenantSlug);else support.close();};
 const at=p=>ref(db,(ktTenantRaw===null?'kt-v1/kantatuga':'kt-clientes-v1/'+(ktTenantSlug||'invalido'))+'/'+p);
 const loginPath=id=>ref(db,'kt-clientes-login-v1/'+ktTenantSlug+'/'+id);
 const activation=ktActivationHash.match(/^#ativar=([a-f0-9]{64})\.([a-f0-9]{32})$/);
@@ -61,6 +66,7 @@ async function restore(){
   if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
   if(!armed)setMarker('');
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
+  getEl('kt-operador-support-nav').hidden=false;editor.open();routeSupport();
   if(location.hash==='#clientes')location.hash='#inicio';
   getEl('kt-fb-ficticio').hidden=ktTenantRaw!==null||Object.keys(catalog).length>0;
   status(armed?'Ligação restabelecida. A retomar os pedidos.':'Ligação estabelecida.');
@@ -164,7 +170,7 @@ async function leave(fromMenu=false){
    if(dbOnline)await Promise.race([set(at('estado'),{evento:current,aberto:false,ate:0}).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3000))]);
   }
 
-  await signOut(auth);ready=false;armed=false;lastGate='';setMarker('');
+  await signOut(auth);editor.close();support.close();ready=false;armed=false;lastGate='';setMarker('');
   action.hidden=true;form.hidden=false;catForm.hidden=true;getEl('kt-fb-ficticio').hidden=true;
   showStage(false);form.reset();form.elements.password.type='password';
   form.elements.password.autocomplete='current-password';form.elements.password.removeAttribute('minlength');
@@ -261,8 +267,8 @@ setInterval(()=>{
  if(!ready&&dbOnline&&auth.currentUser)restore();
  else sync();
 },2000);
-window.addEventListener('hashchange',()=>{if(location.hash==='#clientes')location.hash='#inicio';});
-auth.onAuthStateChanged(u=>{if(!u&&ready){ready=false;armed=false;ktAutoAssign('');setMarker('');showStage(false);}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#clientes')location.hash='#inicio';routeSupport();});
+auth.onAuthStateChanged(u=>{if(!u&&ready){editor.close();support.close();ready=false;armed=false;ktAutoAssign('');setMarker('');showStage(false);}});
 document.addEventListener('kt-session-update',sync);
 window.addEventListener('focus',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
