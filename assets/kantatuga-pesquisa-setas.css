@@ -1,0 +1,5 @@
+#pesquisa button[aria-label^="Deslizar"]:disabled {
+  opacity: .48;
+  cursor: default;
+  color: var(--app-body-text);
+}
