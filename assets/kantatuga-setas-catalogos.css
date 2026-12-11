@@ -1,0 +1,26 @@
+[data-kt-catalog-scroll] {
+  position:fixed;
+  z-index:30;
+  inset-inline-end:max(8px,calc((100vw - 1040px) / 2 + 8px));
+  inset-block-end:calc(12px + env(safe-area-inset-bottom,0px));
+  display:grid;
+  gap:0;
+  border:1px solid var(--app-card-border);
+  background:var(--app-card-bg);
+  box-shadow:0 2px 8px #0f172a18;
+}
+[data-kt-catalog-scroll] > button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:0;
+  background:var(--app-soft-bg);
+  color:var(--app-heading-color);
+  cursor:pointer;
+}
+[data-kt-catalog-scroll] > button + button {border-block-start:1px solid var(--app-card-border)}
+[data-kt-catalog-scroll] > button:disabled {opacity:.48;cursor:default}
+[data-kt-catalog-scroll] > button:focus-visible {outline:2px solid var(--app-accent);outline-offset:-3px}
+#catalogo button[aria-label="Voltar ao topo"] {display:none}
