@@ -4778,19 +4778,9 @@ var qrcode = function() {
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const norm=s=>s.toLocaleLowerCase("pt-PT").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
-const seed=[["Sofia Almeida","Como Uma Onda","Mariza",216],["Carlos Ferreira","Vida Louca","Xutos & Pontapés",226],["Ana Sousa","Believer","Imagine Dragons",205],["Carlos Silva","Perfect","Ed Sheeran",263],["Marta Ferreira","Count On Me","Bruno Mars",197]];
-let rows=seed.map(([person,song,artist,length],i)=>({id:i+1,person,song,artist,length}));
+let rows=[];
 let currentId=null, offset=0, paused=true, enteredAt=Date.now(), startedAt=Date.now(), history=[], dialogMode="";
-const people=new Map(seed.map(([name])=>[norm(name),{name}]));
-const peopleRequested=new Map();
-function peopleCountRequest(eventId,person){
- if(!eventId)return;
- const key=norm(person);
- if(!people.has(key))people.set(key,{name:person});
- if(!peopleRequested.has(eventId))peopleRequested.set(eventId,new Map());
- const counts=peopleRequested.get(eventId);
- counts.set(key,(counts.get(key)||0)+1);
-}
+const people=new Map();
 let audioId=null, audioUrl=null, audioError="", audio=$("audio");
 const fmt=(n,clock=false)=>{n=Math.max(0,Math.floor(n));const z=x=>String(x).padStart(2,"0");return(clock?z(Math.floor(n/3600))+":":"")+z(Math.floor(n/60)%60)+":"+z(n%60);};
 const current=()=>rows.find(r=>r.id===currentId);
@@ -4830,13 +4820,21 @@ $("processed").textContent=history.length;queueDetail();evRecordStage();stageCue
 const peoplePageSize=5;
 let peoplePage=0;
 function renderPeople(){
- const all=[...people.values()].filter(p=>norm(p.name).includes(norm($("query").value)));
+ const event=evActive(),eventId=event?.id,counts=new Map();
+ // Derive the total from actual requests, so remove, undo and clear cannot drift.
+ for(const request of [...rows,...rqWaiting(eventId),...histState.live.filter(r=>!event?.ended&&r.eventId===eventId)]){
+  const key=norm(request.person);
+  if(!people.has(key))people.set(key,{name:request.person});
+  counts.set(key,(counts.get(key)||0)+1);
+ }
+ const active=[...people.entries()].filter(([key])=>counts.has(key)).map(([,person])=>person);
+ const query=norm($("query").value);
+ const all=active.filter(p=>norm(p.name).includes(query));
  const pages=Math.max(1,Math.ceil(all.length/peoplePageSize));
  peoplePage=Math.max(0,Math.min(peoplePage,pages-1));
  const list=all.slice(peoplePage*peoplePageSize,(peoplePage+1)*peoplePageSize);
- const counts=peopleRequested.get(evActive()?.id);
  const songsRequested=person=>{
-  const count=counts?.get(norm(person))||0;
+  const count=counts.get(norm(person))||0;
   return count+(count===1?" música":" músicas");
  };
  $("people-pager").hidden=pages===1;
@@ -4844,7 +4842,7 @@ function renderPeople(){
  $("people-next").setAttribute("aria-disabled",String(peoplePage===pages-1));
  const summary=pages>1?"Página "+(peoplePage+1)+" de "+pages:"";
  if($("people-page-status").textContent!==summary)$("people-page-status").textContent=summary;
-$("people-caption").textContent="Participantes";$("people-count").textContent=people.size;$("count-people").textContent=people.size;$("people").innerHTML=list.length?list.map(p=>'<li><span class="person"><span class="avatar" aria-hidden="true"><svg class="person-avatar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1.6a5.4 5.4 0 0 1 5.4-5.4h2.2a5.4 5.4 0 0 1 5.4 5.4V20"/></svg></span><span class="person-label">'+esc(p.name)+'</span><span class="person-songs" title="Total de músicas pedidas neste evento">'+songsRequested(p.name)+'</span></span></li>').join(""):'<li>Sem resultados.</li>';}
+$("people-caption").textContent="Participantes";$("people-count").textContent=active.length;$("count-people").textContent=active.length;$("people").innerHTML=list.length?list.map(p=>'<li><span class="person"><span class="avatar" aria-hidden="true"><svg class="person-avatar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20v-1.6a5.4 5.4 0 0 1 5.4-5.4h2.2a5.4 5.4 0 0 1 5.4 5.4V20"/></svg></span><span class="person-label">'+esc(p.name)+'</span><span class="person-songs" title="Total de músicas pedidas neste evento">'+songsRequested(p.name)+'</span></span></li>').join(""):(active.length?'<li>Sem resultados.</li>':'<li>Sem participantes.</li>');}
 function tick(){const d=duration(),t=Math.min(d,elapsed());if(current()&&audioId===null&&d>0&&t>=d){finish();return;}if($("progress")){$("progress").max=d||1;$("progress").value=t;const secondsLeft=Math.max(0,Math.ceil(d-t));
  $("remaining").textContent=fmt(secondsLeft);
  $("total").textContent=fmt(d);
@@ -4855,7 +4853,7 @@ function tick(){const d=duration(),t=Math.min(d,elapsed());if(current()&&audioId
  }}$("session").textContent=fmt((Date.now()-enteredAt)/1000,true);}
 function dialog(mode){dialogMode=mode;const c=$("dialog-content");const title={espera:"Fila de espera",historico:"Histórico",estatisticas:"Estatísticas da sessão",definicoes:"Definições da demonstração"}[mode];$("dialog-title").textContent=title;
 if(mode==="espera"||mode==="historico"){const list=mode==="espera"?rows.filter(r=>r.id!==currentId):history;c.innerHTML=list.length?'<ul>'+list.map(r=>'<li>'+esc(r.person)+" · "+esc(r.song)+(r.result?" · "+esc(r.result):"")+"</li>").join("")+"</ul>":"<p>Não há registos.</p>";}
-else if(mode==="estatisticas"){c.innerHTML="<p>"+people.size+" participantes · "+rows.length+" pedidos na fila · "+history.length+" processados.</p>";}
+else if(mode==="estatisticas"){c.innerHTML="<p>"+Number($("people-count").textContent)+" participantes · "+rows.length+" pedidos na fila · "+history.length+" processados.</p>";}
 else {c.innerHTML='<p>O áudio opcional começa ao escolher o ficheiro, se o navegador o permitir. O ficheiro fica neste dispositivo.</p><label>Áudio da atuação atual <input type="file" id="local-audio" accept="audio/*" '+(!current()?"disabled":"")+'></label><p id="audio-msg" role="status">'+esc(audioError)+'</p>'; }
 if(!$("dialog").open)$("dialog").showModal();}
 document.addEventListener("click",event=>{const b=event.target.closest("[data-dialog]");if(b)dialog(b.dataset.dialog);});
@@ -5505,7 +5503,7 @@ function rqApprovalPaint(eventId){
     if(current.id!==eventId||evActive()?.id!==eventId||!pending.includes(request)){rqApprovalPaint(current.id);return;}
     rqApprovals.set(eventId,pending.filter(r=>r!==request));rqApprovalPaint(eventId);
     if(accept){rqQueue(request);message("Pedido aprovado e acrescentado ao fim da fila.");}
-    else message("Pedido recusado.");
+    else {renderPeople();message("Pedido recusado.");}
     (list.querySelector("button")||$("rq-open")).focus({preventScroll:true});
    });
    buttons.append(b);
@@ -5536,7 +5534,7 @@ function rqAdmit(record){
  }
  if(!rqLastRequest.has(state.id))rqLastRequest.set(state.id,new Map());
  rqLastRequest.get(state.id).set(key,Date.now());
- peopleCountRequest(state.id,record.person);
+ if(!people.has(key))people.set(key,{name:record.person});
  if(s.approval){
   rqApprovals.set(state.id,[...waiting,{person:record.person,song:record.song,artist:record.artist,length:record.length,origin:record.origin||"",pendingId:++rqApprovalNonce}]);rqApprovalPaint(state.id);
   renderPeople();
@@ -5547,7 +5545,6 @@ function rqAdmit(record){
 
 // O primeiro evento não depende de haver uma música em palco.
 if(!rqRead().id&&evActive())evPersist(evState);
-for(const [person] of seed)peopleCountRequest(evActive()?.id,person);
 render();rqRefresh();setInterval(tick,250);
 
 const catalogTracks=JSON.parse($("packs-official").textContent);
