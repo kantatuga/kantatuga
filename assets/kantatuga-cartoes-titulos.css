@@ -1,0 +1,80 @@
+/* Cabeçalhos públicos: o título e a ação pertencem ao mesmo cartão. */
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child:has(> h1) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  border-radius:0;
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > h1 {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:46px;
+  padding:10px clamp(9px,3vw,16px);
+  margin:0;
+  overflow-wrap:anywhere;
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > button {
+  justify-content:center;
+  height:auto;
+  min-height:46px;
+  padding-inline:clamp(7px,2.4vw,14px);
+  border:0;
+  border-inline-start:1px solid var(--app-card-border);
+  border-radius:0;
+  background:var(--app-soft-bg);
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > button:hover {
+  background:var(--app-card-bg);
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > button:focus-visible {
+  outline:2px solid var(--app-accent);
+  outline-offset:-2px;
+}
+
+/* Subtítulos apoiados na borda do cartão, não em caixas soltas. */
+main:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:first-child,
+#inicio section[aria-label="Área de Participantes"] > div:first-child,
+#inicio > :first-child > div:has(> div:first-child > h2) > div:first-child,
+#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] > div:first-child {
+  min-height:42px;
+  padding:9px clamp(11px,3.8vw,16px);
+  border-block-end:1px solid var(--app-card-border);
+  border-inline-start:3px solid var(--app-accent);
+  border-radius:0;
+  align-content:center;
+  overflow-wrap:anywhere;
+}
+#inicio > :first-child > div:has(> div:first-child > h2) > div:first-child:last-child {
+  border-block-end:0;
+}
+main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :is(h1,h2,h3,h4) {
+  min-inline-size:0;
+  overflow-wrap:anywhere;
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) article:has(:is(h2,h3)) {
+  min-inline-size:0;
+  border-radius:0;
+}
+
+/* A caixa da apresentação mantém as cores e o texto escolhidos pelo cliente. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa))
+section[aria-label^="Destaque"] div:has(> h1) {
+  max-inline-size:min(100%,36rem);
+  min-inline-size:0;
+  padding:8px clamp(10px,3.5vw,16px);
+  border-inline-start:3px solid var(--app-accent);
+  background:var(--app-hero-bg);
+  background:color-mix(in srgb,var(--app-hero-bg) 85%,transparent);
+  border-radius:0;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa))
+section[aria-label^="Destaque"] h1 {overflow-wrap:anywhere}
+
+@media (max-width:350px) {
+  main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > button {
+    font-size:11px;
+  }
+}
