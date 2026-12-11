@@ -81,6 +81,14 @@ let sessionKept=true;
 try{await setPersistence(auth,browserSessionPersistence);}
 catch{sessionKept=false;}
 await auth.authStateReady();
+if(window.top===window&&ktTenantSlug&&!ktActivationHash.startsWith('#ativar=')&&!auth.currentUser){
+ const publicEntry=new URL(ktTenantSlug==='lkmusic'?'../lkmusic/':'../',location.href);
+ if(ktTenantSlug!=='lkmusic')publicEntry.searchParams.set('cliente',ktTenantSlug);
+ publicEntry.searchParams.set('login','1');
+ showStage(false);form.hidden=true;
+ authNotice('');
+ location.replace(publicEntry.href);
+}
 if(!ktTenantSlug){form.hidden=true;authNotice('Abre o escudo na página pública do teu estabelecimento.');}
 else if(auth.currentUser){authNotice('A retomar a sessão…');void restore();}
 else authNotice('');

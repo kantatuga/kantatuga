@@ -52,5 +52,5 @@ if(!sameOriginFrame||slug==='kantatuga'||!(/^[a-z0-9][a-z0-9-]{0,40}$/).test(slu
    }catch{await signOut(auth).catch(()=>{});say('Não foi possível entrar. Confirma os dados de acesso e a ligação.');}
    finally{submit.disabled=false;}
   });
- }catch{say('Não foi possível iniciar o login aqui. Podes usar «Abrir o painel diretamente».');}
+ }catch{say('Não foi possível iniciar o login. Abre o site diretamente no teu navegador e tenta de novo.');}
 }
