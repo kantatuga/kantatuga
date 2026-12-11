@@ -1,0 +1,212 @@
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,browserSessionPersistence,setPersistence,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getDatabase,ref,onValue,get,set} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+import {firebaseConfig} from './config.js';
+const getEl=id=>document.getElementById(id);
+const shell=document.querySelector('.shell'), entry=getEl('operador-entrada');
+const entryNotice=getEl('operador-estado'), entryForm=getEl('operador-login');
+const showStage=show=>{
+ shell.hidden=!show; shell.inert=!show; entry.hidden=show;
+ if(!show)window.scrollTo(0,0);
+};
+const authNotice=s=>{entryNotice.textContent=s;};
+const app=initializeApp(firebaseConfig,'kantatuga-operador'), auth=getAuth(app), db=getDatabase(app);
+const at=p=>ref(db,(ktTenantRaw===null?'kt-v1/kantatuga':'kt-clientes-v1/'+(ktTenantSlug||'invalido'))+'/'+p);
+const loginPath=id=>ref(db,'kt-clientes-login-v1/'+ktTenantSlug+'/'+id);
+const activation=ktActivationHash.match(/^#ativar=([a-f0-9]{64})\.([a-f0-9]{32})$/);
+let activationPending=false;
+const validName=/^[a-z0-9][a-z0-9._-]{2,29}$/;
+const emailFor=(username,realm)=>username+'@'+realm+'.login.kantatuga.invalid';
+const sharedCatalog=ref(db,'kt-v1/kantatuga/catalogo');
+const clientProfile=k=>ref(db,'kt-clientes-registo-v1/'+k);
+let stageName='';
+const sessionLabel=getEl('kt-stage-session-label');
+if(ktTenantRaw!==null)sessionLabel.textContent='Sessão do cliente';
+const publicURL='https://kantatuga.github.io/kantatuga/';
+const status=s=>{if(getEl('kt-fb-status').textContent!==s)getEl('kt-fb-status').textContent=s;};
+const form=entryForm,catForm=getEl('kt-fb-catalogo');
+let catalog={},busy=false,eventId='',lastGate='',lastWrite=0,offset=0,ready=false,dbOnline=false,armed=false,recovering=false;
+const recorded=new Map(), tabKey=ktTenantKey+'kantatuga.firebase.online.evento.v1';
+const now=()=>Date.now()+offset;
+const getMarker=()=>{try{return sessionStorage.getItem(tabKey)||'';}catch{return '';}};
+const setMarker=v=>{try{if(v)sessionStorage.setItem(tabKey,v);else sessionStorage.removeItem(tabKey);}catch{}};
+const action=getEl('kt-fb-sair');
+const logout=getEl('kt-admin-logout');
+onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=Number(s.val())||0;});
+async function restore(){
+ if(recovering||ready||activationPending||!auth.currentUser)return;
+ recovering=true;
+ try{
+  // Leitura protegida: comprova o UID de mestre sem abrir nem fechar outra sessão.
+  if(ktTenantRaw!==null){
+   if(!ktTenantSlug){authNotice('Este endereço não identifica um cliente.');return;}
+   const uid=auth.currentUser.uid;
+   const [profileSnap,roleSnap]=await Promise.all([get(clientProfile(ktTenantSlug)),get(loginPath('uid'))]);
+   const profile=profileSnap.val();
+   if(roleSnap.val()!==uid){
+    await signOut(auth); authNotice('Esta conta não tem acesso ao painel deste cliente.');return;
+   }
+   if(!profile?.nome){await signOut(auth);authNotice('Este cliente ainda não está ativo.');return;}
+   stageName=ktTenantSlug==='lkmusic'&&profile.nome==='lkmusic'?'LK Music':profile.nome;
+   sessionLabel.textContent='Sessão do '+stageName;
+   document.title='Palco · '+stageName;
+   getEl('kt-fb-status').closest('details').querySelector('summary').textContent='Pedidos online · '+stageName;
+  }
+  const [ignored, songs, snapshot]=await Promise.all([get(at('recibo/sem-evento')),get(sharedCatalog),get(at('estado'))]);
+  if(!auth.currentUser)return;
+  catalog=songs.val()||{};
+  const gate=snapshot.val(), state=rqRead(), key=getMarker();
+  armed=!!(key&&state.open&&state.id===key&&gate?.evento===key&&gate.aberto&&gate.ate>now());
+  if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
+  if(!armed)setMarker('');
+  ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
+  if(location.hash==='#clientes')location.hash='#inicio';
+  getEl('kt-fb-ficticio').hidden=ktTenantRaw!==null||Object.keys(catalog).length>0;
+  status(armed?'Firebase ligado. A retomar os pedidos online.':'Firebase ligado. Usa «Pedidos Abertos» para receber pedidos online.');
+  sync();
+ }catch(e){
+  if(e?.code==='PERMISSION_DENIED'||String(e?.message).includes('Permission denied')){
+   await signOut(auth).catch(()=>{});setMarker('');
+   authNotice('Esta conta não tem acesso ao painel deste cliente.');
+  }else authNotice('Não foi possível verificar o acesso. A tentar restabelecer a ligação…');
+ }finally{recovering=false;}
+}
+onValue(ref(db,'.info/connected'),s=>{
+ dbOnline=s.val()===true;
+ if(dbOnline){if(ready)sync();else if(auth.currentUser)restore();}
+ else if(ready)status('Sem ligação ao Firebase. Se não regressar, os pedidos online fecham por segurança.');
+});
+let sessionKept=true;
+try{await setPersistence(auth,browserSessionPersistence);}
+catch{sessionKept=false;}
+await auth.authStateReady();
+if(!ktTenantSlug){form.hidden=true;authNotice('Abre o escudo na página pública do teu estabelecimento.');}
+else if(auth.currentUser){authNotice('A retomar a sessão…');void restore();}
+else authNotice('');
+if(activation){
+ getEl('operador-titulo').textContent='Ativar acesso';
+ form.querySelector('[type=submit]').textContent='Criar acesso e entrar';
+ form.elements.password.autocomplete='new-password';
+ form.elements.password.minLength=10;
+ authNotice('Escolhe o teu nome de utilizador e uma palavra-passe com pelo menos 10 caracteres.');
+}
+if(ktTenantSlug)void get(clientProfile(ktTenantSlug)).then(snapshot=>{
+ const n=snapshot.val()?.nome;if(n)getEl('operador-cliente').textContent=(ktTenantSlug==='lkmusic'&&n==='lkmusic'?'LK Music':n)+' · Gestão do evento';
+}).catch(()=>{});
+const back=getEl('operador-voltar');
+back.href=ktTenantSlug?publicURL+'?cliente='+encodeURIComponent(ktTenantSlug):publicURL;
+getEl('operador-inicio').href=back.href;getEl('operador-catalogo').href=back.href+'#catalogo';getEl('operador-pesquisa').href=back.href+'#pesquisa';
+getEl('operador-mostrar').addEventListener('click',e=>{
+ const field=form.elements.password, show=field.type==='password';
+ field.type=show?'text':'password';
+ e.currentTarget.setAttribute('aria-pressed',String(show));
+ e.currentTarget.setAttribute('aria-label',show?'Ocultar palavra-passe':'Mostrar palavra-passe');
+});
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const username=form.elements.username.value.trim().toLowerCase(), p=form.elements.password, password=p.value;
+ if(!validName.test(username)){authNotice('Usa 3 a 30 caracteres: letras sem acentos, números, ponto, hífen ou sublinhado.');return;}
+ const button=form.querySelector('[type=submit]');button.disabled=true;p.value='';p.type='password';
+ getEl('operador-mostrar').setAttribute('aria-pressed','false');
+ getEl('operador-mostrar').setAttribute('aria-label','Mostrar palavra-passe');
+ authNotice('A verificar o acesso…');
+ try{
+  const realm=(await get(loginPath('realm'))).val();
+  if(activation&&!realm){
+   activationPending=true;
+   const addr=emailFor(username,activation[2]); let created;
+   try{created=await createUserWithEmailAndPassword(auth,addr,password);}
+   catch(error){
+    if(error.code!=='auth/email-already-in-use')throw error;
+    created=await signInWithEmailAndPassword(auth,addr,password);
+   }
+   try{
+    await set(ref(db,'kt-clientes-login-v1/'+ktTenantSlug),{uid:created.user.uid,realm:activation[2],token:activation[1],utilizador:username});
+   }catch(error){
+    await signOut(auth).catch(()=>{});
+    if(String(error.code).toLowerCase()==='permission_denied')authNotice('Link inválido, expirado ou já usado. Pede um novo ao administrador.');
+    else authNotice('Não deu para confirmar a ativação. Se o link ainda estiver válido, tenta novamente.');
+    return;
+   }finally{activationPending=false;}
+  }else if(realm){
+   await signInWithEmailAndPassword(auth,emailFor(username,realm),password);
+  }else{authNotice('O acesso ainda não foi ativado. Pede o link de ativação ao administrador.');return;}
+  await restore();
+  if(ready&&!sessionKept)status('Firebase ligado. Este navegador não permitiu manter a sessão ao atualizar.');
+ }catch{authNotice('Não foi possível entrar. Confirma o nome de utilizador e a palavra-passe.');}
+ finally{activationPending=false;button.disabled=false;}
+});
+for(const id of ['rq-open','rq-close']){
+ getEl(id).addEventListener('click',()=>{
+  if(!ready)return;
+  armed=true;setMarker(rqRead().open?rqRead().id:'');void sync();
+ });
+}
+async function leave(fromMenu=false){
+ if(action.disabled)return;
+ action.disabled=true;logout.disabled=true;
+ getEl('kt-admin-menu').open=false;
+ const closeGate=armed;
+ armed=false;
+ try{
+  if(closeGate){
+   rqSet(false);
+   const current=evActive()?.id||'sem-evento';
+   if(dbOnline)await Promise.race([set(at('estado'),{evento:current,aberto:false,ate:0}).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,3000))]);
+  }
+
+  await signOut(auth);ready=false;armed=false;lastGate='';setMarker('');
+  action.hidden=true;form.hidden=false;catForm.hidden=true;getEl('kt-fb-ficticio').hidden=true;
+  showStage(false);form.reset();form.elements.password.type='password';
+  form.elements.password.autocomplete='current-password';form.elements.password.removeAttribute('minlength');
+  getEl('operador-titulo').textContent='Painel de Administração';
+  form.querySelector('[type=submit]').textContent='Entrar no Painel';
+  authNotice('Sessão terminada.');
+ }catch{status('Não foi possível desligar em segurança. Fecha primeiro os pedidos e tenta de novo.');}
+ finally{action.disabled=false;logout.disabled=false;}
+}
+action.addEventListener('click',()=>leave(false));
+logout.addEventListener('click',()=>leave(true));
+async function sync(){
+ if(!ready||!dbOnline||!armed||busy)return;
+ const e=evActive(), state=rqRead(), key=e?.id||'sem-evento';
+ if(!/^[A-Za-z0-9_-]{1,80}$/.test(key))return;
+ const open=!!(e?.managed&&state.open&&state.verified&&!state.ended&&state.id===key&&Object.keys(catalog).length);
+ busy=true;
+ try{
+  const gate=key+'|'+open;
+  if(gate!==lastGate||open&&now()-lastWrite>=15000){
+   await set(at('estado'),{evento:key,aberto:open,ate:open?Math.round(now()+45000):0});
+   lastGate=gate;lastWrite=now();
+   setMarker(open?key:"");
+   status(open?"Firebase ligado · Pedidos online abertos.":"Firebase ligado · Pedidos online fechados.");
+  }
+  if(!open)return;
+  if(eventId!==key){recorded.clear();eventId=key;}
+  const [incomingSnap,receiptsSnap]=await Promise.all([get(at('entrada/'+key)),get(at('recibo/'+key))]);
+  const receipts=receiptsSnap.val()||{};
+  const incoming=Object.entries(incomingSnap.val()||{}).sort((a,b)=>a[1].criado-b[1].criado);
+  for(const [uid,p] of incoming) {
+   if(receipts[uid]?.id===p.id)continue;
+   const receipt=at('recibo/'+key+'/'+uid);
+   if(!rqRead().open||evActive()?.id!==key)break;
+   const song=catalog[p.tema];
+   if(!recorded.has(p.id)){
+    const feedback=song?rqAdmit({person:p.nome,artist:song.artista,song:song.titulo,length:song.duracao,origin:'Pedidos online '+stageName}):'';
+    recorded.set(p.id,feedback.startsWith('Pedido acrescentado')?'aceite':feedback.startsWith('Pedido recebido')?'aprovar':'recusado');
+   }
+   await set(receipt,{id:p.id,estado:recorded.get(p.id)});
+   if(recorded.size>1000)recorded.delete(recorded.keys().next().value);
+  }
+ }catch{status('Interrupção na ligação Firebase. Confirma o estado dos pedidos.');}
+ finally{busy=false;}
+}
+setInterval(()=>{
+ if(!ready&&dbOnline&&auth.currentUser)restore();
+ else sync();
+},2000);
+window.addEventListener('hashchange',()=>{if(location.hash==='#clientes')location.hash='#inicio';});
+auth.onAuthStateChanged(u=>{if(!u&&ready){ready=false;armed=false;setMarker('');showStage(false);}});
+document.addEventListener('kt-session-update',sync);
+window.addEventListener('focus',sync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});

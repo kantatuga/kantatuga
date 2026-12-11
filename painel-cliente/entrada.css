@@ -1,0 +1,36 @@
+.shell[hidden],#operador-entrada[hidden],[href="#clientes"],#clients-view,#kt-fb-login,#kt-fb-catalogo,#kt-fb-ficticio{display:none!important}
+#operador-entrada{z-index:5;position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#fff,#f3f5fb);color:#182033;font:15px system-ui,sans-serif}
+.operador-nav{border-top:5px solid #7328e9;min-height:54px;padding:12px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e8e4ef;font-weight:800;color:#632ac4}
+.operador-area{min-height:calc(100% - 59px);display:grid;place-items:center;padding:24px 16px}
+.operador-cartao{background:#fff;text-align:center;padding:26px min(6vw,32px);width:min(100%,440px);border:1px solid #ece8f3;border-top:4px solid #7225e8;border-radius:20px;box-shadow:0 12px 26px #25204c14}
+.operador-cartao img{object-fit:contain;display:block;margin:auto auto 12px}
+.operador-cartao h1{font-size:clamp(20px,5vw,25px);margin:7px 0 3px;letter-spacing:-.025em}
+.operador-badge{font-size:10px;font-weight:800;display:inline-block;background:#f1e9ff;color:#6332b7;padding:4px 10px;border-radius:20px;margin:0}
+.operador-sub{margin:0 0 20px;color:#596579;font-size:13px}
+#operador-login{text-align:left}
+#operador-login label{display:block;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.045em;margin:12px 0 6px}
+#operador-login input{min-height:46px;width:100%;margin:0;background:#f7f8fb;border:1px solid #dfe3ed;border-radius:10px;padding:10px 12px;font:inherit;color:#182033}
+#operador-login input:focus-visible,#operador-login button:focus-visible,#operador-voltar:focus-visible{outline:2px solid #7a35ed;outline-offset:2px}
+.operador-password{position:relative}
+#operador-password{padding-right:48px!important}
+#operador-mostrar{position:absolute;inset:0 2px 0 auto;width:44px;background:transparent;color:#4b5670;border:0;display:grid;place-items:center}
+#operador-login [type=submit]{min-height:46px;margin:14px 0 0;width:100%;background:#7028e2;border:none;color:white;border-radius:10px;font:700 14px system-ui;cursor:pointer}
+#operador-login [type=submit]:disabled{opacity:.55}
+#operador-estado{font-size:13px;margin:12px 0;color:#563183}
+#operador-estado:empty{display:none}
+#operador-voltar{display:inline-block;margin-top:14px;color:#445471;font-size:13px}
+.operador-topo,.operador-ticker{background:#7130d6;color:white;font-size:11px;font-weight:800;letter-spacing:.06em;text-align:center;padding:7px}
+.operador-nav{border-top:0;gap:12px}
+.operador-nav nav{display:flex;align-items:center;gap:clamp(7px,3vw,20px)}
+.operador-nav nav a{font-size:clamp(9px,2.4vw,12px);text-transform:uppercase;text-decoration:none;color:#354054;letter-spacing:.04em}
+.operador-nav nav a+a{border-left:1px solid #e5e3eb;padding-left:clamp(7px,3vw,20px)}
+.operador-banner{background:#140f20 linear-gradient(90deg,#0e0a16,#160e2442);background-image:linear-gradient(90deg,#0e0a16 2%,#160e24c5 45%,#160e2415),url(./banner.jpg);background-position:center;background-size:cover;color:white;padding:16px clamp(14px,5vw,36px);min-height:120px}
+.operador-banner strong{font-size:clamp(22px,6.1vw,36px);line-height:1;font-weight:900;display:block}
+.operador-banner strong::first-line{color:#aa58ff}
+.operador-banner p{max-width:330px;font-size:12px;margin:6px 0 0}
+.operador-area{min-height:calc(100% - 255px);padding:30px 16px}
+.operador-cartao{border-top-color:#7130d6}
+
+ #kt-admin-logout{display:block;width:100%;margin:0;padding:9px 10px;border:0;border-top:1px solid var(--surface-edge);background:#faf8fd;color:#38235f;text-align:left;white-space:nowrap;font:inherit;cursor:pointer}
+ #kt-admin-logout:hover,#kt-admin-logout:focus-visible{background:#e5ddf4}
+ 
