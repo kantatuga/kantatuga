@@ -1388,7 +1388,54 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
 .kt-editor-readonly{opacity:.9}
 #kt-operador-support{padding:0}
 #kt-operador-support .kt-support{padding:8px}
-</style></head><body><div class="shell" inert hidden>
+</style><style nonce="KT_NONCE_TOKEN">
+/* Revisão visual: sem alteração de dados, autenticação ou navegação. */
+#contents-view .cp-image-actions > .btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width:760px) {
+  /* O Master tem uma ação adicional; reservar espaço aos nomes dos botões. */
+  .kt-compact-online .shell .top #stage-actions {
+    grid-template-columns: minmax(0,1.15fr) minmax(0,.92fr) minmax(0,1fr) minmax(0,1.02fr);
+  }
+  .kt-compact-online .shell .top #stage-actions > :is(#ev-open,#kt-fb-toggle,#kt-admin-menu) {
+    font-size: clamp(.625rem,2.85vw,.73rem);
+    overflow-wrap: normal;
+  }
+  .kt-compact-online .shell .top #stage-actions > #ev-open > .icon-cell {
+    --icon-track: 18px;
+  }
+  .kt-compact-online .shell .top #stage-actions > #ev-open > .icon-cell + span,
+  .kt-compact-online #kt-admin-menu summary {
+    padding-inline: 3px;
+  }
+  .kt-compact-online #kt-admin-menu summary {
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .kt-compact-online #kt-admin-menu summary::after { margin-inline: 1px; }
+}
+@media (max-width:360px) {
+  .kt-compact-online .shell .top #stage-actions {
+    grid-template-columns: minmax(0,.96fr) minmax(0,.96fr) minmax(0,1fr) minmax(0,1.08fr);
+  }
+  .kt-compact-online .shell .top #stage-actions > #ev-open > .icon-cell {
+    --icon-track: 15px;
+  }
+}
+@media (max-width:470px) {
+  /* A grelha da ficha passa a 2×2: uma linha entre botões, sem borda duplicada. */
+  #kt-content-dialog :is(.kt-ficha-tabs,.kt-ficha-actions) > .btn:nth-child(odd) {
+    border-left: 0;
+  }
+  #kt-content-dialog :is(.kt-ficha-tabs,.kt-ficha-actions) > .btn:nth-child(n+3) {
+    border-top: 1px solid #d8d5e5;
+  }
+}
+</style>
+</head><body><div class="shell" inert hidden>
 <aside class="nav" id="navigation" aria-label="Navegação"><div class="brand kt-sidebar-brand" id="kt-sidebar-brand" hidden><img id="kt-sidebar-logo" alt="Logótipo da app"></div><nav class="menu-panel" aria-labelledby="menu-heading"><h2 id="menu-heading" class="menu-heading">Menu</h2><div class="nav-links" id="nav-links"><a class="current" href="#inicio" aria-current="page"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg></span><span>Palco Principal</span></a><a href="#clientes" hidden inert aria-hidden="true"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm3-4a4 4 0 0 1 0 8"/></svg></span><span>Clientes</span></a><a href="#catalogo-interno"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><span>Catálogo Interno</span></a><a href="#catalogo-externo"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span>Catálogo Externo</span></a><a href="#conteudos-pagina"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v6H3zM3 14h7v6H3zM14 14h7v6h-7z"/></svg></span><span>Conteúdos Página</span></a><a href="#layout-e-cores"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-3.7 1.4 1.4 0 0 1 .8-2.6H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7zM7 11h.01M10 7h.01M15 7h.01M18 10h.01"/></svg></span><span>Layout e Cores</span></a><a href="#historico"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6m3-4v5l3 2"/></svg></span><span>Histórico</span></a><a href="#acesso"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-5 3v4"/></svg></span><span>Acesso</span></a></div></nav><div id="session-actions" class="session-actions" aria-label="Sessão do evento">
  <button class="btn" type="button" id="session-new" aria-expanded="false" aria-controls="session-dialog"><svg class="session-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 9h16m-8 3v5m-2.5-2.5h5"/></svg><span>Criar sessão</span></button>
  <button class="btn" type="button" id="session-end"><svg class="session-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h7l5 5v13H6zM13 3v6h5m-6 2v6m-2.5-2.5L12 17l2.5-2.5"/></svg><span>Terminar e guardar PDF</span></button>
