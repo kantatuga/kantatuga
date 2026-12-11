@@ -1,0 +1,25 @@
+{
+  "id": "./lkmusic/",
+  "name": "LK Music",
+  "short_name": "LK Music",
+  "lang": "pt-PT",
+  "start_url": "./lkmusic/",
+  "scope": "./lkmusic/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "./pwa-192x192.png?v=13",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./pwa-512x512.png?v=13",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
