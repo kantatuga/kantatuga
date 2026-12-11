@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+ color:var(--app-heading-color,#0f172a);
+ background:var(--app-card-bg,#fff);
+ font:15px "Plus Jakarta Sans",system-ui,sans-serif;
+ --line:var(--app-card-border,#e2e8f0);
+ --accent:var(--app-accent,#7c3aed);
+}
+body,main,form,p{margin:0}
+.venue,.venue:empty{border-bottom:1px solid var(--line);padding:8px 12px;text-align:center;font-size:13px;font-weight:700}
+.venue:empty{display:none}
+label{display:block;font-weight:700;font-size:12px;padding:8px 14px}
+input{display:block;width:100%;min-height:44px;margin:0;padding:8px 14px;border:0;border-block:1px solid var(--line);border-radius:0;background:var(--app-soft-bg,#f5f3ff);color:var(--app-heading-color,#0f172a);font:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.pw{position:relative}
+.pw input{padding-right:70px}
+button{cursor:pointer;font:700 13px "Plus Jakarta Sans",system-ui,sans-serif}
+#toggle{position:absolute;inset:1px 0 1px auto;width:65px;background:transparent;border:0;border-inline-start:1px solid var(--line);color:var(--app-heading-color,#0f172a)}
+button[type=submit]{display:block;width:100%;margin:0;min-height:44px;border:0;border-radius:0;background:var(--accent);color:var(--app-accent-text,#fff)}
+button[type=submit]:hover:not(:disabled){background:var(--app-accent-hover,#6d28d9)}
+button:disabled{opacity:.55;cursor:default}
+#status{padding:9px 14px;border-top:1px solid var(--line);color:var(--app-body-text,#475569);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#status:empty{display:none}

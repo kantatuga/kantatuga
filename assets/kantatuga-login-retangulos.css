@@ -1,0 +1,20 @@
+/* Cada linha do acesso liga às mesmas arestas do cartão. */
+#kt-admin-login-card {padding:0}
+#kt-admin-login-card > [data-login-panel] {width:100%;max-width:none;margin:0;border:0}
+#kt-admin-login-card [data-login-panel] > div:first-child {
+  padding:0;border:0;
+}
+#kt-admin-login-card [data-login-panel] img {margin:0 auto;padding:10px 0;box-sizing:content-box}
+#kt-admin-login-card [data-login-panel] > div:first-child > :is(p,h2) {
+  display:flex;align-items:center;justify-content:center;min-height:35px;
+  margin:0;padding:7px 12px;border-top:1px solid var(--app-card-border);border-radius:0;
+}
+#kt-admin-login-card h2 {
+  background:var(--app-soft-bg);
+  border-inline-start:3px solid var(--app-accent);
+  border-bottom:1px solid var(--app-card-border);
+}
+#kt-admin-login-card iframe {width:100%;max-width:none;margin:0}
+#kt-admin-login-card [data-login-panel] > div:has(>a) {padding:0}
+#kt-admin-login-card [data-login-panel] > div:has(>a) > p {padding:9px 12px;margin:0}
+#kt-admin-login-card [data-login-panel] > div:has(>a) > a {width:100%;max-width:none;margin:0;border-radius:0}
