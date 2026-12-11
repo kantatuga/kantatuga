@@ -400,7 +400,7 @@ html,body{background:var(--stage-backdrop)}
 .cat-summary-info{border-right:1px solid var(--surface-edge);font-size:.84rem;background:#fafafd}
 .cat-summary-info span,.cat-description,.catalog small,.cat-empty{color:#504764}
 .cat-summary-info p+p,.cat-description{font-size:.8rem}
-.cat-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cat-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .cat-search{border-right:1px solid var(--surface-edge)}
 .cat-actions .cat-option:first-child{grid-column:1/-1;border-bottom:1px solid var(--surface-edge)}
 .cat-actions .cat-option:nth-child(2){border-right:1px solid var(--surface-edge)}
@@ -1503,20 +1503,13 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
 <section aria-labelledby="catalog-active" class="cat-section">
 <h2 id="catalog-active" class="panel-heading"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6c0-1.6 4-3 9-3s9 1.4 9 3-4 3-9 3-9-1.4-9-3v12c0 1.6 4 3 9 3s9-1.4 9-3V6M3 12c0 1.6 4 3 9 3s9-1.4 9-3"/></svg></span><span class="panel-label">Repertório Ativo</span></h2>
 <div class="cat-summary">
-<div class="cat-summary-info"><p><strong id="public-total"></strong> · Listagem de músicas</p><p><a class="listing-link" href="#listagem">Abrir listagem de músicas</a></p></div>
 <div class="cat-actions" aria-label="Ações do repertório"><label for="monthly-pdf" class="cat-option cat-source"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5zM14 3v6h5m-7 9v-6m-3 3 3-3 3 3"/></svg></span><span>Atualizar listagem com PDF</span></label><button type="button" class="cat-option cat-source" id="download-listing-pdf"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></span><span>Gerar PDF Completo</span></button><button type="button" class="cat-option" disabled><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 0 4m0-10v6h6"/></svg></span><span>Repor Padrão</span></button></div>
 </div>
 <div class="cat-upload monthly-upload"><span class="icon-cell" aria-hidden="true">⇧</span><div><strong>PDF mensal da listagem</strong><small>Escolhe o PDF com as colunas Artista, Título e Código. Só os códigos novos são acrescentados à listagem de músicas.</small><input type="file" id="monthly-pdf" accept=".pdf,application/pdf" aria-label="Selecionar PDF mensal"><output id="monthly-status" role="status"></output><output id="export-status" role="status"></output></div></div>
 </section>
-<details id="public-listing">
-<summary><span>Listagem de músicas</span><strong id="home-total"></strong></summary>
-<label class="listing-search"><span class="icon-cell" aria-hidden="true">⌕</span><input id="listing-query" type="search" aria-label="Pesquisar na listagem de músicas" placeholder="Pesquisar por artista, título ou código…"></label>
-<table class="listing-table" aria-label="Listagem completa de músicas"><thead><tr><th scope="col">Artista</th><th scope="col">Título</th><th scope="col">Código</th></tr></thead><tbody id="listing-rows"></tbody></table>
-<div class="listing-bar"><span id="listing-summary" role="status"></span> <button type="button" class="btn" id="listing-more">Mostrar mais músicas</button></div>
-</details>
 <section class="cat-section" aria-labelledby="catalog-packs">
 <h2 id="catalog-packs" class="panel-heading"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><span class="panel-label">Consulta de Packs das Músicas</span><small id="catalog-count"></small></h2>
-<div class="cat-description">Consulte em que pack se encontra cada música. <strong id="catalog-total"></strong> · <span id="catalog-origin"></span><br><span id="catalog-note"></span></div>
+<div class="cat-description">Consulte em que pack se encontra cada música. <span id="catalog-origin"></span><br><span id="catalog-note"></span></div>
 <div class="cat-filters">
 <label class="cat-search"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 4 6 6"/></svg></span><input id="catalog-query" type="search" aria-label="Pesquisar por título, artista, código ou pack" placeholder="Pesquisar título, artista, código ou pack…"></label>
 <label class="cat-filter"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><select id="catalog-pack" aria-label="Filtrar por pack"></select></label>
@@ -5602,7 +5595,6 @@ const fmtPackCount=n=>new Intl.NumberFormat("pt-PT",{useGrouping:"always"}).form
 const countLabel=n=>fmtPackCount(n)+(n===1?" música":" músicas");
 packFilter.add(new Option("Todos os packs ("+packLabels.length+")",""));
 for(const name of packLabels)packFilter.add(new Option(name,name));
-$("catalog-total").textContent=countLabel(catalogTracks.length);
 $("catalog-origin").textContent=packLabels.length+" packs do PortugalKaraoke";
 $("catalog-note").textContent="Packs consultados a 09/12/2026. A importação mensal do PDF atualiza apenas a listagem de músicas.";
 const terms=text=>norm(text).replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
@@ -5620,9 +5612,10 @@ function renderCatalog(){
  $("catalog-list").innerHTML=matches.slice(0,resultLimit).map(([code,artist,title,pack,length]) =>
   '<li class="cat-song"><div class="cat-identity"><div class="cat-cover" aria-hidden="true">'+"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z\"/></svg>"+esc(artist.trim().split(/\s+/).slice(0,2).map(p=>Array.from(p)[0]||"").join("").toLocaleUpperCase("pt-PT"))+'</div><dl class="cat-names">'+cell("Artista",artist)+cell("Música",title)+'</dl></div><dl class="cat-meta">'+cell("Código",code)+cell("Pack",pack)+cell("Duração",length)+'</dl></li>'
  ).join("");
- $("catalog-count").textContent=countLabel(matches.length);
+ const filtered=!!(raw||sel);
+ $("catalog-count").textContent=filtered?countLabel(matches.length):"";
  $("catalog-more").hidden=matches.length<=72;
- $("catalog-range").textContent="A mostrar "+fmtPackCount(Math.min(resultLimit,matches.length))+" de "+fmtPackCount(matches.length)+" músicas.";
+ $("catalog-range").textContent="A mostrar "+fmtPackCount(Math.min(resultLimit,matches.length))+(filtered?" de "+fmtPackCount(matches.length):"")+" músicas.";
  $("catalog-show-more").hidden=resultLimit>=matches.length;
 
  $("catalog-status").textContent=countLabel(matches.length)+(matches.length===1?" encontrada":" encontradas");
@@ -5690,31 +5683,13 @@ try{
   seen.add(key);return true;
  });}
 }catch{}
-let listingData=[],listingLimit=40;
+let listingData=[];
 const showCount=n=>new Intl.NumberFormat("pt-PT",{useGrouping:"always"}).format(n).replace(/[\s\u00a0\u202f]/g,".")+(n===1?" música":" músicas");
 function buildListing(){
  listingData=[...listingBase,...monthly]
  .sort((a,b)=>a[1].localeCompare(b[1],"pt-PT")||a[2].localeCompare(b[2],"pt-PT")||a[0].localeCompare(b[0],"pt-PT",{numeric:true}))
  .map(row=>({row,search:terms(row.join(" ")).join(" ")}));
- $("public-total").textContent=showCount(listingData.length);
- $("home-total").textContent=showCount(listingData.length);
- renderListing();
 }
-function renderListing(){
- const query=terms($("listing-query").value);
- const rows=listingData.filter(({search})=>query.every(term=>search.includes(term)));
- $("listing-rows").innerHTML=rows.slice(0,listingLimit).map(({row:[code,artist,title]})=>'<tr><td>'+esc(artist)+'</td><td>'+esc(title)+'</td><td>'+esc(code)+'</td></tr>').join("");
- $("listing-summary").textContent=rows.length===0?"Não foram encontradas músicas.":"A mostrar "+Math.min(listingLimit, rows.length)+" de "+showCount(rows.length)+".";
- $("listing-more").hidden=listingLimit>=rows.length;
-}
-$("listing-query").addEventListener("input",()=>{listingLimit=40;renderListing();});
-$("listing-more").addEventListener("click",()=>{listingLimit+=40;renderListing();});
-function openListing(){
- if(location.hash!=="#listagem")return;
- $("public-listing").open=true;
- requestAnimationFrame(()=>$("public-listing").scrollIntoView({block:"start"}));
-}
-window.addEventListener("hashchange",openListing);
 function loadLocalModule(id){
  const raw=atob($(id).textContent.trim());
  const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
@@ -5762,7 +5737,7 @@ $("monthly-pdf").addEventListener("change",async e=>{
   status.textContent=(typeof err.message==="string"?err.message:"Não foi possível ler o PDF.")+" A listagem não foi alterada.";
  }finally{input.value="";input.disabled=false;}
 });
-buildListing();openListing();
+buildListing();
 
 const downloadPdf=$("download-listing-pdf");
 downloadPdf.addEventListener("click",async()=>{
@@ -6148,7 +6123,7 @@ function cpRenderPreview(){
  const [lead,...remaining]=d.bannerTitle.split("\n");
  const first=document.createElement("strong");first.textContent=lead||"";
  cpEl("preview-bannerTitle").replaceChildren(first,...(remaining.length?[document.createTextNode("\n"+remaining.join("\n"))]:[]));
- cpEl("preview-catalogCount").textContent=$("public-total").textContent;
+ cpEl("preview-catalogCount").textContent=showCount(listingData.length);
  const track=current();cpEl("preview-now").textContent=track?track.song+" · "+track.artist:"Palco livre";
  cpEl("preview-catalogCard").hidden=!d.catalogCard;cpEl("preview-nowCard").hidden=!d.nowCard;cpEl("preview-cards").hidden=!d.catalogCard&&!d.nowCard;
  cpSetImage("preview-bannerImage",d.banner);cpSetImage("preview-logoImage",d.loginLogo);cpEl("preview-logoMark").hidden=!!d.loginLogo;
