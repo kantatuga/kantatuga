@@ -1,0 +1,41 @@
+/* A nota do catálogo é um cartão contínuo, imediatamente acima da pesquisa. */
+main:is(#pesquisa,#catalogo) > section[aria-label="Informação do Catálogo"] > .grid {
+  border-block-end:0;
+}
+main:is(#pesquisa,#catalogo) > section[aria-label="Informação do Catálogo"] > div:last-child,
+main#catalogo-externo [data-kt-nota-catalogo] {
+  width:100%;
+  margin:0;
+  padding:10px 15px;
+  border:0!important;
+  border-block-start:1px solid var(--app-card-border)!important;
+  border-inline-start:3px solid var(--app-accent)!important;
+  border-radius:0;
+  background:var(--app-soft-bg)!important;
+}
+main:is(#pesquisa,#catalogo) > section[aria-label="Informação do Catálogo"] > div:last-child > p,
+main#catalogo-externo [data-kt-nota-catalogo] > p {
+  margin:0;
+  color:var(--app-body-text);
+  font-size:clamp(11px,2.85vw,13px);
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+
+main#catalogo-externo [data-kt-nota-catalogo] {
+  border-block-start:0!important;
+  border-block-end:1px solid var(--app-card-border)!important;
+}
+main#catalogo-externo [data-kt-nota-catalogo] strong {color:var(--app-heading-color)}
+main#catalogo-externo [data-kt-nota-catalogo] + div {
+  padding-top:0;
+}
+main#catalogo-externo [data-kt-nota-catalogo] + div > label {
+  margin-inline:-.875rem;
+  border-inline:0;
+  border-block-start:0;
+  border-radius:0;
+}
+@media(min-width:640px){
+  main#catalogo-externo [data-kt-nota-catalogo] + div > label {margin-inline:-1.5rem}
+}
