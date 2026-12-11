@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login da administração</title>
+<link rel="stylesheet" href="./entrada-inline-campos.css">
+<script type="module" src="./entrada-inline.js"></script>
+<script defer src="./entrada-inline-altura.js"></script>
+</head>
+<body>
+<main>
+ <p id="venue" class="venue"></p>
+ <form id="login" hidden>
+  <div class="campo">
+  <input aria-label="Nome de utilizador" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Introduz o utilizador" minlength="3" maxlength="30" required>
+  </div>
+  <div class="campo">
+  <div class="pw"><input aria-label="Palavra-passe" id="password" name="password" type="password" autocomplete="current-password" placeholder="Introduz a palavra-passe" required><button type="button" id="toggle" aria-pressed="false" aria-label="Mostrar palavra-passe">Ver</button></div>
+  </div>
+  <button type="submit">Entrar no painel</button>
+ </form>
+ <p id="status" role="status"></p>
+</main>
+</body>
+</html>
