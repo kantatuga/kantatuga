@@ -44,12 +44,12 @@
         });
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-BwHbfcEg.js"></script>
+    <script type="module" crossorigin src="./assets/index-chxkf0ZA.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/ui-react-Besd9cb8.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-firestore-BhloDe1Q.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-auth-Q75Gg9Mh.js">
     <link rel="modulepreload" crossorigin href="./assets/firebase-database-DZ__gxuf.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B6C2qFb5.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C9k270rQ.css">
     <link rel="stylesheet" href="/kantatuga/assets/kantatuga-menus-f68f26af92.css">
   <link rel="stylesheet" href="/kantatuga/assets/kantatuga-login-icones.css">
   <link rel="stylesheet" href="/kantatuga/assets/kantatuga-pesquisa-az.css">
@@ -76,5 +76,10 @@
         }, true);
       })();
     </script>
-  </body>
+  <script>
+   if (window.self === window.top && window.isSecureContext && 'serviceWorker' in navigator) {
+     navigator.serviceWorker.register(new URL('./sw-publico.js',document.baseURI)).catch(function () {});
+   }
+  </script>
+</body>
 </html>
