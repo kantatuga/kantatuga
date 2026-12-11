@@ -1,0 +1,21 @@
+/* A nota do catálogo é um cartão contínuo, imediatamente acima da pesquisa. */
+main#pesquisa > section[aria-label="Informação do Catálogo"] > .grid {
+  border-block-end:0;
+}
+main#pesquisa > section[aria-label="Informação do Catálogo"] > div:last-child {
+  width:100%;
+  margin:0;
+  padding:10px 15px;
+  border:0!important;
+  border-block-start:1px solid var(--app-card-border)!important;
+  border-inline-start:3px solid var(--app-accent)!important;
+  border-radius:0;
+  background:var(--app-soft-bg)!important;
+}
+main#pesquisa > section[aria-label="Informação do Catálogo"] > div:last-child > p {
+  margin:0;
+  color:var(--app-body-text);
+  font-size:clamp(11px,2.85vw,13px);
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
