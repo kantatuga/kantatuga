@@ -1,0 +1,15 @@
+/* O acesso usa a mesma superfície contínua dos menus. */
+#kt-admin-login-card {
+  padding:0;
+}
+#kt-admin-login-card > [data-login-panel] {
+  width:100%;
+  max-width:none;
+  margin:0;
+  border:0;
+}
+#kt-admin-login-card iframe,
+#kt-admin-login-card a {
+  max-width:384px;
+  margin-inline:auto;
+}
