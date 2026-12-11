@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login da administração</title>
+<link rel="stylesheet" href="./entrada-inline.css">
+<script type="module" src="./entrada-inline.js"></script>
+</head>
+<body>
+<main>
+ <p class="badge">Acesso reservado</p>
+ <p id="venue" class="venue"></p>
+ <form id="login" hidden>
+  <label for="username">Nome de utilizador</label>
+  <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" required>
+  <label for="password">Palavra-passe</label>
+  <div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" id="toggle" aria-pressed="false" aria-label="Mostrar palavra-passe">Ver</button></div>
+  <button type="submit">Entrar no painel</button>
+ </form>
+ <p id="status" role="status"></p>
+</main>
+</body>
+</html>
