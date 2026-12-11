@@ -1,0 +1,179 @@
+/* LK Music: superfícies contínuas dos dois catálogos; não altera conteúdo nem ações. */
+main:is(#catalogo,#catalogo-externo) > div:first-child:has(> h1) {
+  grid-template-columns:minmax(0,1fr) clamp(108px,34vw,138px);
+}
+main:is(#catalogo,#catalogo-externo) > div:first-child > :is(h1,button) {
+  min-width:0;
+  white-space:normal;
+}
+main:is(#catalogo,#catalogo-externo) > div:first-child > button {
+  justify-content:center;
+  text-align:center;
+}
+main#catalogo section[aria-label="Informação do Catálogo"] > .grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin-block-start:0;
+}
+main#catalogo section[aria-label="Informação do Catálogo"] > .grid > div {
+  justify-content:flex-start;
+}
+main#catalogo section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {
+  min-height:2.55em;
+  white-space:normal;
+  overflow-wrap:break-word;
+  line-height:1.28;
+}
+main#catalogo > :last-child:has([data-kt-song-grid]) > div:last-child {
+  padding-block-start:0;
+}
+main#catalogo [data-kt-song-grid] > article {
+  min-width:0;
+}
+main#catalogo [data-kt-song-grid] > article > :last-child:has(> button + button) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+main#catalogo [data-kt-song-grid] > article > :last-child > button {
+  min-width:0;
+  width:100%;
+  white-space:normal;
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] > div:last-child {
+  padding:0;
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] label:has(input[type="search"]) {
+  margin:0;
+  min-height:44px;
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] label:focus-within,
+main#catalogo-externo article button:focus-visible {
+  outline:2px solid var(--app-accent);
+  outline-offset:-2px;
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] > div:last-child > :is([role="status"],p) {
+  margin:0;
+  padding:8px 13px;
+  border-block-end:1px solid var(--app-card-border);
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] > div:last-child > .grid {
+  min-width:0;
+  gap:1px;
+  background:var(--app-card-border);
+}
+main#catalogo-externo article {
+  display:grid;
+  grid-template-rows:1fr auto;
+  min-width:0;
+  border:0;
+  border-radius:0;
+}
+main#catalogo-externo article > div:first-child {
+  min-width:0;
+  overflow-wrap:anywhere;
+  padding:10px 13px;
+}
+main#catalogo-externo article > div:first-child > div:first-child {
+  border-radius:0;
+}
+main#catalogo-externo article > div:last-child {
+  border-block-start:1px solid var(--app-card-border);
+  padding:0;
+}
+main#catalogo-externo article button {
+  min-height:44px;
+  border-radius:0;
+}
+main#catalogo-externo > section[aria-label="Músicas do Catálogo Externo"] > div:last-child > button {
+  width:100%;
+  min-height:44px;
+  margin:0;
+  border:0;
+  border-block-start:1px solid var(--app-card-border);
+  border-radius:0;
+}
+
+/* Superfícies públicas: mesmos eixos, uma divisória por cartão; não altera dados. */
+main:is(#inicio,#pesquisa,#catalogo) section[aria-label="Informação do Catálogo"] > .grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0;
+  border-block-end:0;
+}
+main:is(#inicio,#pesquisa,#catalogo) section[aria-label="Informação do Catálogo"] > .grid > div {
+  min-width:0;
+  display:grid;
+  grid-template-rows:24px minmax(0,1fr);
+  justify-items:center;
+  align-items:start;
+  align-content:start;
+  gap:4px;
+  padding:8px 4px 7px;
+}
+main:is(#inicio,#pesquisa,#catalogo) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child {
+  min-width:0;
+  width:100%;
+  display:flex;
+  flex-direction:column-reverse;
+  align-items:center;
+  justify-content:flex-end;
+  gap:3px;
+  text-align:center;
+}
+main:is(#inicio,#pesquisa,#catalogo) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {
+  width:100%; min-width:0; max-width:100%;
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  text-align:center;
+  line-height:1.13;
+  font-size:clamp(10px,2.7vw,12px);
+}
+main:is(#inicio,#pesquisa,#catalogo) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :last-child {
+  line-height:1.12;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#inicio:has(#area-participantes[data-kt-fila-unida] [data-kt-fila-estado]) [data-testid="requests-status-banner"] {
+  display:none;
+}
+#inicio #area-participantes[data-kt-fila-unida] > [data-kt-partes="corpo"] > [data-kt-partes="bloco"] {
+  margin:0!important;
+  padding:0!important;
+  min-width:0;
+  border:0;
+  border-top:1px solid var(--kt-edge);
+}
+#inicio #area-participantes[data-kt-fila-unida] > [data-kt-partes="corpo"] > [data-kt-partes="palco"] {
+  border-bottom:0;
+}
+#inicio #area-participantes[data-kt-fila-unida] [data-kt-partes="bloco"] > [data-kt-partes="fila"] {
+  margin:0!important;
+}
+#inicio #area-participantes[data-kt-fila-unida] > [data-kt-partes="corpo"] > [data-kt-partes="pesquisa"] {
+  margin:0!important;
+  border-block-start:1px solid var(--kt-edge)!important;
+}
+#inicio #area-participantes[data-kt-fila-unida] [data-kt-fila-vazia] {
+  margin:0!important;
+  padding:7px 10px!important;
+}
+/* A–Z: barras e resultados na mesma grelha, sem cortar títulos em ecrãs estreitos. */
+#pesquisa > div:first-child:has(>h1) > h1,
+#pesquisa > div:first-child:has(>h1) > button {
+  min-width:0;
+}
+#pesquisa > div:last-child > div:first-child > button {
+  min-width:0;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#pesquisa [data-kt-song-grid] > article :is(h2,h3,h4) {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#pesquisa [data-kt-song-grid] > article > :last-child:has(>button) {
+  justify-items:stretch;
+}
+
+#pesquisa > div:first-child:has(>h1){grid-template-columns:minmax(0,1fr) clamp(108px,34vw,138px)}
+#pesquisa > div:first-child:has(>h1)>button{white-space:normal;text-align:center}
