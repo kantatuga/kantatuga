@@ -32,7 +32,7 @@ if(!sameOriginFrame||slug==='kantatuga'||!(/^[a-z0-9][a-z0-9-]{0,40}$/).test(slu
    catch{await signOut(auth).catch(()=>{});}
   }
   form.hidden=false;
-  void who().then(name=>{if(name)venue.textContent=slug==='lkmusic'&&name==='lkmusic'?'LK Music':name;}).catch(()=>{});
+  if(slug!=='lkmusic')void who().then(name=>{if(name)venue.textContent=name;}).catch(()=>{});
   byId('toggle').onclick=()=>{
    const p=form.elements.password,t=byId('toggle'),show=p.type==='password';
    p.type=show?'text':'password';t.textContent=show?'Ocultar':'Ver';t.setAttribute('aria-pressed',String(show));t.setAttribute('aria-label',show?'Ocultar palavra-passe':'Mostrar palavra-passe');
