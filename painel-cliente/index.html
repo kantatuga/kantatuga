@@ -1365,12 +1365,24 @@ const ktTenantRaw=new URLSearchParams(location.search).get('cliente')||'';
 const ktTenantSlug=ktTenantRaw&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(ktTenantRaw)&&ktTenantRaw!=='kantatuga'?ktTenantRaw:'';
 const ktOperatorBuild=true;
 const ktTenantKey=ktTenantRaw===null?'':'kt-online-'+(ktTenantSlug||'invalido')+':';
+const ktAgendaEnabled=!!ktTenantSlug;
+const ktAutoKey=ktTenantKey+"kantatuga.operador.rececao-automatica.v1";
+function ktAutoOwner(){try{return sessionStorage.getItem(ktAutoKey)||'';}catch{return '';}}
+function ktAutoAssign(id){try{if(id)sessionStorage.setItem(ktAutoKey,id);else sessionStorage.removeItem(ktAutoKey);}catch{}}
 const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
   getItem:key=>window.localStorage.getItem(ktTenantKey+key),
   setItem:(key,value)=>window.localStorage.setItem(ktTenantKey+key,value),
   removeItem:key=>window.localStorage.removeItem(ktTenantKey+key)
 };
-</script><link rel="stylesheet" href="./entrada.css"></head><body><div class="shell" inert hidden>
+</script><link rel="stylesheet" href="./entrada.css"><link rel="stylesheet" href="./agenda/agenda.css?v=operador-1"><script defer src="./agenda/agenda.js?v=operador-1"></script>
+<style>
+#rq-control-bar[hidden],#kt-firebase,#nav-links a[hidden]{display:none!important}
+#stage-actions>.badge{min-width:0}
+#stage-actions>.badge>.status-cell{flex:0 0 var(--icon-track,24px)}
+#kt-stage-session-label{display:block;flex:1;min-width:0;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;line-height:1.25}
+#kt-stage-session-label::-webkit-scrollbar{display:none}
+@media(min-width:761px){#stage-actions>.badge{width:148px;flex:0 0 148px}}
+</style></head><body><div class="shell" inert hidden>
 <aside class="nav" id="navigation" aria-label="Navegação"><div class="brand kt-sidebar-brand" id="kt-sidebar-brand" hidden><img id="kt-sidebar-logo" alt="Logótipo da app"></div><nav class="menu-panel" aria-labelledby="menu-heading"><h2 id="menu-heading" class="menu-heading">Menu</h2><div class="nav-links" id="nav-links"><a class="current" href="#inicio" aria-current="page"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg></span><span>Palco Principal</span></a><a href="#clientes" hidden inert aria-hidden="true"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm3-4a4 4 0 0 1 0 8"/></svg></span><span>Clientes</span></a><a href="#catalogo-interno"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><span>Catálogo Interno</span></a><a href="#catalogo-externo"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span>Catálogo Externo</span></a><a href="#conteudos-pagina"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v6H3zM3 14h7v6H3zM14 14h7v6h-7z"/></svg></span><span>Conteúdos Página</span></a><a href="#layout-e-cores"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-3.7 1.4 1.4 0 0 1 .8-2.6H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7zM7 11h.01M10 7h.01M15 7h.01M18 10h.01"/></svg></span><span>Layout e Cores</span></a><a href="#historico"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6m3-4v5l3 2"/></svg></span><span>Histórico</span></a><a href="#acesso"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-5 3v4"/></svg></span><span>Acesso</span></a></div></nav><div id="session-actions" class="session-actions" aria-label="Sessão do evento">
  <button class="btn" type="button" id="session-new" aria-expanded="false" aria-controls="session-dialog"><svg class="session-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 9h16m-8 3v5m-2.5-2.5h5"/></svg><span>Criar sessão</span></button>
  <button class="btn" type="button" id="session-end"><svg class="session-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h7l5 5v13H6zM13 3v6h5m-6 2v6m-2.5-2.5L12 17l2.5-2.5"/></svg><span>Terminar e guardar PDF</span></button>
@@ -1381,7 +1393,15 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
  </div>
  <output id="session-status" role="status" hidden></output>
 </div>
-<div class="nav-session"><span>●</span><div><strong>Sessão de teste</strong><small>Reinicia ao recarregar</small></div></div></aside>
+<div class="nav-session"><span>●</span><div><strong>Sessão de teste</strong><small>Reinicia ao recarregar</small></div></div><section id="ag-mini" aria-label="Calendário rápido">
+ <a href="#agenda" id="ag-link"><span aria-hidden="true">▦</span> Agenda</a>
+ <div class="ag-mini-calendar">
+  <div class="ag-mini-toolbar"><button type="button" id="ag-mini-prev" aria-label="Mês anterior">‹</button><strong id="ag-mini-month"></strong><button type="button" id="ag-mini-next" aria-label="Mês seguinte">›</button></div>
+  <div class="ag-mini-week" aria-hidden="true"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div>
+  <div class="ag-mini-days" id="ag-mini-days" role="group" aria-label="Dias do mês na Agenda"></div>
+ </div>
+</section>
+</aside>
 <main id="inicio"><header class="top"><div class="top-title"><div class="title-card"><h1 class="title-strip" id="app-title">Controlo de palco</h1><p class="muted" id="stage-subtitle">Gestão da sessão de karaoke em tempo real<span class="flow-note"> · Palco manual</span><span id="ac-stage-venue" hidden></span></p><p class="muted" id="catalog-subtitle" hidden>Gestão e consulta do repertório de karaoke</p><p class="muted" id="external-subtitle" hidden>PDFs de outras empresas e músicas adicionadas à mão</p></div></div><div class="actions" id="stage-actions"><span class="badge"><span class="icon-cell status-cell" aria-hidden="true"><span class="live-dot"></span></span><span id="kt-stage-session-label">Sessão do Master</span></span><button class="btn purple" type="button" id="ev-open" aria-controls="event-view"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-3m5 3V9m5 7V5"/></svg></span><span>Estatísticas</span></button><details id="kt-admin-menu"><summary>Administrador</summary><div class="kt-admin-options"><a id="kt-admin-open" href="#inicio">Abrir painel</a><button type="button" id="kt-admin-logout">Terminar sessão</button></div></details></div></header>
 <div id="kt-server-mode-link" hidden><a class="btn" href="/">Sessão do servidor</a></div><div id="ac-live-alerts" hidden><div id="ac-live-bar" hidden></div><div id="ac-live-toast" hidden></div></div>
 
@@ -1896,6 +1916,33 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
 </section>
 
 </div>
+</div>
+<div id="agenda-view" class="dashboard-frame catalog" hidden>
+ <section class="cat-section" id="kt-agenda" aria-labelledby="ag-title">
+  <h2 class="panel-heading" id="ag-title"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zm0 5h16M8 3v4m8-4v4"/></svg></span><span class="panel-label">Agenda de eventos</span></h2>
+  <div class="ag-toolbar">
+   <button type="button" id="ag-prev" class="btn" aria-label="Mês anterior">‹</button><h3 id="ag-month" aria-live="polite"></h3>
+   <button type="button" id="ag-next" class="btn" aria-label="Mês seguinte">›</button><button type="button" id="ag-today" class="btn">Hoje</button>
+  </div>
+  <div class="ag-week" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+  <div class="ag-days" id="ag-days" role="group" aria-label="Dias do mês"></div>
+  <div class="ag-daybar"><h3 id="ag-day-title"></h3><button type="button" id="ag-new" class="btn purple">Novo evento</button></div>
+  <p class="ag-empty" id="ag-empty">Nenhum evento marcado neste dia.</p>
+  <ul id="ag-list" class="ag-list" aria-label="Eventos desta data" hidden></ul>
+  <form id="ag-form" hidden>
+   <h3 id="ag-form-title"></h3>
+   <div class="ag-form-fields">
+    <label>Nome do evento<input id="ag-name" required maxlength="100"></label>
+    <label>Data<input id="ag-date" type="date" min="1900-01-01" max="2099-12-31" required></label>
+    <label>Hora (opcional)<input id="ag-time" type="time"></label>
+    <label>Local (opcional)<input id="ag-place" maxlength="120"></label>
+   </div>
+   <div class="ag-actions"><button type="button" class="btn" id="ag-cancel">Cancelar</button><button type="submit" class="btn purple">Guardar evento</button></div>
+  </form>
+  <div id="ag-confirm" hidden><span id="ag-confirm-text"></span><div class="ag-actions"><button type="button" class="btn" id="ag-confirm-no">Cancelar</button><button type="button" class="btn" id="ag-confirm-yes">Confirmar eliminação</button></div></div>
+  <p id="ag-status" role="status"></p>
+  <p class="ag-help">A Agenda fica guardada neste navegador. Marcar um evento não inicia a sessão no Palco.</p>
+ </section>
 </div>
 <div class="dashboard-frame catalog" id="event-view" aria-label="Gestão e Estatísticas do Evento" hidden>
  <section class="cat-section" aria-labelledby="ev-header">
@@ -4943,7 +4990,7 @@ function evRead(){
   const saved=JSON.parse(ktLocalStorage.getItem(evKey)||"null");
   if(!saved||!Array.isArray(saved.items))return initial();
   const items=saved.items.filter(r=>r&&typeof r.id==="string"&&/^[a-z0-9-]+$/.test(r.id)&&evClean(r.name,100)&&/^\d{4}-\d{2}-\d{2}$/.test(r.date))
-   .map(r=>({id:r.id,name:evClean(r.name,100),date:r.date,url:evPublic(r.url),requestsOpen:r.requestsOpen===true,skipInitial:r.skipInitial===true,managed:r.managed===true,ended:r.ended===true,
+   .map(r=>({id:r.id,name:evClean(r.name,100),date:r.date,url:evPublic(r.url),requestsOpen:r.requestsOpen===true,skipInitial:r.skipInitial===true,managed:r.managed===true,ended:r.ended===true,rececaoAuto:r.rececaoAuto===true,
     singers:Array.isArray(r.singers)?r.singers.filter(s=>s&&evClean(s.name,120)).map(s=>({name:evClean(s.name,120),song:evClean(s.song,250)})):[]}));
   return {active:items.some(r=>r.id===saved.active)?saved.active:(items[0]?.id||""),items};
  }catch{return initial();}
@@ -5328,7 +5375,8 @@ function rqRead(){
  }catch{return {verified:false,id:"",open:false};}
 }
 function rqRefresh(){
- const current=rqRead(),open=current.open;
+ const current=rqRead(),open=current.open,live=evActive();
+ $("rq-control-bar").hidden=!live?.managed||live.ended||live.rececaoAuto;
  rqElement("state").textContent=open?"Pedidos abertos":"Pedidos fechados";
  rqElement("open").disabled=!current.id||current.ended;
  rqElement("close").disabled=!current.id;
@@ -5528,18 +5576,26 @@ function route(){
   scroller.setAttribute("tabindex","0");
  } else scroller.removeAttribute("tabindex");
 
+ const showAgenda=ktAgendaEnabled&&path==="#agenda";
+ $("ag-mini").hidden=!ktAgendaEnabled;
+ $("agenda-view").hidden=!showAgenda;
+ document.documentElement.classList.toggle("kt-agenda-route",showAgenda);
+ const footer=$("panel-copyright"),footParent=showAgenda?scroller.parentElement:scroller;
+ if(footer.parentElement!==footParent)footParent.append(footer);
+ if(showAgenda)$("ag-link").setAttribute("aria-current","page");
+ else $("ag-link").removeAttribute("aria-current");
  const showCatalog=path==="#catalogo-interno"||path==="#listagem",showExternal=path==="#catalogo-externo";
- const showContents=path==="#conteudos-pagina",showPreview=path==="#pre-visualizacao-pagina",showLayout=path==="#layout-e-cores",showClients=path==="#clientes",showEvent=path==="#estatisticas-evento",showHistory=path==="#historico",showAccess=path==="#acesso";
+ const showContents=path==="#conteudos-pagina",showPreview=path==="#pre-visualizacao-pagina",showLayout=path==="#layout-e-cores",showClients=false,showEvent=path==="#estatisticas-evento",showHistory=path==="#historico",showAccess=path==="#acesso";
  document.documentElement.classList.toggle("kt-clients-route",showClients);
- const title=showCatalog?"Catálogo Interno":showExternal?"Catálogo Externo":showContents?"Conteúdos Página":showPreview?"Pré-visualização":showLayout?"Layout e Cores":showClients?"Clientes":showEvent?"Estatísticas do Evento":showHistory?"Histórico":showAccess?"Acesso":"Controlo de palco";
+ const title=showAgenda?"Agenda":showCatalog?"Catálogo Interno":showExternal?"Catálogo Externo":showContents?"Conteúdos Página":showPreview?"Pré-visualização":showLayout?"Layout e Cores":showClients?"Clientes":showEvent?"Estatísticas do Evento":showHistory?"Histórico":showAccess?"Acesso":"Controlo de palco";
  $("app-title").textContent=title;
  document.title="KantaTuga | "+title;
- for(const id of ["stage-view","stage-actions","stage-subtitle"])$(id).hidden=showCatalog||showExternal||showContents||showPreview||showLayout||showClients||showEvent||showHistory||showAccess;
+ for(const id of ["stage-view","stage-actions","stage-subtitle"])$(id).hidden=showAgenda||showCatalog||showExternal||showContents||showPreview||showLayout||showClients||showEvent||showHistory||showAccess;
  for(const id of ["catalog-view","catalog-subtitle"])$(id).hidden=!showCatalog;
  for(const id of ["external-view","external-subtitle"])$(id).hidden=!showExternal;
  $("contents-view").hidden=!showContents;$("cp-preview").hidden=!showPreview;$("panel-copyright").hidden=showPreview;document.documentElement.classList.toggle("kt-admin-footer",!showPreview);$("layout-view").hidden=!showLayout;$("clients-view").hidden=!showClients;$("event-view").hidden=!showEvent;$("history-view").hidden=!showHistory;if(showHistory)histRender();$("access-view").hidden=!showAccess;rqRefresh();
  for(const link of $("nav-links").querySelectorAll("a")){
-  const active=link.hash===(showCatalog?"#catalogo-interno":showExternal?"#catalogo-externo":showContents||showPreview?"#conteudos-pagina":showLayout?"#layout-e-cores":showClients?"#clientes":showHistory?"#historico":showAccess?"#acesso":"#inicio");
+  const active=!showAgenda&&link.hash===(showCatalog?"#catalogo-interno":showExternal?"#catalogo-externo":showContents||showPreview?"#conteudos-pagina":showLayout?"#layout-e-cores":showClients?"#clientes":showHistory?"#historico":showAccess?"#acesso":"#inicio");
   link.classList.toggle("current",active);
   if(active)link.setAttribute("aria-current","page");
   else link.removeAttribute("aria-current");
@@ -7047,10 +7103,11 @@ cpShowCard(0);
   e.preventDefault();if(busy||current()||(evActive()?.managed&&!gate().ended))return;
   const name=evClean(byId('session-name').value,100),date=byId('session-date').value;
   if(!name||!validDate(date)){say('Indica o nome e a data do evento.');return;}
-  const entry={...evNew(name,date),managed:true,skipInitial:true};
+  const entry={...evNew(name,date),managed:true,skipInitial:true,rececaoAuto:true};
   if(!evPersist({active:entry.id,items:[entry,...evState.items]})){say('Não foi possível iniciar a sessão.');return;}
+  ktAutoAssign(entry.id);
   rows=[];people.clear();peoplePage=0;$('query').value='';queueSelection=null;history=[];enteredAt=Date.now();evSelected=entry.id;evLastObserved=null;
-  start(null);evRender(true);create.reset();showForm(false);say('Sessão iniciada: '+entry.name+'. Pedidos fechados.');
+  start(null);evRender(true);create.reset();showForm(false);say('Sessão iniciada: '+entry.name+'. A receção começa automaticamente quando o Palco estiver online.');
   location.hash='#inicio';byId('session-end').focus({preventScroll:true});
  });
  byId('session-end').addEventListener('click',()=>{
@@ -7063,6 +7120,7 @@ cpShowCard(0);
  byId('session-confirm-end').addEventListener('click',async()=>{
   const event=evActive();
   if(busy||current()||!event?.managed||gate().id!==event.id||gate().ended){confirm.hidden=true;return;}
+  if(event.rececaoAuto)ktAutoAssign('');
   confirm.hidden=true;busy=true;syncButtons();
   try{
    if(!evPersist(evState,{id:event.id,open:false}))throw Error('Fecho de pedidos falhou');
@@ -7171,7 +7229,33 @@ cpShowCard(0);
  setInterval(sync,2000);
  document.addEventListener("kt-session-update",sync);
 })();
-</script><script type="module" nonce="KT_NONCE_TOKEN" src="./firebase-producao/ponte.js"></script><section id="operador-entrada" aria-labelledby="operador-titulo">
+(function(){
+ const label=$("kt-stage-session-label");
+  let frame=0;
+  const fit=()=>{
+   cancelAnimationFrame(frame);
+   frame=requestAnimationFrame(()=>{
+    label.style.fontSize="";
+    label.title=label.textContent;
+    if(label.clientWidth){
+     const max=parseFloat(getComputedStyle(label).fontSize);
+     let size=max;
+     while(label.scrollWidth>label.clientWidth+1&&size>10){
+      size=Math.max(10,size-.25);
+      label.style.fontSize=size+"px";
+     }
+    }
+    if(label.clientWidth&&label.scrollWidth>label.clientWidth+1)label.tabIndex=0;
+    else label.removeAttribute("tabindex");
+   });
+  };
+  new MutationObserver(fit).observe(label,{childList:true,characterData:true,subtree:true});
+  if(typeof ResizeObserver==="function")new ResizeObserver(fit).observe(label.parentElement);
+  addEventListener("resize",fit);
+  fit();
+
+})();
+</script><script type="module" nonce="KT_NONCE_TOKEN" src="./firebase-producao/ponte.js?v=palco-auto-1"></script><section id="operador-entrada" aria-labelledby="operador-titulo">
 <div class="operador-topo">FAZ O TEU PEDIDO DIRETAMENTE ATRAVÉS DO SITE!</div>
 <header class="operador-nav"><nav aria-label="Navegação"><a id="operador-inicio" href="../">Início</a><a id="operador-catalogo" href="../">Catálogo</a><a id="operador-externo" href="../">Catálogo Externo</a><a id="operador-pesquisa" href="../">Pesquisa A–Z</a></nav><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5-2 8-5.8 8-10V5l-8-3-8 3v7c0 4.2 3 8 8 10zM9 12l2 2 4-4"/></svg></header>
 <div class="operador-banner"><strong>REPERTÓRIO<br>EXCLUSIVO</strong><p>Escolhe a tua música favorita no catálogo oficial e envia o teu pedido direto para o palco.</p></div>

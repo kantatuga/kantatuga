@@ -1,0 +1,79 @@
+#kt-agenda{--ag-line:var(--surface-edge,#ddd6ec);min-width:0}
+#kt-agenda .ag-toolbar{display:grid;grid-template-columns:42px minmax(0,1fr) 42px auto;align-items:stretch;border-bottom:1px solid var(--ag-line)}
+#kt-agenda .ag-toolbar h3{margin:0;padding:8px;display:grid;place-items:center;text-align:center;text-transform:capitalize}
+#kt-agenda .btn{border-radius:0;margin:0;min-height:38px}
+#kt-agenda .ag-toolbar .btn{border:0;border-inline-end:1px solid var(--ag-line)}
+#kt-agenda .ag-toolbar .btn:last-child{border-inline-end:0}
+#kt-agenda :is(.ag-week,.ag-days){display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#kt-agenda .ag-week span{text-align:center;padding:5px 0;font-weight:700;font-size:.81rem;background:#efebf8;border-bottom:1px solid var(--ag-line)}
+#kt-agenda .ag-day{position:relative;display:grid;place-items:center;min-height:43px;background:#fff;color:#2b2041;border:0;border-bottom:1px solid var(--ag-line);border-inline-end:1px solid var(--ag-line);font-weight:680;min-width:0;padding:0}
+#kt-agenda .ag-day:nth-child(7n){border-inline-end:0}
+#kt-agenda .ag-day.ag-adjacent{color:#655e74;background:#faf9fd}
+#kt-agenda .ag-day[aria-current="date"]{box-shadow:inset 0 0 0 1px #b7a3d8}
+#kt-agenda .ag-day[aria-pressed="true"]{color:#fff;background:#57199a}
+#kt-agenda .ag-count{position:absolute;inset:auto 2px 2px auto;background:#eee3fc;color:#4b1883;padding:0 3px;min-width:13px;font-size:.67rem}
+#kt-agenda :is(button,input):focus-visible{outline:2px solid #6f29bf;outline-offset:-2px;z-index:1}
+#kt-agenda .ag-daybar{display:flex;justify-content:space-between;align-items:stretch;border-bottom:1px solid var(--ag-line)}
+#kt-agenda .ag-daybar h3{padding:9px 10px;margin:0;text-transform:capitalize;font-size:.96rem;overflow-wrap:anywhere}
+#kt-agenda :is(.ag-help,.ag-empty,#ag-status){margin:0;padding:8px 10px;font-size:.82rem}
+#kt-agenda #ag-status:empty{display:none}
+#kt-agenda .ag-list{list-style:none;padding:0;margin:0}
+#kt-agenda .ag-list li{display:flex;justify-content:space-between;align-items:stretch;border-bottom:1px solid var(--ag-line);min-width:0}
+#kt-agenda .ag-list li>div:first-child{min-width:0;padding:7px 10px;overflow-wrap:anywhere}
+#kt-agenda .ag-list small{display:block;color:#554965}
+#kt-agenda .ag-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:stretch}
+#kt-agenda .ag-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px 10px}
+#kt-agenda .ag-form-fields label{min-width:0;display:grid;gap:3px}
+#kt-agenda .ag-form-fields input{width:100%;min-width:0;min-height:36px;border:1px solid var(--ag-line);border-radius:0;padding:5px 8px}
+#kt-agenda :is(form,#ag-confirm){border-bottom:1px solid var(--ag-line);background:#faf8ff}
+#kt-agenda #ag-form-title,#kt-agenda #ag-confirm-text{display:block;margin:0;padding:8px 10px;font-size:.94rem}
+@media(min-width:1050px){#kt-agenda .ag-day{min-height:52px}}
+@media(max-width:480px){#kt-agenda .ag-toolbar{grid-template-columns:35px minmax(0,1fr) 35px auto}#kt-agenda .ag-day{min-height:41px}}
+#ag-mini{width:100%;margin:0;min-width:0;background:#f9f7fe;border-bottom:1px solid var(--surface-edge,#ddd6ec)}
+#ag-mini #ag-link{display:flex;align-items:center;gap:7px;margin:0;padding:6px 8px;min-height:31px;border-radius:0;font-size:.81rem;font-weight:720;border-bottom:1px solid var(--surface-edge,#ddd6ec)}
+#ag-mini #ag-link[aria-current="page"]{background:#e8dcf9;color:#482779}
+#ag-mini :is(.ag-mini-week,.ag-mini-days){display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#ag-mini .ag-mini-toolbar{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;align-items:center;text-align:center;border-bottom:1px solid var(--surface-edge,#ddd6ec);font-size:.77rem;text-transform:capitalize}
+#ag-mini .ag-mini-week span{min-width:0;padding:2px 0;text-align:center;font-size:.62rem;font-weight:700;color:#54486a}
+#ag-mini button{padding:0;margin:0;width:100%;min-width:0;min-height:20px;border:0;border-radius:0;background:transparent;color:#281b40;font-size:.69rem}
+#ag-mini .ag-day{position:relative}
+#ag-mini .ag-day.ag-adjacent{color:#6b6376}
+#ag-mini .ag-day[aria-current="date"]{box-shadow:inset 0 0 0 1px #b7a3d8}
+#ag-mini .ag-day[aria-pressed="true"]{background:#57199a;color:white;font-weight:750}
+#ag-mini .ag-day small{display:block;width:4px;height:4px;position:absolute;inset:auto 2px 2px auto;border-radius:50%;background:#963dec;color:transparent;font-size:0}
+#ag-mini .ag-day[aria-pressed="true"] small{background:#f8e9ff}
+@media(max-width:900px),(max-height:730px){#ag-mini .ag-mini-calendar{display:none}}
+:is(#kt-agenda,#ag-mini) .ag-day.ag-has-event{background:#f9dbe2;color:#8b1736;font-weight:780}
+:is(#kt-agenda,#ag-mini) .ag-day.ag-has-event[aria-pressed="true"]{background:#a51e42;color:#fff;box-shadow:inset 0 0 0 1px #831334}
+#kt-agenda .ag-day.ag-has-event small{background:#fff2f5;color:#8b1736}
+#ag-mini .ag-day.ag-has-event small{background:currentColor}
+#ag-mini .ag-mini-toolbar button,#ag-mini .ag-day{display:grid;place-items:center;text-align:center}
+#ag-mini .ag-mini-toolbar,#kt-agenda :is(.ag-toolbar h3,.ag-daybar h3){text-transform:none}
+
+/* Só a Agenda termina à altura real do conteúdo. Os outros menus mantêm o rodapé fixo. */
+html.kt-admin-footer.kt-agenda-route,html.kt-admin-footer.kt-agenda-route body{
+  height:auto;overflow:visible;scroll-padding-bottom:0;
+}
+.kt-admin-footer.kt-agenda-route .shell{
+  height:auto;min-height:0;padding-bottom:0;gap:0;grid-template-rows:auto auto;
+}
+.kt-admin-footer.kt-agenda-route .shell>#inicio{
+  overflow:visible;min-height:0;padding-bottom:0;
+}
+.kt-admin-footer.kt-agenda-route .shell>#inicio>#agenda-view{flex:none;margin-bottom:0}
+.kt-admin-footer.kt-agenda-route .shell>#inicio>.top{min-height:0;margin-bottom:0}
+.kt-admin-footer.kt-agenda-route #panel-copyright{
+  position:static;grid-column:1/-1;grid-row:2;height:auto;min-height:32px;
+}
+@media(min-width:901px){
+  .kt-agenda-route .shell>.nav{contain:size;min-height:0}
+}
+/* A miniagenda usa a altura disponível sem ficar cortada pelo rodapé. */
+@media(min-width:901px) and (min-height:731px){
+ .kt-agenda-route .shell>.nav #nav-links>a{min-height:30px;padding-block:0}
+ .kt-agenda-route .shell>.nav #nav-links .icon-cell{min-height:29px;height:29px}
+ .kt-agenda-route #ag-mini{display:flex;flex-direction:column;flex:1 0 151px;border-bottom:0}
+ .kt-agenda-route #ag-mini .ag-mini-calendar{display:flex;flex-direction:column;flex:1;min-height:0}
+ .kt-agenda-route #ag-mini .ag-mini-days{flex:1;grid-auto-rows:minmax(14px,1fr)}
+ .kt-agenda-route #ag-mini .ag-day{min-height:14px}
+}

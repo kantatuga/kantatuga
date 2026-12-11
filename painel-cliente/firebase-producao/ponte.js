@@ -22,7 +22,7 @@ const sharedCatalog=ref(db,'kt-v1/kantatuga/catalogo');
 const clientProfile=k=>ref(db,'kt-clientes-registo-v1/'+k);
 let stageName='';
 const sessionLabel=getEl('kt-stage-session-label');
-if(ktTenantRaw!==null)sessionLabel.textContent='Sessão do cliente';
+if(ktTenantRaw!==null)sessionLabel.textContent=ktTenantSlug==='lkmusic'?'Sessão do LK Music':'Sessão do cliente';
 const publicURL='https://kantatuga.github.io/kantatuga/';
 const status=s=>{if(getEl('kt-fb-status').textContent!==s)getEl('kt-fb-status').textContent=s;};
 const form=entryForm,catForm=getEl('kt-fb-catalogo');
@@ -63,7 +63,7 @@ async function restore(){
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
   if(location.hash==='#clientes')location.hash='#inicio';
   getEl('kt-fb-ficticio').hidden=ktTenantRaw!==null||Object.keys(catalog).length>0;
-  status(armed?'Firebase ligado. A retomar os pedidos online.':'Firebase ligado. Usa «Pedidos Abertos» para receber pedidos online.');
+  status(armed?'Ligação restabelecida. A retomar os pedidos.':'Ligação estabelecida.');
   sync();
  }catch(e){
   if(e?.code==='PERMISSION_DENIED'||String(e?.message).includes('Permission denied')){
@@ -155,7 +155,7 @@ async function leave(fromMenu=false){
  if(action.disabled)return;
  action.disabled=true;logout.disabled=true;
  getEl('kt-admin-menu').open=false;
- const closeGate=armed;
+ const closeGate=armed;ktAutoAssign('');
  armed=false;
  try{
   if(closeGate){
@@ -216,12 +216,18 @@ extOnlineButton.addEventListener('click',async ()=>{
 });
 setInterval(refreshExtOnline,500);
 async function sync(){
- if(!ready||!dbOnline||!armed||busy)return;
+ if(!ready||!dbOnline||busy)return;
  const e=evActive(), state=rqRead(), key=e?.id||'sem-evento';
  if(!/^[A-Za-z0-9_-]{1,80}$/.test(key))return;
- const open=!!(e?.managed&&state.open&&state.verified&&!state.ended&&state.id===key&&Object.keys(catalog).length);
+ const automatic=e?.rececaoAuto===true;
+ const owns=automatic&&ktAutoOwner()===key;
+ const eligible=!!(e?.managed&&state.verified&&!state.ended&&state.id===key&&Object.keys(catalog).length);
+ if(!armed&&!(owns&&eligible))return;
  busy=true;
  try{
+  if(owns&&eligible&&!state.open)rqSet(true);
+  const open=eligible&&(automatic?owns&&rqRead().open:state.open);
+  if(open&&automatic)armed=true;
   const gate=key+'|'+open;
   if(gate!==lastGate||open&&now()-lastWrite>=15000){
    await set(at('estado'),{evento:key,aberto:open,ate:open?Math.round(now()+45000):0});
@@ -229,7 +235,7 @@ async function sync(){
    setMarker(open?key:"");
    status(open?"Firebase ligado · Pedidos online abertos.":"Firebase ligado · Pedidos online fechados.");
   }
-  if(!open)return;
+  if(!open){if(automatic)armed=false;return;}
   if(eventId!==key){recorded.clear();eventId=key;}
   const [incomingSnap,receiptsSnap]=await Promise.all([get(at('entrada/'+key)),get(at('recibo/'+key))]);
   const receipts=receiptsSnap.val()||{};
@@ -256,7 +262,8 @@ setInterval(()=>{
  else sync();
 },2000);
 window.addEventListener('hashchange',()=>{if(location.hash==='#clientes')location.hash='#inicio';});
-auth.onAuthStateChanged(u=>{if(!u&&ready){ready=false;armed=false;setMarker('');showStage(false);}});
+auth.onAuthStateChanged(u=>{if(!u&&ready){ready=false;armed=false;ktAutoAssign('');setMarker('');showStage(false);}});
 document.addEventListener('kt-session-update',sync);
 window.addEventListener('focus',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
+
