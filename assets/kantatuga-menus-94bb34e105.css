@@ -1,0 +1,613 @@
+nav[aria-label="Navegação principal"] > div:first-child {
+  min-height: 44px;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:first-child > button {
+  min-height: 44px;
+  font-size: clamp(9px, 2.85vw, 11px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child > :is(button,a) {
+  height: 44px;
+  border-radius: 6px;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child svg {
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 640px) {
+  nav[aria-label="Navegação principal"] > div:first-child > div:first-child {
+    gap: 12px;
+  }
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:first-child > span[aria-hidden="true"] {
+  display: inline;
+  flex: none;
+  color: var(--app-nav-text);
+  opacity: .48;
+  font-size: 9px;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  nav[aria-label="Navegação principal"] > div:first-child > div:first-child {
+    gap: 1px;
+  }
+}
+@media (max-width: 639px) {
+  nav[aria-label="Navegação principal"] > div:first-child > div:first-child > button {
+    font-size: clamp(9px, 2.77vw, 11px);
+  }
+}
+
+/* Proposta: apresentação apenas. Conteúdos, contadores e ações continuam os mesmos. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) { background:var(--app-page-bg); }
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #root > div {
+  --stage-design-width: 1040px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #root > div > :first-child { padding-block: 7px; }
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) header { background:var(--app-card-bg) !important; }
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) header nav > div { max-width:var(--stage-design-width); }
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] {
+  width:calc(100% - 24px); max-width:var(--stage-design-width);
+  margin:12px auto 0;
+  border-radius:5px;
+  box-shadow:0 10px 24px #2514491a;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child {
+  min-height:182px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child > img {
+  object-position:73% 27%;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child > div:nth-of-type(1) {
+  background-image:linear-gradient(90deg, var(--app-hero-bg), color-mix(in srgb,var(--app-hero-bg) 85%,transparent) 43%,transparent) !important;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child > div:nth-of-type(2) {height:80%;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child > div:last-child {
+  padding:22px 18px; margin-inline:0; align-self:stretch;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] h1 {
+  font-size:clamp(28px,6.6vw,51px); line-height:.97; letter-spacing:-.043em;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] h1 + p {
+  margin-top:10px; font-size:12px; line-height:1.48; max-width:34ch;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :nth-child(2) {padding:0;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :nth-child(2) > div {
+  rotate:0deg !important; transform:none !important; margin:0; width:100%;
+  padding-block:4px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :nth-child(2) > div span {font-size:8px;}
+#inicio > :first-child {
+  justify-content:flex-start; padding:12px 12px 16px; gap:9px;
+  width:100%; margin-inline:auto; max-width:var(--stage-design-width); background:none!important;
+}
+#inicio > :first-child > * {max-width:none; border-radius:4px; box-shadow:none;}
+#inicio [data-testid="requests-status-banner"] {
+  border-color:var(--app-card-border)!important;
+  border-inline-start:3px solid var(--app-accent);
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child {
+  color:var(--app-heading-color)!important; background:var(--app-card-bg)!important;
+  padding:9px 10px; gap:6px; flex-wrap:nowrap;
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child > :first-child > span {
+  text-transform:none; letter-spacing:0; font-size:11px; white-space:normal;
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child > :first-child > svg {color:var(--app-accent);height:14px;width:14px;}
+#inicio [data-testid="requests-status-banner"] > div:first-child > :last-child {
+  color:var(--app-heading-color); background:var(--app-soft-bg); border:1px solid var(--app-card-border);
+  border-radius:4px; text-transform:none; letter-spacing:0; font-size:10px; padding:4px 6px;
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child > :last-child[class*="emerald"] {
+  background:#e9fff0;color:#145333;border-color:#abdfbc;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:first-child,
+#inicio > :first-child > div:has(h2) > div:first-child {
+  background:var(--app-card-bg)!important;color:var(--app-heading-color)!important;
+  border-bottom:1px solid var(--app-card-border); padding:10px 12px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] h2,
+#inicio > :first-child > div:has(h2) > div:first-child h2 {
+  text-transform:none;letter-spacing:0;font-size:13px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:first-child > span {
+  color:var(--app-muted-text); font-size:10px; font-weight:500;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div {padding-block:10px;}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :first-child {
+  border-radius:4px;height:26px;width:26px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child {
+  display:flex;flex-direction:column-reverse;gap:4px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child { 
+  text-transform:none; letter-spacing:normal; font-size:10px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :last-child {font-size:21px;}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:last-child {padding:8px 12px;}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:last-child p {font-size:10px;line-height:1.5;}
+#inicio > :first-child > div:has(h2) {text-align:left;}
+#inicio > :first-child > div:has(h2) > div:nth-child(2) {
+  padding:10px 12px; background:var(--app-card-bg) !important;
+}
+#inicio > :first-child > div:has(h2) > div:nth-child(2) > p:first-child {font-size:12px;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {padding-block:12px;}
+@media (min-width:768px) {
+  body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child {min-height:240px;}
+  body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :first-child > div:last-child {padding:35px;}
+  body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] h1 + p {font-size:15px;}
+  #inicio > :first-child {
+    display:grid;grid-template-columns:1fr .75fr;align-items:start;
+    gap:12px; padding:16px 0; width:calc(100% - 24px);
+  }
+  #inicio [data-testid="requests-status-banner"]{grid-column:1/-1;}
+}
+
+/* Revisão unificada da prévia. Apenas apresentação no Início. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #root > div {
+  --stage-design-width: 1040px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] {
+  margin:8px auto 0;
+  width:calc(100% - 20px);
+  border:1px solid var(--app-card-border);
+  border-bottom:0;
+  border-radius:4px 4px 0 0;
+  box-shadow:none;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :nth-child(2) > div {
+  padding-block:5px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] > :nth-child(2) > div:nth-child(2) {
+  border-top:1px solid #ffffff24;
+  border-bottom:0;
+}
+#inicio {
+  display:block;
+  flex:initial;
+  width:calc(100% - 20px);
+  max-width:var(--stage-design-width);
+  margin:0 auto;
+  border:1px solid var(--app-card-border);
+  border-block:0;
+}
+#inicio > :first-child {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+  padding:0;
+  gap:0;
+}
+#inicio > :first-child > * {
+  width:100%;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  border-bottom:1px solid var(--app-card-border)!important;
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child {
+  padding:10px 12px;
+  background:var(--app-soft-bg)!important;
+}
+#inicio [data-testid="requests-status-banner"] > div:first-child > :last-child:not([class*="emerald"]) {
+  background:var(--app-card-bg);
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:first-child {
+  padding-block:11px 8px;
+  border-bottom:0;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+  margin-inline:12px;
+  border-block:1px solid var(--app-card-border);
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:last-child {
+  border:0!important; background:var(--app-card-bg)!important;
+  padding-block:10px 12px;
+}
+#inicio section:has(h2):not([aria-label="Informação do Catálogo"]) {
+  background:var(--app-card-bg)!important;
+}
+#inicio section:has(h2):not([aria-label="Informação do Catálogo"]) [class*="rounded"] {
+  border-radius:4px;
+}
+#inicio section:has(h2):not([aria-label="Informação do Catálogo"]) > div:nth-child(2) {
+  gap:8px;padding:12px;
+}
+#inicio > :first-child > div:has(h2) > div:first-child {
+  border-bottom:0;padding:12px 12px 0;
+}
+#inicio > :first-child > div:has(h2) > div:nth-child(2) {
+  padding:7px 12px 12px;
+}
+#inicio > :nth-child(2) {
+  border:0!important;
+}
+#inicio > :nth-child(2) > div {
+  max-width:none;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {
+  width:calc(100% - 20px);
+  max-width:var(--stage-design-width);
+  margin:0 auto 10px;
+  border-radius:0 0 4px 4px;
+}
+
+/* Revisão da hierarquia e do rodapé. Mantém textos e ações. */
+#inicio > :first-child > section:has(#participants-song-search) > div:nth-child(2) {
+  background:color-mix(in srgb,var(--app-card-bg) 88%,var(--app-soft-bg));
+}
+#inicio section:has(#participants-song-search) h2 { font-size:clamp(15px,3.8vw,19px); letter-spacing:-.02em; }
+#inicio section:has(#participants-song-search) div:has(> label[for="participants-song-search"]) {
+  border-inline-start:3px solid var(--app-accent);
+  background:var(--app-card-bg)!important;
+  padding-inline:12px;
+}
+#inicio label[for="participants-song-search"] {font-size:clamp(15px,3.9vw,18px);}
+#inicio #participants-song-search {
+  background:var(--app-soft-bg)!important;
+  border-color:color-mix(in srgb,var(--app-accent) 32%,var(--app-card-border))!important;
+  border-radius:4px;
+  min-height:44px;
+}
+#inicio #participants-song-search:focus-visible {outline:2px solid var(--app-accent); outline-offset:1px;}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :last-child {letter-spacing:-.04em;}
+#inicio > :first-child > div:has(h2) > div:nth-child(2) {line-height:1.55;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {
+  border-top:1px solid #ffffff24;
+  padding:10px 8px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer > div {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  max-width:none;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer p {
+  max-width:100%;
+  white-space:nowrap;
+  overflow:visible;
+  text-overflow:clip;
+  font-size:clamp(9px, 2.45vw, 11.5px);
+  letter-spacing:0;
+  line-height:1.3;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer a {border-radius:4px;}
+@media (min-width:375px) {
+  body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {padding-inline:10px;}
+  body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer > div {
+    flex-direction:row;
+    justify-content:space-between;
+  }
+}
+
+/* Uma superfície contínua: mesmas arestas do aviso de topo ao rodapé. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #root > div {
+  max-width:var(--stage-design-width);
+  margin-inline:auto;
+  min-height:100dvh;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"],
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #inicio,
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {
+  width:100%;
+  margin:0;
+  border-inline:0;
+  border-radius:0;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) section[aria-label^="Destaque"] {border-top:0;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer {margin-top:auto;}
+
+/* Revisão visual dos cartões, sem mudar textos, estado ou ordem das ações. */
+#inicio {
+  --kt-line:var(--app-card-border);
+  --kt-surface:var(--app-card-bg);
+  --kt-tint:color-mix(in srgb,var(--app-card-bg) 65%,var(--app-soft-bg));
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:first-child {
+  padding:15px 16px 10px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] h2,
+#inicio > :first-child > div:has(h2) > div:first-child h2 {
+  font-size:clamp(15px,3.8vw,19px);
+  letter-spacing:-.02em;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+  margin:2px 16px 0;
+  border:1px solid var(--kt-line);
+  background:var(--kt-tint);
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div {
+  padding:11px 6px;
+  min-height:82px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :first-child {
+  background:transparent!important;
+  width:21px;height:21px;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :last-child {
+  font-size:clamp(21px,5.8vw,32px);line-height:1;
+  color:var(--app-heading-color);
+  font-variant-numeric:tabular-nums;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > div:last-child {padding:10px 16px 14px;}
+#inicio section[aria-label="Área de Participantes"] > div:first-child {
+  padding:13px 16px;
+  background:var(--kt-surface)!important;
+  color:var(--app-heading-color)!important;
+  border-block-end:1px solid var(--kt-line);
+  border-inline-start:3px solid var(--app-accent);
+}
+#inicio section[aria-label="Área de Participantes"] > div:first-child h2 {color:var(--app-heading-color);}
+#inicio section[aria-label="Área de Participantes"] > div:first-child h2 + * {
+  color:var(--app-muted-text);
+}
+#inicio section[aria-label="Área de Participantes"] > div:first-child > div > p {
+  color:var(--app-muted-text)!important;
+}
+#inicio section[aria-label="Área de Participantes"] > div:first-child > :last-child {
+  background:var(--app-soft-bg)!important;
+  color:var(--app-heading-color)!important;
+  border-color:var(--kt-line)!important;
+  border-radius:4px;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) {
+  padding:0;
+  background:var(--kt-surface);
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div {
+  margin:0;
+  padding:13px 16px;
+  border:0;
+  border-radius:0;
+  border-bottom:1px solid var(--kt-line);
+  background:var(--kt-surface)!important;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:first-child {
+  background:var(--kt-tint)!important;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(2) > .grid {
+  gap:0;
+  background:var(--kt-tint);
+  border:1px solid var(--kt-line);
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(2) > .grid > div {
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  padding:9px 10px;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(2) > .grid > div + div {
+  border-inline-start:1px solid var(--kt-line);
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:last-child:has(#participants-song-search) {
+  padding:14px 16px;
+  border:0;
+  background:var(--kt-tint)!important;
+}
+#inicio #participants-song-search {
+  background:var(--kt-surface)!important;
+}
+#inicio > :first-child > div:has(h2) > div:first-child {padding:14px 16px 0;}
+#inicio > :first-child > div:has(h2) > div:nth-child(2) {padding:8px 16px 14px;}
+
+/* Os cartões principais e dados do repertório tocam as laterais da peça. */
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+  margin:2px 0 0;
+  border-inline:0;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) {
+  padding:0!important;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div {
+  padding-inline:16px;
+  margin:0;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(2) > .grid {
+  margin-inline:-16px;
+  border-inline:0;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(2) > .grid > div {
+  padding-inline:16px;
+}
+#inicio section[aria-label="Área de Participantes"] > div:nth-child(2) > div:nth-child(3) > div:nth-child(2) {
+  border-inline:0;
+  border-bottom:0;
+  border-radius:0;
+  margin-inline:-16px;
+  padding-inline:16px;
+}
+
+/* Legendas do repertório: nunca cortar nem substituir texto por reticências. */
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+  align-items:stretch;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div {
+  padding:12px 5px;
+  justify-content:center;
+  text-align:center;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child {
+  min-width:0;
+  align-items:center;
+  justify-content:flex-start;
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-height:2.55em;
+  padding-inline:1px;
+  font-size:clamp(10px,2.7vw,12px);
+  line-height:1.28;
+  font-weight:600;
+  white-space:normal;
+  text-wrap:wrap;
+  overflow:visible;
+  overflow-wrap:break-word;
+  text-overflow:clip;
+}
+@media(min-width:640px) {
+  :is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {
+    min-height:2.55em;
+    font-size:12px;
+  }
+}
+
+/* A legenda mais comprida mantém-se numa linha, abaixo do número. */
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+  grid-template-columns:minmax(0,1fr) minmax(min(55%,170px),1.2fr) minmax(0,1fr);
+}
+:is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {
+  min-height:0;
+  white-space:nowrap;
+  font-size:clamp(10px,2.7vw,12px);
+}
+@media(min-width:640px) {
+  :is(#inicio,#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+/* Superfície contínua também no Catálogo, Catálogo Externo e Pesquisa. */
+main:is(#catalogo,#catalogo-externo,#pesquisa) {
+  max-width:var(--stage-design-width);
+  width:100%;
+  margin:0;
+  padding:0;
+  gap:0;
+  background:var(--app-card-bg);
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child {
+  margin:0;
+  padding:13px 15px;
+  border-bottom:1px solid var(--app-card-border);
+  border-inline-start:3px solid var(--app-accent);
+  background:var(--app-card-bg);
+  align-items:center;
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > h1 {
+  font-size:clamp(17px,4.7vw,23px);
+  letter-spacing:-.025em;
+  line-height:1.2;
+}
+main:is(#catalogo,#catalogo-externo,#pesquisa) > div:first-child > button { border-radius:4px; }
+main:is(#catalogo,#pesquisa) > section[aria-label="Informação do Catálogo"],
+main#catalogo > :nth-child(n+3),
+main#pesquisa > :last-child,
+main#catalogo-externo > section {
+  border-radius:0;
+  border-inline:0;
+  border-top:0;
+  border-bottom:1px solid var(--app-card-border);
+  box-shadow:none;
+  margin:0;
+}
+main:is(#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child {display:flex;flex-direction:column-reverse;gap:4px;min-width:0;}
+main:is(#catalogo,#pesquisa) section[aria-label="Informação do Catálogo"] > .grid > div > :last-child > :first-child {text-transform:none;letter-spacing:normal;}
+main#pesquisa > div:has(#catalogo-search) {
+  padding:12px 15px;
+  margin:0;
+  border-bottom:1px solid var(--app-card-border);
+  background:var(--app-soft-bg);
+}
+main#pesquisa #catalogo-search,
+main#catalogo-externo label:has(input[type="search"]) {
+  border-radius:4px;
+  box-shadow:none;
+  background:var(--app-card-bg);
+}
+main#catalogo-externo > section > div:first-child {
+  background:var(--app-card-bg);color:var(--app-heading-color);
+  border-bottom:1px solid var(--app-card-border);
+}
+main#catalogo-externo article {border-radius:4px;box-shadow:none;}
+/* Um texto personalizado comprido quebra em vez de sair da área visível. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer > div {flex-wrap:wrap;}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) footer p {
+  white-space:normal;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+
+/* Reduz só a altura; mantém tamanhos, rótulos, separadores e ações. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) nav[aria-label="Navegação principal"] > div:first-child {
+  min-height:40px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) nav[aria-label="Navegação principal"] > div:first-child > div:first-child > button {
+  min-height:40px;
+}
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) nav[aria-label="Navegação principal"] > div:first-child > div:last-child > :is(button,a) {
+  height:40px;
+}
+
+/* Os três atalhos partilham um só cartão; cada um mantém a sua ação. */
+body:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) nav[aria-label="Navegação principal"] > div:first-child {
+  padding-inline-end:2px;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child {
+  position:relative;
+  isolation:isolate;
+  gap:0;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child::before {
+  content:"";
+  position:absolute;
+  inset:4px 0;
+  border-radius:4px;
+  background:var(--app-soft-bg);
+  box-shadow:inset 0 0 0 1px var(--app-nav-border);
+  pointer-events:none;
+  z-index:-1;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child > :is(button,a) {
+  position:relative;
+  border-radius:4px;
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child > :is(button,a) + :is(button,a)::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  inset:9px auto 9px 0;
+  border-inline-start:1px solid var(--app-nav-border);
+}
+nav[aria-label="Navegação principal"] > div:first-child > div:last-child > :is(button,a):focus-visible {
+  outline:2px solid var(--app-accent);
+  outline-offset:-3px;
+  z-index:1;
+}
+@media (max-width:345px) {
+  nav[aria-label="Navegação principal"] > div:first-child > div:first-child > button {padding-inline:0;}
+}
+@media (max-width:345px) {
+  nav[aria-label="Navegação principal"] > div:first-child {padding-inline-start:3px;}
+}
+
+main#catalogo > :last-child:has([data-kt-song-grid]) {
+  padding:0;
+}
+main#catalogo [data-catalog-suggestion] {
+  margin:0;
+  border:none;
+  border-radius:0;
+  border-block-end:1px solid var(--app-card-border);
+  padding:10px 15px;
+}
+main#catalogo [data-catalog-suggestion] > span:first-child {border-radius:4px;}
+main#catalogo [data-kt-song-grid] {
+  gap:1px;
+  background:var(--app-card-border);
+}
+main#catalogo [data-kt-song-grid] > article {
+  border:none;
+  border-radius:0;
+  box-shadow:none;
+}
+main#catalogo [data-kt-song-grid] > article:focus-within { outline:2px solid var(--app-accent); outline-offset:-2px; }
