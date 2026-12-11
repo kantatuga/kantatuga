@@ -478,6 +478,10 @@ html,body{background:var(--stage-backdrop)}
 .external-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);border-bottom:1px solid var(--surface-edge)}
 .external-filters :is(input,select){border:0}
 .external-list-footer>span,.external-feedback>span{padding:7px 8px}
+#ext-pagination{justify-content:center;gap:4px;padding:4px}
+#ext-pagination[hidden]{display:none}
+#ext-pagination .btn{min-width:36px;font-size:1rem}
+#ext-pagination #ext-range{text-align:center}
 .external-feedback{border-top:1px solid var(--surface-edge);background:#eeeaf7}
 .external-table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:.82rem;text-align:left}
 .external-table :is(td,th){border-bottom:1px solid var(--surface-edge);border-right:1px solid var(--surface-edge);padding:4px 7px;overflow-wrap:anywhere;vertical-align:middle}
@@ -1483,6 +1487,15 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
  <span id="ext-online-status" role="status">Liga a conta do Palco para publicar o Catálogo Externo.</span>
  <button type="button" class="btn purple" id="ext-online-publish" disabled>Publicar no site</button>
 </div>
+ <section class="kt-aprovadas" aria-labelledby="ext-aprovadas-titulo" id="ext-aprovadas" hidden>
+  <h3 id="ext-aprovadas-titulo">Sugestões aprovadas</h3>
+  <ul id="ext-aprovadas-lista"></ul>
+  <nav aria-label="Paginação das sugestões aprovadas" id="ext-aprovadas-setas" hidden>
+   <button type="button" class="btn" id="ext-aprovadas-prev" aria-label="Página anterior das sugestões aprovadas">←</button>
+   <span id="ext-aprovadas-pagina" role="status"></span>
+   <button type="button" class="btn" id="ext-aprovadas-next" aria-label="Página seguinte das sugestões aprovadas">→</button>
+  </nav>
+ </section>
 <div class="external-filters">
   <label class="cat-search"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 4 6 6"/></svg></span><input id="ext-search" type="search" aria-label="Pesquisar no Catálogo Externo" placeholder="Pesquisar título, artista, código ou empresa…"></label>
   <label class="cat-filter"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><select id="ext-filter" aria-label="Filtrar por empresa"></select></label>
@@ -1493,7 +1506,11 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
   <thead><tr><th scope="col">Capa</th><th scope="col">Título</th><th scope="col">Artista</th><th scope="col">Código</th><th scope="col">Empresa</th><th scope="col">Ações</th></tr></thead>
   <tbody id="ext-rows"></tbody>
  </table>
- <div class="external-list-footer"><span id="ext-range" role="status"></span><button type="button" class="btn" id="ext-more" hidden>Mostrar mais músicas</button></div>
+ <nav class="external-list-footer" id="ext-pagination" aria-label="Paginação das músicas do Catálogo Externo" hidden>
+  <button type="button" class="btn" id="ext-prev" aria-label="Página anterior" aria-controls="ext-rows" disabled><span aria-hidden="true">←</span></button>
+  <span id="ext-range" role="status"></span>
+  <button type="button" class="btn" id="ext-next" aria-label="Página seguinte" aria-controls="ext-rows" disabled><span aria-hidden="true">→</span></button>
+ </nav>
 
  <div id="ext-feedback-bar" class="external-feedback" hidden><span id="ext-feedback" role="status" tabindex="-1"></span><button type="button" class="btn" id="ext-undo" hidden>Anular remoção</button></div>
 </section>
@@ -5696,7 +5713,8 @@ try{
  if(Array.isArray(startup))externalSongs=startup.filter(r=>r&&typeof r.id==="string"&&/^[0-9a-z-]+$/.test(r.id)&&["company","artist","title","code"].every(f=>typeof r[f]==="string")&&r.company&&r.artist&&r.title)
   .map(r=>({...r,cover:coverOK(r.cover)?r.cover:""}));
 }catch{}
-let extLimit=40,editingExt="",lastRemoved=null;
+const extPageSize=40;
+let extPage=1,editingExt="",lastRemoved=null;
 function extFeedback(message){
  $("ext-feedback").textContent=message;
  $("ext-feedback-bar").hidden=!message;
@@ -5721,13 +5739,17 @@ function renderExternal(){
  const rows=externalSongs.filter(r=>(!$("ext-filter").value||r.company===$("ext-filter").value)&&query.every(t=>terms([r.title,r.artist,r.code,r.company].join(" ")).join(" ").includes(t)))
   .sort((a,b)=>collator.compare(a.title,b.title)||collator.compare(a.artist,b.artist));
  $("ext-total").textContent=showCount(externalSongs.length);
- $("ext-range").textContent=rows.length?"A mostrar "+Math.min(extLimit,rows.length)+" de "+showCount(rows.length)+".":"";
- $("ext-range").parentElement.hidden=!rows.length;
- $("ext-more").hidden=rows.length<=extLimit;
+ const pages=Math.max(1,Math.ceil(rows.length/extPageSize));
+ extPage=Math.max(1,Math.min(pages,extPage));
+ const start=(extPage-1)*extPageSize,end=Math.min(start+extPageSize,rows.length);
+ $("ext-range").textContent=rows.length?"Página "+extPage+" de "+pages+" · "+showCount(start+1)+"–"+showCount(end)+" de "+showCount(rows.length):"";
+ $("ext-pagination").hidden=!rows.length;
+ $("ext-prev").disabled=extPage<=1;
+ $("ext-next").disabled=extPage>=pages;
  $("ext-empty").hidden=!!rows.length;
  $("ext-empty").textContent=externalSongs.length?"Não há músicas para esta pesquisa.":"Ainda não há músicas no catálogo externo.";
  $("ext-rows").closest("table").hidden=!rows.length;
- $("ext-rows").innerHTML=rows.slice(0,extLimit).map(r=>'<tr><td>'+(r.cover?'<img class="ext-thumb" alt="" src="'+esc(r.cover)+'">':'<span class="ext-note-mark" aria-hidden="true">♫</span>')+'</td><td><strong>'+esc(r.title)+'</strong></td><td data-label="Artista">'+esc(r.artist)+'</td><td data-label="Código">'+esc(r.code||"—")+'</td><td data-label="Empresa">'+esc(r.company)+'</td><td><span class="ext-row-actions">'+extBtn("Editar","edit",r.id)+extBtn("Remover","remove",r.id)+'</span></td></tr>').join("");
+ $("ext-rows").innerHTML=rows.slice(start,end).map(r=>'<tr><td>'+(r.cover?'<img class="ext-thumb" alt="" src="'+esc(r.cover)+'">':'<span class="ext-note-mark" aria-hidden="true">♫</span>')+'</td><td><strong>'+esc(r.title)+'</strong></td><td data-label="Artista">'+esc(r.artist)+'</td><td data-label="Código">'+esc(r.code||"—")+'</td><td data-label="Empresa">'+esc(r.company)+'</td><td><span class="ext-row-actions">'+extBtn("Editar","edit",r.id)+extBtn("Remover","remove",r.id)+'</span></td></tr>').join("");
 }
 function resetExtEditor(){
  editingExt="";$("external-manual").reset();
@@ -5760,16 +5782,17 @@ $("external-manual").addEventListener("submit",async e=>{
   const row={id:existing?.id||extId(),title,artist,code,company,cover:file?await resizeImage(file):(existing?.cover||"")};
   if(externalSongs.some(r=>r.id!==row.id&&(songKey(r)===songKey(row)||((!r.code||!row.code)&&songIdentity(r)===songIdentity(row)))))throw Error("Já existe uma música com esses dados nesta empresa.");
   if(persistExternal(existing?externalSongs.map(r=>r.id===row.id?row:r):[...externalSongs,row])){
-   resetExtEditor();$("ext-search").value="";$("ext-filter").value="";extLimit=40;renderExternal();
+   resetExtEditor();if(!existing){$("ext-search").value="";$("ext-filter").value="";extPage=1;}renderExternal();
    extFeedback(existing?"Música atualizada.":"Música guardada.");
   }
  }catch(err){extFeedback(err.message);}
  finally{button.disabled=false;}
 });
 $("ext-cancel").addEventListener("click",resetExtEditor);
-$("ext-search").addEventListener("input",()=>{extLimit=40;renderExternal();});
-$("ext-filter").addEventListener("change",()=>{extLimit=40;renderExternal();});
-$("ext-more").addEventListener("click",()=>{extLimit+=40;renderExternal();});
+$("ext-search").addEventListener("input",()=>{extPage=1;renderExternal();});
+$("ext-filter").addEventListener("change",()=>{extPage=1;renderExternal();});
+$("ext-prev").addEventListener("click",()=>{if(!$("ext-prev").disabled){extPage--;renderExternal();}});
+$("ext-next").addEventListener("click",()=>{if(!$("ext-next").disabled){extPage++;renderExternal();}});
 $("ext-rows").addEventListener("click",e=>{
  const action=e.target.closest("[data-ext-action]");if(!action)return;
  const row=externalSongs.find(r=>r.id===action.dataset.extId);if(!row)return;
@@ -5816,7 +5839,7 @@ $("external-import").addEventListener("submit",async e=>{
    adds.push(row);
   }
   if(adds.length&&!persistExternal([...externalSongs,...adds]))return;
-  $("ext-pdf").value="";$("ext-search").value="";$("ext-filter").value="";extLimit=40;renderExternal();
+  $("ext-pdf").value="";$("ext-search").value="";$("ext-filter").value="";extPage=1;renderExternal();
   extFeedback((adds.length?showCount(adds.length)+(adds.length===1?" acrescentada.":" acrescentadas."):"Nenhuma música nova.")+
     (skipped?" "+skipped+(skipped===1?" já existente ignorada.":" já existentes ignoradas."):""));
  }catch(err){extFeedback((err.message||"Não foi possível ler o PDF.")+" O catálogo não foi alterado.");}
@@ -7171,4 +7194,4 @@ cpShowCard(0);
 <a id="operador-voltar" href="../">← Voltar ao catálogo</a>
 </div></div><footer class="operador-topo">© 2026 KantaTuga</footer>
 </section>
-</body></html>
+<link rel="stylesheet" href="./firebase-producao/aprovadas.css"></body></html>

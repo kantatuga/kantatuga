@@ -1,3 +1,4 @@
+import {installApprovedSongs} from './aprovadas.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,browserSessionPersistence,setPersistence,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getDatabase,ref,onValue,get,set} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
@@ -167,6 +168,7 @@ async function leave(fromMenu=false){
 }
 action.addEventListener('click',()=>leave(false));
 logout.addEventListener('click',()=>leave(true));
+installApprovedSongs(db,auth,at('catalogo_externo_aprovado'));
 const extOnlineButton=getEl('ext-online-publish');
 const extOnlineStatus=getEl('ext-online-status');
 let extOnlinePublishing=false;
@@ -229,7 +231,7 @@ async function sync(){
    const receipt=at('recibo/'+key+'/'+uid);
    if(!rqRead().open||evActive()?.id!==key)break;
    const exterior=/^ext-[a-z0-9-]{1,56}$/.test(p.tema);
-   const song=exterior?(await get(at('catalogo_externo/'+p.tema))).val():catalog[p.tema];
+   const song=exterior?(await get(at((/^ext-sug-[a-f0-9]{32}$/.test(p.tema)?'catalogo_externo_aprovado/':'catalogo_externo/')+p.tema))).val():catalog[p.tema];
    if(!ready||!rqRead().open||evActive()?.id!==key)break;
    if(!recorded.has(p.id)){
     const feedback=song?rqAdmit({person:p.nome,artist:song.artista,song:song.titulo,length:song.duracao,origin:exterior?'Catálogo Externo online · '+stageName:'Pedidos online '+stageName}):'';
