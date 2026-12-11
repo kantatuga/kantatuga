@@ -1,0 +1,147 @@
+/* Pesquisa A–Z na mesma superfície contínua dos catálogos. */
+#pesquisa {--az-line:var(--app-card-border)}
+#pesquisa > div:has(#catalogo-search) {padding:0;background:var(--app-card-bg)}
+#pesquisa #catalogo-search {
+  height:48px;
+  min-width:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  font-size:clamp(13px,3.8vw,16px);
+  padding-inline-end:90px;
+}
+#pesquisa #catalogo-search:focus-visible {outline:2px solid var(--app-accent);outline-offset:-2px}
+#pesquisa #catalogo-search + div {
+  inset:0 0 0 auto;
+  transform:none;
+  scale:none;
+  gap:0;
+  background:var(--app-soft-bg);
+}
+#pesquisa #catalogo-search + div > button {
+  width:44px;
+  height:100%;
+  border:0;
+  border-inline-start:1px solid var(--az-line);
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  scale:none;
+}
+#pesquisa > div:has(#catalogo-search) > p {margin:0;padding:7px 15px;border-top:1px solid var(--az-line)}
+#pesquisa > div:last-child {padding:0;min-width:0}
+#pesquisa > div:last-child > div:first-child {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:0;
+  gap:0;
+}
+#pesquisa > div:last-child > div:first-child > button {
+  justify-content:center;
+  min-height:44px;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  padding:8px;
+  text-align:center;
+}
+#pesquisa > div:last-child > div:first-child > button + button {border-inline-start:1px solid var(--az-line)}
+#pesquisa > div:last-child > div:has(button[data-letter]) {padding:0}
+#pesquisa :is(div.flex,div.relative):has(> button[data-letter]) {gap:0;padding:0;min-width:0}
+#pesquisa button[data-letter] {
+  flex:1 0 36px;
+  min-height:42px;
+  border:0;
+  border-inline-end:1px solid var(--az-line);
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  scale:none;
+}
+#pesquisa div:has(> div > button[data-letter]) > button[aria-label^="Deslizar"] {
+  position:relative;
+  inset:auto;
+  flex:none;
+  min-height:42px;
+  width:34px;
+  border:0;
+  border-radius:0;
+  background:var(--app-soft-bg);
+  box-shadow:none;
+}
+#pesquisa button[aria-label="Deslizar para a direita"] {border-inline-start:1px solid var(--az-line)!important}
+#pesquisa button[aria-label="Deslizar para a esquerda"] {border-inline-end:1px solid var(--az-line)!important}
+#pesquisa > div:last-child > div:has(button[data-letter]) > div:not(:has(button[data-letter])) {
+  margin:0;
+  padding:7px 15px;
+  background:var(--app-soft-bg);
+  border-bottom:1px solid var(--az-line);
+}
+#pesquisa > div:last-child > div:has(button[data-letter]) > div:not(:has(button[data-letter])) > span {
+  border:0;border-radius:0;padding:0;
+}
+#pesquisa > div:last-child > :nth-child(2):has(> .grid > button) {padding:0}
+#pesquisa > div:last-child > :nth-child(2):has(> .grid > button) > :first-child {padding:10px 15px}
+#pesquisa > div:last-child > :nth-child(2):has(> .grid > button) > .grid {
+  margin:0;
+  border-top:1px solid var(--az-line);
+  gap:1px;
+  background:var(--az-line);
+}
+#pesquisa > div:last-child > :nth-child(2):has(> .grid > button) > .grid > button {
+  border:0;border-radius:0;box-shadow:none;
+}
+#pesquisa > div:last-child > div.w-full.select-none {padding-top:0}
+#pesquisa > div:last-child > div.w-full.select-none > div.divide-y > button {
+  padding-inline:15px;
+  min-height:44px;
+}
+#pesquisa > div:last-child > div.w-full:has(> div > [data-kt-song-grid]) {padding-top:0}
+#pesquisa > div:last-child > div.w-full:has(> div > [data-kt-song-grid]) > div:first-child {
+  margin:0;padding:8px 15px;background:var(--app-soft-bg)
+}
+#pesquisa button:not(.fixed) {border-radius:0}
+#pesquisa button:focus-visible {outline:2px solid var(--app-accent);outline-offset:-3px}
+#pesquisa div:has(> [data-kt-song-grid]) {padding-top:0}
+#pesquisa div:has(> [data-kt-song-grid]) > button:not([aria-label]) {
+  margin:0;
+  padding:11px 15px;
+  border-radius:0;
+  box-shadow:none;
+  border-inline:0;
+}
+#pesquisa [data-kt-song-grid] {gap:0}
+#pesquisa [data-kt-song-grid] > article {
+  min-width:0;
+  border:0;
+  border-block-end:1px solid var(--az-line);
+  border-radius:0;
+  box-shadow:none;
+}
+@media(min-width:768px) {
+  #pesquisa [data-kt-song-grid] > article:nth-child(even) {border-inline-start:1px solid var(--az-line)}
+}
+#pesquisa [data-kt-song-grid] > article > :last-child:has(> button) {padding:0;gap:0}
+#pesquisa [data-kt-song-grid] > article > :last-child > button {
+  min-height:44px;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  transform:none;
+  scale:none;
+}
+#pesquisa [data-kt-song-grid] > article > :last-child > button + button {
+  border-inline-start:1px solid var(--az-line);
+}
+#pesquisa > div:last-child > div.text-center {padding:22px 15px}
+#pesquisa > div:last-child > div.text-center > div:has(svg) {border-radius:0}
+
+#pesquisa #catalogo-search:not(:has(+ div > button[aria-label="Limpar pesquisa"])) {
+  padding-inline-end:54px;
+}
+/* A caixa e as ações partilham a mesma linha, também quando há foco. */
+main#pesquisa > div:has(#catalogo-search) {padding:0}
+main#pesquisa #catalogo-search {border-radius:0}
+main#pesquisa #catalogo-search + div {translate:none}
+main#pesquisa #catalogo-search:focus-visible {box-shadow:none}
+main#pesquisa > div:first-child > button {border-radius:0}
