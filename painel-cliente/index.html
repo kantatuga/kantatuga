@@ -1435,6 +1435,30 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
   }
 }
 </style>
+<style nonce="KT_NONCE_TOKEN">
+/* Estrutura comum do painel. A personalização continua limitada a cores e conteúdos. */
+.kt-admin-footer:not(.kt-agenda-route) .shell{background:var(--shared-surface,#fafafd)}
+.kt-admin-footer:not(.kt-agenda-route) .shell>#inicio{gap:0}
+.kt-admin-footer:not(.kt-agenda-route) .shell>#inicio>.top.kt-compact-menu{height:auto;min-height:44px;margin:0;padding-block:0}
+.kt-admin-footer:not(.kt-agenda-route) .shell>#inicio>.top.kt-compact-menu .title-card{min-height:0}
+.kt-admin-footer:not(.kt-agenda-route) .shell>#inicio>.dashboard-frame:not([hidden]){margin:0}
+.catalog #catalog-count:empty{display:none}
+.shell .catalog :is(#external-list-heading,#kt-sugestoes-heading){padding:0;gap:0;align-items:stretch}
+.shell .catalog :is(#external-list-heading,#kt-sugestoes-heading)>.panel-label{display:flex;align-items:center;min-width:0;padding:5px 7px;overflow-wrap:anywhere}
+#external-list-heading>.panel-label{flex-wrap:wrap;column-gap:7px;align-content:center}
+#external-list-heading #ext-total{white-space:nowrap;font-weight:600}
+.kt-fixed-pager{display:inline-flex;flex:none;align-items:stretch;max-width:100%;margin-left:auto;border-left:1px solid var(--surface-edge);white-space:nowrap}
+.kt-fixed-pager .btn{display:grid;place-items:center;flex:none;width:40px;min-height:40px;margin:0;padding:0;border:0;border-radius:0;background:#eee7fa;color:#512986}
+.kt-fixed-pager .btn:disabled{opacity:1;background:#f6f3fa;color:#6b6379;cursor:default}
+.kt-fixed-pager .btn:focus-visible{outline:2px solid #6b459d;outline-offset:-3px}
+.kt-fixed-pager svg{width:16px;height:16px;pointer-events:none}
+.kt-fixed-page{display:grid;place-items:center;padding-inline:5px;border-inline:1px solid var(--surface-edge);font-size:.75rem;font-variant-numeric:tabular-nums;min-width:42px}
+.shell #external-view .external-editor>div{align-content:start;grid-template-rows:auto auto}
+.shell #external-view .external-buttons{margin-top:0}
+@media(max-width:900px){
+ .kt-admin-footer:not(.kt-agenda-route) .shell{min-height:100vh;min-height:100dvh}
+}
+</style>
 </head><body><div class="shell" inert hidden>
 <aside class="nav" id="navigation" aria-label="Navegação"><div class="brand kt-sidebar-brand" id="kt-sidebar-brand" hidden><img id="kt-sidebar-logo" alt="Logótipo da app"></div><nav class="menu-panel" aria-labelledby="menu-heading"><h2 id="menu-heading" class="menu-heading">Menu</h2><div class="nav-links" id="nav-links"><a class="current" href="#inicio" aria-current="page"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg></span><span>Palco Principal</span></a><a href="#clientes" hidden inert aria-hidden="true"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm3-4a4 4 0 0 1 0 8"/></svg></span><span>Clientes</span></a><a href="#catalogo-interno"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><span>Catálogo Interno</span></a><a href="#catalogo-externo"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span>Catálogo Externo</span></a><a href="#conteudos-pagina"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v6H3zM3 14h7v6H3zM14 14h7v6h-7z"/></svg></span><span>Conteúdos Página</span></a><a href="#layout-e-cores"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-3.7 1.4 1.4 0 0 1 .8-2.6H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7zM7 11h.01M10 7h.01M15 7h.01M18 10h.01"/></svg></span><span>Layout e Cores</span></a><a href="#historico"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7m-2-7V5m0 6h6m3-4v5l3 2"/></svg></span><span>Histórico</span></a><a href="#acesso"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-5 3v4"/></svg></span><span>Acesso</span></a></div></nav><div id="session-actions" class="session-actions" aria-label="Sessão do evento">
  <button class="btn" type="button" id="session-new" aria-expanded="false" aria-controls="session-dialog"><svg class="session-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 9h16m-8 3v5m-2.5-2.5h5"/></svg><span>Criar sessão</span></button>
@@ -1548,7 +1572,7 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
  </div>
 </section>
 <section class="cat-section" aria-labelledby="external-list-heading">
- <h2 class="panel-heading" id="external-list-heading"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span class="panel-label">Músicas do Catálogo Externo</span><small id="ext-total"></small></h2>
+ <h2 class="panel-heading" id="external-list-heading"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span class="panel-label"><span>Músicas do Catálogo Externo</span><small id="ext-total"></small></span><span id="ext-pagination" class="kt-fixed-pager" role="group" aria-label="Páginas de Catálogo Externo"><button type="button" class="btn" id="ext-prev" aria-label="Página anterior em Catálogo Externo" title="Página anterior" aria-controls="ext-rows" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 15 6-6 6 6"/></svg></button><span id="ext-range" class="kt-fixed-page" role="status"></span><button type="button" class="btn" id="ext-next" aria-label="Página seguinte em Catálogo Externo" title="Página seguinte" aria-controls="ext-rows" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button></span></h2>
  <div class="external-list-footer" id="ext-publish-online">
  <span id="ext-online-status" role="status">Liga a conta do Palco para publicar o Catálogo Externo.</span>
  <button type="button" class="btn purple" id="ext-online-publish" disabled>Publicar no site</button>
@@ -1572,11 +1596,6 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
   <thead><tr><th scope="col">Capa</th><th scope="col">Título</th><th scope="col">Artista</th><th scope="col">Código</th><th scope="col">Empresa</th><th scope="col">Ações</th></tr></thead>
   <tbody id="ext-rows"></tbody>
  </table>
- <nav class="external-list-footer" id="ext-pagination" aria-label="Paginação das músicas do Catálogo Externo" hidden>
-  <button type="button" class="btn" id="ext-prev" aria-label="Página anterior" aria-controls="ext-rows" disabled><span aria-hidden="true">←</span></button>
-  <span id="ext-range" role="status"></span>
-  <button type="button" class="btn" id="ext-next" aria-label="Página seguinte" aria-controls="ext-rows" disabled><span aria-hidden="true">→</span></button>
- </nav>
 
  <div id="ext-feedback-bar" class="external-feedback" hidden><span id="ext-feedback" role="status" tabindex="-1"></span><button type="button" class="btn" id="ext-undo" hidden>Anular remoção</button></div>
 </section>
@@ -1722,7 +1741,7 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
 <div class="dashboard-frame catalog" id="layout-view" aria-label="Layout e Cores" hidden>
  <section class="cat-section" aria-labelledby="lc-settings-title">
   <h2 class="panel-heading" id="lc-settings-title"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-3.7 1.4 1.4 0 0 1 .8-2.6H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7zM7 11h.01M10 7h.01M15 7h.01M18 10h.01"/></svg></span><span class="panel-label">Gestão de Layout e Cores</span></h2>
-  <p class="lc-description">Personaliza as cores da página inicial. A pré-visualização muda ao editar; só as cores guardadas passam para a pré-visualização de Conteúdos Página.</p>
+  <p class="lc-description">A disposição dos menus e cartões é fixa. Personaliza apenas as cores da página inicial. A pré-visualização muda ao editar; só as cores guardadas passam para a pré-visualização de Conteúdos Página.</p>
   <div id="lc-pager" role="group" aria-label="Navegar nos cartões de Layout e Cores"><button type="button" id="lc-prev-card" aria-label="Cartão anterior" title="Cartão anterior" aria-disabled="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg></button><div id="lc-current-card" role="status"><span id="lc-current-card-name"></span><span id="lc-card-position"></span></div><button type="button" id="lc-next-card" aria-label="Cartão seguinte" title="Cartão seguinte" aria-disabled="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button></div>
  </section>
  <section class="cat-section" aria-labelledby="lc-palettes-title">
@@ -5643,6 +5662,7 @@ function route(){
  const showContents=path==="#conteudos-pagina",showPreview=path==="#pre-visualizacao-pagina",showLayout=path==="#layout-e-cores",showClients=false,showEvent=path==="#estatisticas-evento",showHistory=path==="#historico",showAccess=path==="#acesso";
  document.documentElement.classList.toggle("kt-clients-route",showClients);
  const title=showSupport?"Suporte":showAgenda?"Agenda":showCatalog?"Catálogo Interno":showExternal?"Catálogo Externo":showContents?"Conteúdos Página":showPreview?"Pré-visualização":showLayout?"Layout e Cores":showClients?"Clientes":showEvent?"Estatísticas do Evento":showHistory?"Histórico":showAccess?"Acesso":"Controlo de palco";
+ scroller.querySelector(".top").classList.toggle("kt-compact-menu",!showAgenda&&!showPreview&&title!=="Controlo de palco");
  $("app-title").textContent=title;
  document.title="KantaTuga | "+title;
  for(const id of ["stage-view","stage-actions","stage-subtitle"])$(id).hidden=showSupport||showAgenda||showCatalog||showExternal||showContents||showPreview||showLayout||showClients||showEvent||showHistory||showAccess;
@@ -5806,7 +5826,7 @@ try{
  if(Array.isArray(startup))externalSongs=startup.filter(r=>r&&typeof r.id==="string"&&/^[0-9a-z-]+$/.test(r.id)&&["company","artist","title","code"].every(f=>typeof r[f]==="string")&&r.company&&r.artist&&r.title)
   .map(r=>({...r,cover:coverOK(r.cover)?r.cover:""}));
 }catch{}
-const extPageSize=40;
+const extPageSize=10;
 let extPage=1,editingExt="",lastRemoved=null;
 function extFeedback(message){
  $("ext-feedback").textContent=message;
@@ -5835,8 +5855,8 @@ function renderExternal(){
  const pages=Math.max(1,Math.ceil(rows.length/extPageSize));
  extPage=Math.max(1,Math.min(pages,extPage));
  const start=(extPage-1)*extPageSize,end=Math.min(start+extPageSize,rows.length);
- $("ext-range").textContent=rows.length?"Página "+extPage+" de "+pages+" · "+showCount(start+1)+"–"+showCount(end)+" de "+showCount(rows.length):"";
- $("ext-pagination").hidden=!rows.length;
+ $("ext-range").textContent=rows.length?(extPage+" / "+pages):"0";
+ $("ext-range").setAttribute("aria-label",rows.length?"Página "+extPage+" de "+pages+" · "+showCount(rows.length):"Sem resultados");
  $("ext-prev").disabled=extPage<=1;
  $("ext-next").disabled=extPage>=pages;
  $("ext-empty").hidden=!!rows.length;
