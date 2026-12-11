@@ -1479,7 +1479,11 @@ const ktLocalStorage=ktTenantRaw===null?window.localStorage:{
 </section>
 <section class="cat-section" aria-labelledby="external-list-heading">
  <h2 class="panel-heading" id="external-list-heading"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0zm12-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0z"/></svg></span><span class="panel-label">Músicas do Catálogo Externo</span><small id="ext-total"></small></h2>
- <div class="external-filters">
+ <div class="external-list-footer" id="ext-publish-online">
+ <span id="ext-online-status" role="status">Liga a conta do Palco para publicar o Catálogo Externo.</span>
+ <button type="button" class="btn purple" id="ext-online-publish" disabled>Publicar no site</button>
+</div>
+<div class="external-filters">
   <label class="cat-search"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-2 4 6 6"/></svg></span><input id="ext-search" type="search" aria-label="Pesquisar no Catálogo Externo" placeholder="Pesquisar título, artista, código ou empresa…"></label>
   <label class="cat-filter"><span class="icon-cell" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V5h6l2 3h10v11z"/></svg></span><select id="ext-filter" aria-label="Filtrar por empresa"></select></label>
  </div>
@@ -7146,7 +7150,7 @@ cpShowCard(0);
 })();
 </script><script type="module" nonce="KT_NONCE_TOKEN" src="./firebase-producao/ponte.js"></script><section id="operador-entrada" aria-labelledby="operador-titulo">
 <div class="operador-topo">FAZ O TEU PEDIDO DIRETAMENTE ATRAVÉS DO SITE!</div>
-<header class="operador-nav"><nav aria-label="Navegação"><a id="operador-inicio" href="../">Início</a><a id="operador-catalogo" href="../">Catálogo</a><a id="operador-pesquisa" href="../">Pesquisa A–Z</a></nav><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5-2 8-5.8 8-10V5l-8-3-8 3v7c0 4.2 3 8 8 10zM9 12l2 2 4-4"/></svg></header>
+<header class="operador-nav"><nav aria-label="Navegação"><a id="operador-inicio" href="../">Início</a><a id="operador-catalogo" href="../">Catálogo</a><a id="operador-externo" href="../">Catálogo Externo</a><a id="operador-pesquisa" href="../">Pesquisa A–Z</a></nav><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22c5-2 8-5.8 8-10V5l-8-3-8 3v7c0 4.2 3 8 8 10zM9 12l2 2 4-4"/></svg></header>
 <div class="operador-banner"><strong>REPERTÓRIO<br>EXCLUSIVO</strong><p>Escolhe a tua música favorita no catálogo oficial e envia o teu pedido direto para o palco.</p></div>
 <div class="operador-ticker">MÚSICA　 •　 DIVERSÃO　 •　 PALCO AO VIVO</div>
 <div class="operador-area">

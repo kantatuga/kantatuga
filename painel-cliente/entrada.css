@@ -34,3 +34,4 @@
  #kt-admin-logout{display:block;width:100%;margin:0;padding:9px 10px;border:0;border-top:1px solid var(--surface-edge);background:#faf8fd;color:#38235f;text-align:left;white-space:nowrap;font:inherit;cursor:pointer}
  #kt-admin-logout:hover,#kt-admin-logout:focus-visible{background:#e5ddf4}
  
+.operador-nav nav{flex-wrap:wrap;row-gap:5px}

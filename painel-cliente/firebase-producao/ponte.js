@@ -95,7 +95,7 @@ if(ktTenantSlug)void get(clientProfile(ktTenantSlug)).then(snapshot=>{
 }).catch(()=>{});
 const back=getEl('operador-voltar');
 back.href=ktTenantSlug?publicURL+'?cliente='+encodeURIComponent(ktTenantSlug):publicURL;
-getEl('operador-inicio').href=back.href;getEl('operador-catalogo').href=back.href+'#catalogo';getEl('operador-pesquisa').href=back.href+'#pesquisa';
+getEl('operador-inicio').href=back.href;getEl('operador-catalogo').href=back.href+'#catalogo';getEl('operador-pesquisa').href=back.href+'#pesquisa';getEl('operador-externo').href=back.href+'#catalogo-externo';
 getEl('operador-mostrar').addEventListener('click',e=>{
  const field=form.elements.password, show=field.type==='password';
  field.type=show?'text':'password';
@@ -167,6 +167,44 @@ async function leave(fromMenu=false){
 }
 action.addEventListener('click',()=>leave(false));
 logout.addEventListener('click',()=>leave(true));
+const extOnlineButton=getEl('ext-online-publish');
+const extOnlineStatus=getEl('ext-online-status');
+let extOnlinePublishing=false;
+function refreshExtOnline(){
+ const linked=!!(ready&&dbOnline&&auth.currentUser);
+ extOnlineButton.disabled=!linked||extOnlinePublishing;
+}
+function externalPayload(rows){
+ const tracks=Object.create(null);
+ for(const row of rows){
+  const key='ext-'+row.id;
+  const titulo=extPlain(row.title,250),artista=extPlain(row.artist,180),codigo=extPlain(row.code,40);
+  if(!/^ext-[a-z0-9-]{1,56}$/.test(key)||Object.hasOwn(tracks,key)||!titulo||!artista)throw Error('Entrada inválida');
+  // The PDF, imported company and images remain in the private draft.
+  tracks[key]={titulo,artista,duracao:180,...(codigo?{codigo}:{})};
+ }
+ if(Object.keys(tracks).length>8000||JSON.stringify(tracks).length>2500000)throw Error('Catálogo demasiado grande');
+ return Object.fromEntries(Object.entries(tracks));
+}
+extOnlineButton.addEventListener('click',async ()=>{
+ if(extOnlineButton.disabled||!ready||!dbOnline)return;
+ if(!externalSongs.length){
+  extOnlineStatus.textContent='Nenhuma música neste navegador. O catálogo online não foi alterado.';
+  return;
+ }
+ // Upload the current deliberate snapshot, not an automatic update on private PDF import.
+ if(!window.confirm('Publicar '+externalSongs.length+' músicas? Só o título, artista e código ficam visíveis no site deste cliente.'))return;
+ extOnlinePublishing=true;refreshExtOnline();extOnlineStatus.textContent='A publicar o Catálogo Externo…';
+ let data;
+ try{data=externalPayload(externalSongs);}
+ catch{extOnlineStatus.textContent='O catálogo contém dados inválidos ou excede o limite de publicação.';extOnlinePublishing=false;refreshExtOnline();return;}
+ try{
+  await set(at('catalogo_externo'),data);
+  const count=Object.keys(data).length;extOnlineStatus.textContent=count===1?"1 música do Catálogo Externo publicada.":count.toLocaleString("pt-PT")+" músicas do Catálogo Externo publicadas.";
+ }catch{extOnlineStatus.textContent='O catálogo não foi publicado. Confirma a ligação e as regras do Firebase.';}
+ finally{extOnlinePublishing=false;refreshExtOnline();}
+});
+setInterval(refreshExtOnline,500);
 async function sync(){
  if(!ready||!dbOnline||!armed||busy)return;
  const e=evActive(), state=rqRead(), key=e?.id||'sem-evento';
@@ -190,9 +228,11 @@ async function sync(){
    if(receipts[uid]?.id===p.id)continue;
    const receipt=at('recibo/'+key+'/'+uid);
    if(!rqRead().open||evActive()?.id!==key)break;
-   const song=catalog[p.tema];
+   const exterior=/^ext-[a-z0-9-]{1,56}$/.test(p.tema);
+   const song=exterior?(await get(at('catalogo_externo/'+p.tema))).val():catalog[p.tema];
+   if(!ready||!rqRead().open||evActive()?.id!==key)break;
    if(!recorded.has(p.id)){
-    const feedback=song?rqAdmit({person:p.nome,artist:song.artista,song:song.titulo,length:song.duracao,origin:'Pedidos online '+stageName}):'';
+    const feedback=song?rqAdmit({person:p.nome,artist:song.artista,song:song.titulo,length:song.duracao,origin:exterior?'Catálogo Externo online · '+stageName:'Pedidos online '+stageName}):'';
     recorded.set(p.id,feedback.startsWith('Pedido acrescentado')?'aceite':feedback.startsWith('Pedido recebido')?'aprovar':'recusado');
    }
    await set(receipt,{id:p.id,estado:recorded.get(p.id)});
