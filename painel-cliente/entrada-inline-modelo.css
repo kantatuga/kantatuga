@@ -33,3 +33,22 @@ main #status{
 }
 main .kt-login-a-preparar{display:none;margin:0;padding:7px 0;font-size:12px;color:#465f50}
 main:has(#login[hidden]):has(#status:empty) .kt-login-a-preparar{display:block}
+body,main{background:transparent!important}
+main{width:100%;padding:12px clamp(16px,6vw,36px) 13px}
+main #login{gap:12px}
+main #login .campo>label{color:#e5f1f0;font-size:13px;font-weight:690}
+main #login input{height:51px;min-height:51px;border-color:#adcfca;background:#fbfffd;color:#142e2c;border-radius:12px}
+main #login input::placeholder{color:#546762}
+main #login #toggle{background:#e2eee9;border-color:#afd0c4;border-radius:0 11px 11px 0}
+main #login button[type=submit]{
+ color:#0d2b24;
+ background:linear-gradient(105deg,#73d8a9,#9ae0bf);
+ border:1px solid #b0efca;
+ min-height:51px;
+ border-radius:12px;
+ box-shadow:0 4px 18px #65d8a02c;
+}
+main #login button[type=submit]:hover:not(:disabled){background:#a1e9c7}
+main #login :is(input,button):focus-visible{outline-color:#247450}
+main #status,main .kt-login-a-preparar{color:#e6f4ee}
+html,html body,html body main{background:#102a34!important}
