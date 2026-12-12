@@ -14,3 +14,11 @@
   )) :is(b,strong):not(:is(h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,button *,a[role="button"] *,summary *)){
  font-weight:400!important;
 }
+
+/* Quatro títulos assinalados no Início; os outros mantêm o peso. */
+.kt-visual #root main#inicio#inicio#inicio #kt-pdf-inicio-titulo,
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-partes="area"] h2,
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-fila-cabecalho]>h3,
+.kt-visual #root main#inicio#inicio#inicio [data-kt-modelo-como]>div:first-child>h2{
+ font-weight:400!important;
+}
