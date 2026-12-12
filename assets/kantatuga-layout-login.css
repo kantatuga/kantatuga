@@ -1,0 +1,38 @@
+/* Mantém o cabeçalho original e centra só o cartão de acesso dos clientes. */
+.kt-visual #root>div:has(>main#inicio .kt-acesso-real){
+ min-height:100vh!important;
+ min-height:100dvh!important;
+}
+.kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real){
+ display:flex!important;
+ flex-direction:column;
+ flex:1 0 auto!important;
+ min-width:0;
+}
+.kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real)>div:first-child{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto!important;
+ grid-auto-flow:row!important;
+ place-items:center!important;
+ align-content:center!important;
+ justify-content:stretch!important;
+ flex:1 0 auto!important;
+ width:100%;
+ padding:clamp(12px,2.4vh,24px) 12px!important;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real{
+ width:min(100%,410px)!important;
+ min-width:0;
+ margin:0!important;
+ justify-self:center;
+ align-self:center;
+}
+.kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real)>[data-kt-rodape-contactos]{
+ flex:none!important;
+ margin:0!important;
+}
+.kt-visual #root>div:has(>main#inicio .kt-acesso-real)>footer{
+ flex:none!important;
+ margin-block-start:0!important;
+}
