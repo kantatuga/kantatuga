@@ -54,6 +54,12 @@ async function restore(){
    }
    if(!profile?.nome){await signOut(auth);authNotice('Este cliente ainda não está ativo.');return;}
    stageName=ktTenantSlug==='lkmusic'&&profile.nome==='lkmusic'?'LK Music':profile.nome;
+   const footerName=document.querySelector('#panel-copyright > strong');
+   if(stageName&&footerName){
+    footerName.textContent='2026 KantaTuga | '+stageName;
+    footerName.style.minWidth='0';
+    footerName.style.overflowWrap='anywhere';
+   }
    sessionLabel.textContent='Sessão do '+stageName;
    document.title='Palco · '+stageName;
    getEl('kt-fb-status').closest('details').querySelector('summary').textContent='Pedidos online · '+stageName;
