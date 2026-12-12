@@ -12,8 +12,7 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
  // O slug vem do painel autenticado; links e cartaz nunca usam o valor local de outro evento.
  const path=(reserved.has(slug)?'c/'+encodeURIComponent(slug)+'-kt':encodeURIComponent(slug))+'/';
  const web=new URL(path,publicURL).href;
- const qr=new URL(web);qr.searchParams.set('src','qr');
- const qrUrl=qr.href;
+ const qrUrl=web;
 
  window.evQRUrl=()=>qrUrl;
  window.evDrawQR=function(){
