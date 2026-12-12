@@ -116,3 +116,95 @@
   padding-inline:8px!important;
  }
 }
+/* Proposta: cartão escuro centrado, avatar sobreposto e luz azul/verde. */
+.kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real:has(iframe))>div:first-child{
+ padding:66px 14px 26px!important;
+ background:
+ radial-gradient(ellipse at 86% 96%,#238a65 0%,transparent 49%),
+ radial-gradient(ellipse at 9% 12%,#214d88 0%,transparent 62%),
+ linear-gradient(145deg,#102948,#134953)!important;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe){
+ position:relative;
+ width:min(100%,555px)!important;
+ max-width:555px;
+ border:1px solid #73b5ad!important;
+ border-radius:26px!important;
+ background:linear-gradient(155deg,#10243a,#0c252c 68%,#103835)!important;
+ overflow:visible!important;
+ box-shadow:0 12px 30px #071a2b75,0 0 0 5px #b0f2d717;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe)::before{
+ content:'';
+ pointer-events:none;
+ position:absolute;
+ z-index:2;
+ top:0;left:50%;
+ transform:translate(-50%,-50%);
+ width:70px;height:70px;
+ border-radius:50%;
+ border:1px solid #b2debf;
+ background:#286455 center/33px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23f2fbf5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='10' r='5.4'/%3E%3Cpath d='M5.2 27.1v-1.6c0-5.5 4.9-9.2 10.8-9.2s10.8 3.7 10.8 9.2v1.6z'/%3E%3C/svg%3E");
+ box-shadow:0 0 0 5px #112c3dda,0 5px 16px #0317227a;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]{
+ border:0!important;
+ background:transparent!important;
+ border-radius:inherit!important;
+ overflow:hidden;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child{
+ border:0;
+ background:transparent;
+ padding:48px 16px 3px;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:first-of-type{
+ display:inline-flex; margin:0 0 7px; padding:0;
+ border:0;
+ background:transparent;
+ color:#a5dac7;
+ font-size:10px;
+ letter-spacing:.18em;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:first-of-type svg{display:none}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel] h2{
+ font-size:clamp(23px,6.1vw,32px);
+ font-weight:770;
+ color:#f8fdff;
+ letter-spacing:-.032em;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:last-child:not(:first-of-type){
+ color:#d5e8e4;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) iframe{background:transparent!important}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child{
+ margin:0 clamp(16px,5vw,36px);
+ border-top:1px solid #b7dacd36;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
+ color:#dcf4ea;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button:hover{
+ background:#ffffff17;
+}
+.kt-visual main#inicio#inicio#inicio#inicio:has(.kt-acesso-real:has(iframe)){
+ background:radial-gradient(ellipse at 87% 90%,#258a67 0%,transparent 57%),
+ radial-gradient(ellipse at 9% 9%,#27538a 0%,transparent 65%),
+ linear-gradient(145deg,#102948,#134953)!important;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe)::before{
+ background:#142a23 url("/kantatuga/assets/modelo-palco.webp") 81% 43%/300% auto no-repeat;
+ border-color:#eed397;
+ box-shadow:0 0 0 5px #163a4d,0 5px 16px #0317227a;
+}
+/* Oculta apenas o título visual; mantém o nome acessível do cartão. */
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) #kt-admin-login-title{
+ position:absolute!important;
+ width:1px!important;
+ height:1px!important;
+ padding:0!important;
+ margin:-1px!important;
+ overflow:hidden!important;
+ clip-path:inset(50%);
+ white-space:nowrap;
+}
