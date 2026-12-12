@@ -1338,10 +1338,10 @@
   min-height:100dvh!important;
  }
  .kt-visual #root>div:has(#inicio #area-participantes)>section[aria-label^="Destaque"]{
-  display:flex;flex-direction:column;flex:.74 0 auto;
+  display:flex;flex-direction:column;flex:0 0 auto;
  }
  .kt-visual #root>div:has(#inicio #area-participantes)>section[aria-label^="Destaque"]>div:first-child{flex:1 0 auto}
- .kt-visual #root>div:has(#inicio #area-participantes)>main#inicio{display:flex!important;flex-direction:column;flex:.26 0 auto}
+ .kt-visual #root>div:has(#inicio #area-participantes)>main#inicio{display:flex!important;flex-direction:column;flex:1 0 auto}
  .kt-visual main#inicio:has(#area-participantes)>div:first-child{justify-content:flex-start!important}
  .kt-visual main#inicio:has(#area-participantes)>div:first-child>:is([aria-label="Informação do Catálogo"],[data-kt-pdf-inicio],#area-participantes,[data-kt-modelo-como]){
   flex:1 0 auto;
@@ -1352,4 +1352,10 @@
  .kt-visual main#inicio:has(#area-participantes) [data-kt-pdf-inicio] .kt-pdf-inicio-botoes{flex:1 0 auto;align-content:stretch}
  .kt-visual main#inicio:has(#area-participantes)>div:first-child>#area-participantes>[data-kt-partes="corpo"]{flex:1 0 auto}
  .kt-visual main#inicio:has(#area-participantes)>div:first-child>[data-kt-modelo-como]>div:last-child{flex:1 0 auto}
+}
+
+/* Retrato largo e alto: modo de computador no telemóvel. Usa o espaço para
+   tornar úteis os controlos e os cartões, em vez de ampliar a fotografia. */
+@media (orientation:portrait) and (min-width:880px) and (min-height:1450px){
+ .kt-visual #root>div:has(#inicio #area-participantes)>main#inicio{zoom:1.55}
 }
