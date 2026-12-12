@@ -1,3 +1,4 @@
+import {colocarQrCartaz} from './cartaz-referencia.js';
 const slugPattern=/^[a-z0-9][a-z0-9-]{0,40}$/;
 const reserved=new Set(['admin','catalogo','catalogo-externo','externo','pedir-externo','pesquisa','painel-cliente','assets','c']);
 const byId=id=>document.getElementById(id);
@@ -83,23 +84,15 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
    const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
    const code=window.qrcode(0,'M');code.addData(qrUrl);code.make();
    const scale=h/artwork.naturalHeight,x=(w-artwork.naturalWidth*scale)/2;
-   const dark=ctx.createLinearGradient(0,0,w,0);
-   dark.addColorStop(0,'#090611');dark.addColorStop(.24,'#1c0c31');dark.addColorStop(.76,'#1c0c31');dark.addColorStop(1,'#090611');
-   ctx.fillStyle=dark;ctx.fillRect(0,0,w,h);
+   ctx.fillStyle='#153e2e';ctx.fillRect(0,0,w,h);
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
    ctx.drawImage(artwork,x,0,artwork.naturalWidth*scale,h);
-   ctx.fillStyle='#fff';
-   ctx.fillRect(Math.floor(x+332*scale),Math.floor(467*scale),Math.ceil(331*scale)+2,Math.ceil(289*scale)+2);
-   const count=code.getModuleCount(),pad=4,step=Math.floor(298*scale/(count+2*pad)),area=(count+2*pad)*step;
-   const left=Math.round(x+497.5*scale-area/2),top=Math.round(613*scale-area/2);
-   ctx.fillRect(left,top,area,area);
-   ctx.fillStyle='#000';
-   for(let row=0;row<count;row++)for(let col=0;col<count;col++)if(code.isDark(row,col))ctx.fillRect(left+(col+pad)*step,top+(row+pad)*step,step,step);
+   colocarQrCartaz(ctx,code,x,0,scale);
    canvas.hidden=false;download.disabled=false;notice('');
   }catch{notice('Não foi possível gerar o cartaz. O QR Code acima continua disponível.');}
  };
  artwork.onerror=()=>notice('Não foi possível abrir o cartaz. O QR Code acima continua disponível.');
- artwork.src=new URL('./cartaz-tv-base.jpg',import.meta.url).href;
+ artwork.src=new URL('./cartaz-referencia-base.webp',import.meta.url).href;
  download.addEventListener('click',()=>canvas.toBlob(blob=>{
   if(!blob){notice('Não foi possível descarregar o cartaz.');return;}
   const href=URL.createObjectURL(blob),link=document.createElement('a');
