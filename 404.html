@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>KantaTuga</title>
+  <script>
+  (() => {
+    const base='/kantatuga/',reservados=new Set('admin catalogo catalogo-externo externo pedir-externo pesquisa painel-cliente assets c'.split(' '));
+const chave=/^[a-z0-9][a-z0-9-]{0,40}$/;
+const caminho=id=>base+(reservados.has(id)?'c/'+id+'-kt':id)+'/';
+    const u=new URL(location.href);
+    if(!u.pathname.startsWith(base))return;
+    const rel=u.pathname.slice(base.length).replace(/\/$/,'');
+    const id=rel.startsWith('c/')&&rel.endsWith('-kt')?rel.slice(2,-3):rel;
+    if(!chave.test(id)||id==='kantatuga'||(rel!==id&&rel!=='c/'+id+'-kt'))return;
+    if(rel!==id&&!reservados.has(id))return;
+    const destino=new URL(base,u.origin);
+    destino.searchParams.set('cliente',id);
+    destino.searchParams.set('rota','curta');
+    if(u.searchParams.get('src')==='qr')destino.searchParams.set('src','qr');
+    if(u.searchParams.get('login')==='1')destino.searchParams.set('login','1');
+    if(/^#(?:inicio|catalogo|catalogo-externo|pesquisa|area-participantes)$/.test(u.hash))destino.hash=u.hash;
+    document.documentElement.dataset.ktEncaminhar='';
+    location.replace(destino.href);
+  })();
+  </script>
+  <style>body{margin:2rem;color:#242136;font:1rem/1.5 system-ui,sans-serif}
+  #kt-abertura,html[data-kt-encaminhar] #kt-nao-existe{display:none}
+  html[data-kt-encaminhar] #kt-abertura{display:block}</style>
+</head>
+<body>
+  <p id="kt-abertura" role="status">A abrir a página do cliente…</p>
+  <p id="kt-nao-existe">Não foi possível encontrar esta página. <a href="/kantatuga/">Abrir o KantaTuga</a></p>
+  <noscript>Ativa o JavaScript para abrir a aplicação.</noscript>
+</body>
+</html>

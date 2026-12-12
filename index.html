@@ -1,6 +1,20 @@
 <!doctype html>
 <html lang="pt" translate="no">
   <head>
+    <base href="/kantatuga/">
+    <script>
+    (() => {
+      const base='/kantatuga/',reservados=new Set('admin catalogo catalogo-externo externo pedir-externo pesquisa painel-cliente assets c'.split(' '));
+const chave=/^[a-z0-9][a-z0-9-]{0,40}$/;
+const caminho=id=>base+(reservados.has(id)?'c/'+id+'-kt':id)+'/';
+      const u=new URL(location.href),id=u.searchParams.get('cliente');
+      if(u.pathname!==base||u.searchParams.get('rota')!=='curta'||!id||id==='kantatuga'||!chave.test(id))return;
+      window.__KANTATUGA_CLIENTE_CAMINHO__=id;
+      u.searchParams.delete('cliente');u.searchParams.delete('rota');
+      u.pathname=caminho(id);
+      try{history.replaceState(history.state,'',u.href);}catch{}
+    })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="google" content="notranslate" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico?v=13" />
@@ -10,7 +24,7 @@
     <link rel="manifest" href="./manifest-publico.webmanifest" />
     <script>
       (function () {
-        var cliente = new URLSearchParams(location.search).get('cliente');
+        var cliente = window.__KANTATUGA_CLIENTE_CAMINHO__ ?? new URLSearchParams(location.search).get('cliente');
         if (cliente === null) return;
         var manifest = document.querySelector('link[rel="manifest"]');
         if (cliente === 'lkmusic') manifest.href = './manifest-publico-lk.webmanifest';
