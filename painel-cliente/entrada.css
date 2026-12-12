@@ -35,3 +35,9 @@
  #kt-admin-logout:hover,#kt-admin-logout:focus-visible{background:#e5ddf4}
  
 .operador-nav nav{flex-wrap:wrap;row-gap:5px}
+
+/* Contas de cliente: só se apresenta o limite principal, sem opções avançadas.
+   Oculta também o resumo antigo, que inclui sempre a indicação do intervalo. */
+#queue-rules-card>.rules-group+.rules-group,
+#queue-rules-card>#rules-more,
+#queue-rules-card #rules-summary{display:none!important}

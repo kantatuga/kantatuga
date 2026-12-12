@@ -171,6 +171,14 @@ async function leave(fromMenu=false){
   }
 
   await signOut(auth);editor.close();support.close();ready=false;armed=false;lastGate='';setMarker('');
+  if(fromMenu&&ktTenantSlug&&window.top===window){
+   // O escudo continua a abrir o login, mas sair regressa ao catálogo do mesmo cliente.
+   const publicEntry=new URL(ktTenantSlug==='lkmusic'?'../lkmusic/':'../',location.href);
+   if(ktTenantSlug!=='lkmusic')publicEntry.searchParams.set('cliente',ktTenantSlug);
+   shell.inert=true;shell.hidden=true;
+   location.replace(publicEntry.href);
+   return;
+  }
   action.hidden=true;form.hidden=false;catForm.hidden=true;getEl('kt-fb-ficticio').hidden=true;
   showStage(false);form.reset();form.elements.password.type='password';
   form.elements.password.autocomplete='current-password';form.elements.password.removeAttribute('minlength');
@@ -268,7 +276,7 @@ setInterval(()=>{
  else sync();
 },2000);
 window.addEventListener('hashchange',()=>{if(location.hash==='#clientes')location.hash='#inicio';routeSupport();});
-auth.onAuthStateChanged(u=>{if(!u&&ready){editor.close();support.close();ready=false;armed=false;ktAutoAssign('');setMarker('');showStage(false);}});
+auth.onAuthStateChanged(u=>{if(!u&&ready&&!action.disabled){editor.close();support.close();ready=false;armed=false;ktAutoAssign('');setMarker('');showStage(false);}});
 document.addEventListener('kt-session-update',sync);
 window.addEventListener('focus',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
