@@ -41,3 +41,78 @@
  flex:none!important;
  margin-block-start:0!important;
 }
+
+/* Acabamento do cartão dos clientes, sem alterar a entrada privada do Master. */
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe){
+ width:min(100%,640px)!important;
+ max-width:640px;
+ border:1px solid #d5c6a9;
+ border-radius:clamp(22px,4vw,32px)!important;
+ overflow:hidden;
+ background:#fffefa;
+ box-shadow:0 12px 26px -14px #21453657,0 2px 6px #193c3214;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]{
+ border:0;
+ background:#fffefa;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child{
+ padding:clamp(16px,3vw,26px) 18px clamp(16px,3vw,23px);
+ border:0;
+ border-bottom:2px solid #c5a366;
+ background:radial-gradient(ellipse at 68% 0%,#30604a 0%,#1c4837 52%,#14372d 100%);
+ color:#fff9eb;
+ text-align:center;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:first-of-type{
+ display:inline-flex;
+ justify-content:center;
+ gap:6px;
+ margin:0 0 7px;
+ padding:5px 10px;
+ border:1px solid #f1d9a565;
+ border-radius:999px;
+ background:#102f2380;
+ color:#f8e6bf;
+ font-size:11px;
+ line-height:1.2;
+ letter-spacing:.09em;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel] h2{
+ display:block;
+ padding:0;
+ margin:0;
+ border:0;
+ background:transparent;
+ color:#fff9ed;
+ font-size:clamp(25px,4.6vw,36px);
+ line-height:1.12;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:last-child:not(:first-of-type){
+ display:block;
+ margin:6px auto 0;
+ padding:0;
+ border:0;
+ background:transparent;
+ color:#f2ecdc;
+ font-size:14px;
+ line-height:1.35;
+ overflow-wrap:anywhere;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child{
+ margin:0 clamp(16px,5vw,36px);
+ border-top:1px solid #e8dfce;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
+ background:transparent;
+ color:#264f3f;
+ font-size:13px;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button:hover{
+ background:#f6f2e8;
+}
+@media(max-width:650px){
+ .kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real:has(iframe))>div:first-child{
+  padding-inline:8px!important;
+ }
+}
