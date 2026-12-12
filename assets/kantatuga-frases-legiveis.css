@@ -14,8 +14,8 @@
 .kt-visual #root :is(div:has(>.animate-marquee),div:has(>.animate-marquee-reverse)){
  padding-block:8px!important;
 }
-.kt-visual #root .animate-marquee{animation-duration:78s!important}
-.kt-visual #root .animate-marquee-reverse{animation-duration:88s!important}
+.kt-visual #root .animate-marquee{animation-duration:64s!important}
+.kt-visual #root .animate-marquee-reverse{animation-duration:72s!important}
 @media (hover:hover){
  .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse):hover{animation-play-state:paused!important}
 }
