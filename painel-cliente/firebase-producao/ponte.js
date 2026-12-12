@@ -9,6 +9,10 @@ import {firebaseConfig} from './config.js';
 const getEl=id=>document.getElementById(id);
 const shell=document.querySelector('.shell'), entry=getEl('operador-entrada');
 const entryNotice=getEl('operador-estado'), entryForm=getEl('operador-login');
+// A página pública tem o formulário normal. No painel autónomo, só um convite
+// deve mostrar o formulário local; nas restantes entradas mostra-se o estado.
+const showLocalForm=ktActivationHash.startsWith('#ativar=')||window.top!==window;
+entry.dataset.ktEntryMode=showLocalForm?'form':'loading';
 const showStage=show=>{
  shell.hidden=!show; shell.inert=!show; entry.hidden=show;
  if(!show)window.scrollTo(0,0);
@@ -107,11 +111,11 @@ if(window.top===window&&ktTenantSlug&&!ktActivationHash.startsWith('#ativar=')&&
  const publicEntry=shortCustomerURL(ktTenantSlug);
  publicEntry.searchParams.set('login','1');
  showStage(false);form.hidden=true;
- authNotice('');
+ authNotice('A abrir o formulário de entrada…');
  location.replace(publicEntry.href);
 }
 if(!ktTenantSlug){form.hidden=true;authNotice('Abre o escudo na página pública do teu estabelecimento.');}
-else if(auth.currentUser){authNotice('A retomar a sessão…');void restore();}
+else if(auth.currentUser){authNotice('A abrir o painel…');void restore();}
 else authNotice('');
 if(activation){
  getEl('operador-titulo').textContent='Ativar acesso';

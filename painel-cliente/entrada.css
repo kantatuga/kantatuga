@@ -41,3 +41,12 @@
 #queue-rules-card>.rules-group+.rules-group,
 #queue-rules-card>#rules-more,
 #queue-rules-card #rules-summary{display:none!important}
+
+/* Só a sessão real. O cartão antigo era meramente informativo. */
+#navigation > .nav-session{display:none!important}
+
+/* No salto do login público para o painel, não mostrar um segundo formulário.
+   O estado inicial já é seguro antes de carregar JavaScript. Convites continuam
+   visíveis, mesmo se o navegador ainda tiver a versão anterior do script. */
+#operador-entrada:not([data-kt-entry-mode="form"]):not(:has(input[autocomplete="new-password"])) :is(.operador-topo,.operador-nav,.operador-banner,.operador-ticker,.operador-badge,.operador-sub,#operador-login){display:none!important}
+#operador-entrada:not([data-kt-entry-mode="form"]):not(:has(input[autocomplete="new-password"])) .operador-area{min-height:100%}
