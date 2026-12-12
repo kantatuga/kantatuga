@@ -66,6 +66,9 @@ async function restore(){
   if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
   if(!armed)setMarker('');
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
+  if(ktTenantSlug)void import('./estatisticas-cartaz.js?v=link-curto-1').then(({installCustomerStatsPoster})=>{
+   if(ready&&auth.currentUser)installCustomerStatsPoster({slug:ktTenantSlug,name:stageName,publicURL});
+  }).catch(error=>console.warn('Estatísticas · cartaz indisponível',error));
   getEl('kt-operador-support-nav').hidden=false;editor.open();routeSupport();
   if(location.hash==='#clientes')location.hash='#inicio';
   getEl('kt-fb-ficticio').hidden=ktTenantRaw!==null||Object.keys(catalog).length>0;
@@ -83,13 +86,16 @@ onValue(ref(db,'.info/connected'),s=>{
  if(dbOnline){if(ready)sync();else if(auth.currentUser)restore();}
  else if(ready)status('Sem ligação ao Firebase. Se não regressar, os pedidos online fecham por segurança.');
 });
+function shortCustomerURL(id){
+ const reservado=new Set('admin catalogo catalogo-externo externo pedir-externo pesquisa painel-cliente assets c'.split(' '));
+ return new URL(id&&id!=='kantatuga'?(reservado.has(id)?'c/'+encodeURIComponent(id)+'-kt':encodeURIComponent(id))+'/':'',publicURL);
+}
 let sessionKept=true;
 try{await setPersistence(auth,browserSessionPersistence);}
 catch{sessionKept=false;}
 await auth.authStateReady();
 if(window.top===window&&ktTenantSlug&&!ktActivationHash.startsWith('#ativar=')&&!auth.currentUser){
- const publicEntry=new URL(ktTenantSlug==='lkmusic'?'../lkmusic/':'../',location.href);
- if(ktTenantSlug!=='lkmusic')publicEntry.searchParams.set('cliente',ktTenantSlug);
+ const publicEntry=shortCustomerURL(ktTenantSlug);
  publicEntry.searchParams.set('login','1');
  showStage(false);form.hidden=true;
  authNotice('');
@@ -109,7 +115,7 @@ if(ktTenantSlug)void get(clientProfile(ktTenantSlug)).then(snapshot=>{
  const n=snapshot.val()?.nome;if(n)getEl('operador-cliente').textContent=(ktTenantSlug==='lkmusic'&&n==='lkmusic'?'LK Music':n)+' · Gestão do evento';
 }).catch(()=>{});
 const back=getEl('operador-voltar');
-back.href=ktTenantSlug?publicURL+'?cliente='+encodeURIComponent(ktTenantSlug):publicURL;
+back.href=shortCustomerURL(ktTenantSlug).href;
 getEl('operador-inicio').href=back.href;getEl('operador-catalogo').href=back.href+'#catalogo';getEl('operador-pesquisa').href=back.href+'#pesquisa';getEl('operador-externo').href=back.href+'#catalogo-externo';
 getEl('operador-mostrar').addEventListener('click',e=>{
  const field=form.elements.password, show=field.type==='password';
@@ -173,8 +179,7 @@ async function leave(fromMenu=false){
   await signOut(auth);editor.close();support.close();ready=false;armed=false;lastGate='';setMarker('');
   if(fromMenu&&ktTenantSlug&&window.top===window){
    // O escudo continua a abrir o login, mas sair regressa ao catálogo do mesmo cliente.
-   const publicEntry=new URL(ktTenantSlug==='lkmusic'?'../lkmusic/':'../',location.href);
-   if(ktTenantSlug!=='lkmusic')publicEntry.searchParams.set('cliente',ktTenantSlug);
+   const publicEntry=shortCustomerURL(ktTenantSlug);
    shell.inert=true;shell.hidden=true;
    location.replace(publicEntry.href);
    return;
