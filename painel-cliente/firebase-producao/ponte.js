@@ -1,4 +1,4 @@
-import {installOwnPasswordChange} from './palavra-passe.js?v=1';
+import {installOwnPasswordChange} from './palavra-passe.js?v=2';
 import {installCustomerContent} from './editor-conteudos.js';
 import {installSupport} from './mensagens.js';
 import {installApprovedSongs} from './aprovadas.js';
