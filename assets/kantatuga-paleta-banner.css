@@ -1,0 +1,197 @@
+/* Proposta: paleta do microfone do banner aplicada às vistas públicas.
+   Não altera geometria, estado dos pedidos, links ou dados das contas. */
+.kt-visual{
+ --kt-palco-escuro:#151d16;
+ --kt-palco-verde:#193c2a;
+ --kt-palco-luz:#f0d398;
+ --kt-palco-ouro:#c59b50;
+ --kt-palco-vinho:#71322b;
+ --kt-palco-linho:#f8f2e5;
+ --kt-palco-marfin:#fffdf6;
+ --kt-palco-linha:#d9c8a9;
+ --kt-palco-tinta:#243329;
+ --kt-palco-luz-texto:#fff5df;
+ --kt-palco-grama:#e8eee1;
+ --kt-eclipse:linear-gradient(112deg,#183625,#151e17 73%,#3e221d);
+ --kt-palco-botao:linear-gradient(105deg,#e1b665,#f2d89e);
+}
+.kt-visual #root > *, .kt-visual #root [style*="--app-page-bg"]{
+ --app-page-bg:var(--kt-personalizada-page-bg,var(--kt-palco-linho))!important;
+ --app-card-bg:var(--kt-personalizada-card-bg,var(--kt-palco-marfin))!important;
+ --app-soft-bg:var(--kt-personalizada-soft-bg,#f0eadc)!important;
+ --app-card-border:var(--kt-personalizada-card-border,var(--kt-palco-linha))!important;
+ --app-heading-color:var(--kt-personalizada-heading-color,#1b3024)!important;
+ --app-body-text:var(--kt-personalizada-body-text,var(--kt-palco-tinta))!important;
+ --app-muted-text:var(--kt-personalizada-muted-text,#536151)!important;
+ --app-accent:var(--kt-personalizada-accent,#875a22)!important;
+ --app-accent-hover:var(--kt-personalizada-accent-hover,#805620)!important;
+ --app-accent-text:var(--kt-personalizada-accent-text,#fff9e9)!important;
+ --app-link-color:var(--kt-personalizada-link-color,#28533a)!important;
+ --app-nav-bg:var(--kt-personalizada-nav-bg,#151d16)!important;
+ --app-nav-active:var(--kt-personalizada-nav-active,#f5daa6)!important;
+ --app-nav-text:var(--kt-personalizada-nav-text,#fff5df)!important;
+ --app-nav-border:var(--kt-personalizada-nav-border,#554931)!important;
+ --app-topbar-from:var(--kt-personalizada-topbar-from,#163727)!important;
+ --app-topbar-via:var(--kt-personalizada-topbar-via,#1c3123)!important;
+ --app-topbar-to:var(--kt-personalizada-topbar-to,#311d19)!important;
+ --app-marquee-top-from:var(--kt-personalizada-marquee-top-from,#244733)!important;
+ --app-marquee-top-to:var(--kt-personalizada-marquee-top-to,#183225)!important;
+ --app-marquee-top-text:var(--kt-personalizada-marquee-top-text,#fff4d8)!important;
+ --app-marquee-bottom-bg:var(--kt-personalizada-marquee-bottom-bg,#211e17)!important;
+ --app-marquee-bottom-text:var(--kt-personalizada-marquee-bottom-text,#f0d9a8)!important;
+ --app-marquee-bottom-dot:var(--kt-personalizada-marquee-bottom-dot,#e1b361)!important;
+ --app-hiw-from:var(--kt-personalizada-hiw-from,#f3e7d0)!important;
+ --app-hiw-to:var(--kt-personalizada-hiw-to,#f8f0df)!important;
+ --app-hiw-text:var(--kt-personalizada-hiw-text,#284331)!important;
+ --app-contacts-bg:var(--kt-personalizada-contacts-bg,#f1e7d4)!important;
+ --app-contacts-icon-bg:var(--kt-personalizada-contacts-icon-bg,#e4cb98)!important;
+ --app-contacts-icon-color:var(--kt-personalizada-contacts-icon-color,#30452d)!important;
+}
+/* O menu e o rodapé repetem o tom escuro do cartão de login. */
+.kt-visual nav[aria-label="Navegação principal"]{
+ background:var(--kt-personalizada-nav-bg,var(--kt-eclipse))!important;
+ border-color:var(--app-nav-border)!important;
+ color:var(--app-nav-text)!important;
+}
+.kt-visual nav[aria-label="Navegação principal"]>div:first-child>div:first-child>button{
+ background:transparent!important;
+ color:var(--app-nav-text)!important;
+ border-inline-end-color:var(--app-nav-border)!important;
+}
+.kt-visual nav[aria-label="Navegação principal"]>div:first-child>div:first-child>button:is(.underline,[aria-current="page"]){
+ color:var(--app-nav-active)!important;
+ background:var(--kt-personalizada-nav-bg,#294431)!important;
+ border-bottom-color:var(--kt-palco-luz)!important;
+}
+.kt-visual nav[aria-label="Navegação principal"]>div:first-child>div:last-child{
+ background:var(--kt-personalizada-nav-bg,#212d21)!important;
+ border-color:var(--app-nav-border)!important;
+}
+.kt-visual nav[aria-label="Navegação principal"]>div:first-child>div:last-child>:is(button,a){
+ background:transparent!important;color:var(--app-nav-active)!important;
+ border-color:var(--app-nav-border)!important;
+}
+.kt-visual nav[aria-label="Navegação principal"] :is(button,a):focus-visible{
+ outline-color:var(--kt-palco-luz)!important;
+}
+.kt-visual #root footer{
+ background:var(--kt-personalizada-topbar-from,var(--kt-eclipse))!important;
+ color:var(--kt-personalizada-topbar-text,var(--kt-palco-luz-texto))!important;
+ border-top-color:var(--kt-palco-ouro)!important;
+}
+.kt-visual #root footer a{color:inherit!important}
+.kt-visual #inicio [data-kt-rodape-contactos]{
+ background:var(--app-contacts-bg)!important;
+ border-color:var(--app-card-border)!important;
+}
+.kt-visual #inicio [data-kt-rodape-contactos] a+a{border-color:var(--app-card-border)!important}
+.kt-visual #inicio [data-kt-rodape-contactos] a>div:first-child{
+ background:var(--app-contacts-icon-bg)!important;color:var(--app-contacts-icon-color)!important;
+}
+/* Início, repertórios e pesquisa partilham a moldura dourada e as superfícies claras. */
+.kt-visual main#inicio#inicio#inicio section[aria-label="Informação do Catálogo"],
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"],
+.kt-visual main#pesquisa#pesquisa section[aria-label="Informação do Catálogo"],
+.kt-visual main#catalogo-externo section[aria-label="Músicas do Catálogo Externo"],
+.kt-visual #inicio [data-kt-pdf-inicio],.kt-visual #inicio#inicio #area-participantes{
+ border-color:var(--app-card-border)!important;
+}
+.kt-visual main#inicio#inicio#inicio section[aria-label="Informação do Catálogo"]>div:first-child,
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:first-child,
+.kt-visual main#pesquisa#pesquisa section[aria-label="Informação do Catálogo"]>div:first-child,
+.kt-visual main#catalogo-externo#catalogo-externo section[aria-label="Músicas do Catálogo Externo"]>div:first-child,
+.kt-visual main#inicio #kt-pdf-inicio-titulo,
+.kt-visual #inicio#inicio #area-participantes [data-kt-partes="area"]{
+ background:var(--kt-eclipse)!important;color:var(--kt-palco-luz-texto)!important;
+ border-inline-start-color:var(--kt-palco-ouro)!important;
+ border-bottom-color:var(--kt-palco-ouro)!important;
+}
+.kt-visual main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) section:is([aria-label="Informação do Catálogo"],[aria-label="Músicas do Catálogo Externo"])>div:first-child :is(h2,h3,svg),
+.kt-visual #inicio #kt-pdf-inicio-titulo svg{
+ color:var(--kt-palco-luz)!important;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) section[aria-label="Informação do Catálogo"]>.grid,
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div,
+.kt-visual #root main#catalogo-externo [data-kt-resumo-externo],.kt-visual #root main#catalogo-externo [data-kt-resumo-externo]>div{
+ border-color:var(--app-card-border)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) [data-kt-song-grid]{
+ background:var(--app-card-border)!important;border-color:var(--app-card-border)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) article{
+ background:var(--app-card-bg)!important;border-color:var(--app-card-border)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]{
+ border-color:var(--app-card-border)!important;
+ border-inline-start-color:var(--kt-palco-ouro)!important;
+ background:var(--app-card-bg)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]>summary{
+ background:#f3e8d1!important;color:#294233!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-conteudo]{border-top-color:var(--app-card-border)!important}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) input[type="text"]:focus{
+ --tw-ring-color:#cfaa634d!important;
+ border-color:#a78040!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) h1{
+ color:var(--app-heading-color)!important;
+}
+.kt-visual #root main#pesquisa :is(select,input,table,th,td){border-color:var(--app-card-border)}
+.kt-visual #root main#pesquisa thead :is(th,td){
+ background:var(--kt-palco-verde)!important;color:var(--kt-palco-luz-texto)!important;
+}
+.kt-visual #inicio#inicio#inicio #area-participantes[data-kt-fila-unida]{
+ --kt-cabecalho-claro:#eee4ca;--kt-cabecalho-texto:#263b2b;--kt-cabecalho-icones:#ead4a6;
+}
+.kt-visual #inicio [data-kt-guia-passos],.kt-visual #inicio [data-kt-guia-passos]>li+li{
+ border-color:var(--app-card-border)!important;
+}
+.kt-visual #inicio [data-kt-pdf-inicio] .kt-pdf-inicio-botao{
+ background:#fcf4e3!important;color:#573823!important;border-color:#b99757!important;
+}
+.kt-visual #inicio [data-kt-pdf-inicio] .kt-pdf-inicio-botao+button{
+ color:#254534!important;border-color:#a69365!important;
+}
+.kt-visual #root :is(main#inicio,main#catalogo,main#catalogo-externo,main#pesquisa) :where(button,summary,a,select,input):focus-visible{
+ outline-color:#ad7632;
+}
+
+/* Acabamentos nas listas e estados; vermelho continua a indicar indisponibilidade. */
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) :is(button,span,a)[class*="text-violet-"]{
+ color:#69431e!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) :is(button,span,div)[class*="bg-violet-50"],
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) :is(button,span,div)[class*="bg-violet-100"]{
+ background:#f6ead1!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) :is(button,span,a)[class*="border-violet-"]{
+ border-color:var(--app-card-border)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) button[class*="bg-violet-600"],
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) button[class*="bg-violet-700"]{
+ background:var(--kt-palco-botao)!important;color:#291d0b!important;
+}
+.kt-visual #root main#inicio#inicio#inicio #kt-pdf-inicio-titulo,
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-partes="area"]{
+ background:var(--kt-eclipse)!important;color:var(--kt-palco-luz-texto)!important;
+ border-inline-start-color:var(--kt-palco-ouro)!important;
+}
+.kt-visual #root main#inicio #area-participantes [data-kt-partes="area"] h2{
+ color:var(--kt-palco-luz-texto)!important;
+}
+.kt-visual #root main#pesquisa [data-kt-repertorio-pedidos]{
+ color:#73372f!important;background:#f5e1d7!important;border:1px solid #d6a193!important;
+}
+.kt-visual #root main#pesquisa [data-kt-repertorio-pedidos="abertos"]{
+ color:#234f35!important;background:#e6efdf!important;border-color:#acc3a6!important;
+}
+.kt-visual #root > *, .kt-visual #root [style*="--app-page-bg"]{
+ --app-code-text:var(--kt-personalizada-code-text,#70491f)!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) article button:disabled{
+ background:#e9e9dc!important;color:#4a5749!important;border-color:#cdd0bb!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo,#pesquisa) article button[title="Pré-visualizar música"]{
+ background:#f7ecd5!important;color:var(--app-code-text)!important;border-color:var(--app-card-border)!important;
+}
