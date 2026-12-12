@@ -208,3 +208,62 @@
  clip-path:inset(50%);
  white-space:nowrap;
 }
+
+/* Acabamento inspirado no banner. O Master não usa o iframe dos clientes. */
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe){
+ width:min(100%,650px)!important;
+ max-width:650px;
+ border-color:#a78040!important;
+ background:radial-gradient(ellipse at 100% 0%,#4b1916 0%,transparent 42%),
+            linear-gradient(145deg,#172e22,#121a15 65%)!important;
+ box-shadow:0 12px 27px #30201336,0 0 0 4px #b58b3b20;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe)::before{
+ width:78px;
+ height:78px;
+ border-color:#e8c77d;
+ box-shadow:0 0 0 5px #253126,0 5px 16px #21120c69;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child{
+ padding-top:52px;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:first-of-type{
+ color:#ebcb8a;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child{
+ border-color:#d6b27350;
+}
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
+ color:#f6ead1;
+}
+@media(min-width:740px) and (min-height:1100px) and (orientation:portrait){
+ /* No modo de computador do telemóvel, ocupa quase toda a largura útil. */
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe){
+  width:min(94%,940px)!important;
+  max-width:940px;
+  border-radius:38px!important;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe)::before{
+  width:140px;
+  height:140px;
+  border-width:2px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child{
+  padding-top:90px;
+  padding-bottom:10px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child>p:first-of-type{
+  font-size:19px;
+  margin-bottom:8px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child{
+  margin-inline:46px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
+  min-height:82px;
+  font-size:23px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button svg{
+  width:23px;height:23px;
+ }
+}
