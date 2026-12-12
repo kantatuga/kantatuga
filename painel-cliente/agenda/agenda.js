@@ -2,6 +2,14 @@
  const panel=document.getElementById('kt-agenda');
  if(!panel||typeof ktAgendaEnabled==="undefined"||!ktAgendaEnabled)return;
  const el=id=>document.getElementById('ag-'+id);
+ // Texto de ajuda da Agenda; não altera reservas, dados ou definições.
+ const dayTitle=el('day-title');
+ if(dayTitle&&!document.getElementById('ag-help-text')){
+  const help=document.createElement('p');
+  help.id='ag-help-text';
+  help.textContent='Seleciona um dia no calendário para veres os eventos dessa data.';
+  dayTitle.after(help);
+ }
  const storageKey='kantatuga.mestre.agenda.v1';
  const fmtDay=new Intl.DateTimeFormat('pt-PT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const fmtMonth=new Intl.DateTimeFormat('pt-PT',{month:'long',year:'numeric'});
