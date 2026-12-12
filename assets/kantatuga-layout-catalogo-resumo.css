@@ -1,0 +1,104 @@
+/* Mesmo cartão do Início, limitado ao menu Catálogo interno. */
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]{border-color:#e4e0d4!important;border-radius:0!important}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:first-child{
+ background:#f6f1e7!important;color:#18271f!important;border-inline-start:4px solid #197149!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid{
+ background:#06452a!important;color:#fff!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div{
+ background:#06452a!important;border-color:#e2c36a!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:first-child{
+ background:transparent!important;color:#8ee9a7!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child :is(span,p){
+ color:#fff!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid{
+ margin:7px;overflow:hidden;border-radius:4px
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:3px!important;
+ align-items:center!important;text-align:left!important;padding:7px 4px!important;min-height:54px
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:first-child{
+ width:clamp(16px,5vw,36px);height:auto
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child span{
+ font-size:clamp(15px,4.35vw,25px)!important;line-height:1.06!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child p{
+ font-size:clamp(9px,2.5vw,12px)!important;line-height:1.15!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child>p:nth-child(2){
+ font-size:clamp(17px,4.55vw,26px)!important;font-weight:840!important;line-height:1!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div{
+ min-height:64px!important;align-items:center!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child{
+ display:flex!important;flex-direction:column-reverse!important;gap:3px!important;
+ justify-content:center!important;align-items:flex-start!important;min-height:0!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child>p{
+ margin:0!important;min-height:0!important;position:static!important;transform:none!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div{
+ height:auto!important;min-height:74px!important;
+ grid-template-areas:none!important;grid-template-rows:minmax(0,1fr)!important;
+ grid-auto-flow:column!important;align-content:center!important;align-items:center!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div{
+ grid-area:auto!important;grid-row:1!important;transform:none!important;align-self:center!important
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:first-child{
+ background:#f0f3eb!important;color:#163d2b!important;
+ border-inline-start:4px solid #2c7952!important;border-bottom:1px solid #dfe6dc!important;
+ min-height:46px;padding:8px 11px!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"] h2{
+ font-size:clamp(16px,4.2vw,20px)!important;
+ font-weight:820!important;letter-spacing:-.018em!important;text-transform:none!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:first-child>div{
+ min-width:0;gap:7px;
+}
+.kt-visual main#catalogo#catalogo#catalogo [data-kt-repertorio-pedidos]{
+ color:#70421d;background:#f7ecdb;border:1px solid #e8d8c0;
+ border-radius:3px;padding:4px 6px;font-size:11px;line-height:1.15;font-weight:750;
+}
+.kt-visual main#catalogo#catalogo#catalogo [data-kt-repertorio-pedidos="abertos"]{
+ color:#155d36;background:#e8f4eb;border-color:#cfe1d4;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid{
+ border-radius:3px!important;border:1px solid #d5e0d4!important;
+ background:#fffefa!important;margin:8px 8px 0!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div{
+ grid-template-columns:1fr!important;grid-auto-flow:row!important;grid-template-rows:auto auto!important;
+ min-height:87px!important;padding:8px 3px!important;justify-items:center!important;
+ background:#fffefa!important;border-color:#dbe5d9!important;gap:3px!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:first-child{
+ grid-row:1!important;display:grid!important;place-items:center!important;width:26px!important;height:22px!important;
+ color:#256d48!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child{
+ grid-row:2!important;width:100%!important;align-items:center!important;gap:3px!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child p:first-child{
+ color:#405c4b!important;font-size:12px!important;font-weight:700!important;
+ text-transform:none!important;letter-spacing:0!important;text-align:center!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child p:nth-child(2){
+ color:#0d5335!important;font-size:clamp(20px,5.6vw,32px)!important;
+ font-weight:850!important;line-height:1!important;letter-spacing:-.04em;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:last-child{
+ background:transparent!important;border:0!important;padding:7px 10px 9px!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo section[aria-label="Informação do Catálogo"]>div:last-child p{
+ font-size:12px!important;color:#45574c!important;line-height:1.3!important;
+}
+.kt-visual main#catalogo#catalogo#catalogo [data-kt-repertorio-pedidos="fechados"]{display:none!important}
