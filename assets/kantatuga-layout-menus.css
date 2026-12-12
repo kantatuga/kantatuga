@@ -1,0 +1,81 @@
+/* Revisão dos restantes menus. Estes estilos não atingem o Início nem a navegação. */
+.kt-visual main:is(#catalogo,#catalogo-externo,#pesquisa)>div:first-child:has(>h1){
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(96px,28vw,142px);
+ align-items:stretch;gap:0;min-block-size:45px;padding:0;
+ border:1px solid var(--app-card-border);border-inline-start:4px solid var(--app-link-color);
+ background:var(--app-soft-bg);border-radius:0;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo,#pesquisa)>div:first-child>h1{
+ display:flex;align-items:center;margin:0;padding:8px 9px;
+ font-size:clamp(16px,4vw,22px);line-height:1.16;overflow-wrap:anywhere;min-width:0;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo,#pesquisa)>div:first-child:has(>h1)>button{
+ display:flex;align-items:center;justify-content:center;align-self:stretch;
+ gap:5px;height:auto;min-block-size:44px;min-width:0;margin:0;padding:4px;
+ border:0;border-inline-start:1px solid var(--app-card-border);border-radius:0;
+ background:var(--app-card-bg);color:var(--app-link-color);
+ font-size:11px;line-height:1.12;text-align:center;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo,#pesquisa)>div:first-child:has(>h1)>button svg{flex:none}
+.kt-visual main:is(#catalogo,#catalogo-externo,#pesquisa)>div:first-child:has(>h1)>button:focus-visible{
+ outline:2px solid var(--app-link-color);outline-offset:-3px;
+}
+
+
+/* Diretório do repertório: só afeta a Listagem na Pesquisa A–Z. */
+.kt-visual #pesquisa .kt-az-repertorio {
+ --az-green:#163b31;--az-paper:#fffdf7;--az-wash:#f5f2e8;--az-line:#ddd9ca;--az-gold:#b69350;
+ margin-block-start:4px;
+}
+.kt-visual #pesquisa .kt-az-cabecalho {
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px 14px;border:1px solid var(--az-line);border-top:3px solid var(--az-gold);
+ border-radius:12px 12px 0 0;background:#f1eee1;color:var(--az-green);
+}
+.kt-visual #pesquisa .kt-az-cabecalho h2 { margin:2px 0 0;font-size:clamp(22px,6vw,29px);font-weight:800;line-height:1.04; }
+.kt-visual #pesquisa .kt-az-eyebrow { font-size:9px;font-weight:800;letter-spacing:.15em;color:#53634f; }
+.kt-visual #pesquisa .kt-az-total {
+ flex:none;border:1px solid #d5dacb;background:#e8eee1;color:#214b38;
+ border-radius:6px;padding:4px 8px;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;
+}
+.kt-visual #pesquisa .kt-az-grupos { border:1px solid var(--az-line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden; }
+.kt-visual #pesquisa .kt-az-grupo h3 {
+ margin:0;padding:5px 13px;background:var(--az-green);color:#fff7dd;
+ font-size:12px;line-height:1.3;font-weight:750;letter-spacing:.07em;
+}
+.kt-visual #pesquisa .kt-az-cartoes {
+ display:grid;grid-template-columns:minmax(0,1fr);gap:1px;margin:0;padding:0;list-style:none;background:var(--az-line);
+}
+.kt-visual #pesquisa .kt-az-cartoes li { min-width:0; }
+.kt-visual #pesquisa .kt-az-cartao {
+ display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;gap:9px;
+ width:100%;height:100%;min-height:50px;padding:6px 9px;
+ background:var(--az-paper);color:var(--az-green);text-align:left;cursor:pointer;
+}
+.kt-visual #pesquisa .kt-az-cartao:is(:hover,:focus-visible) { background:#e9f1e7; }
+.kt-visual #pesquisa .kt-az-cartao:focus-visible { outline:2px solid #246448;outline-offset:-2px; }
+.kt-visual #pesquisa .kt-az-disco {
+ position:relative;display:grid;place-items:center;width:27px;height:27px;
+ border:1px solid #d0c29f;border-radius:50%;background:#f1ecd9;color:#526a53;
+}
+.kt-visual #pesquisa .kt-az-disco::before { content:"";width:13px;height:13px;border:1px solid currentColor;border-radius:50%; }
+.kt-visual #pesquisa .kt-az-disco::after { content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor; }
+.kt-visual #pesquisa .kt-az-info { min-width:0;display:grid;gap:1px; }
+.kt-visual #pesquisa .kt-az-info strong { font-size:14px;line-height:1.26;overflow-wrap:anywhere; }
+.kt-visual #pesquisa .kt-az-info>span { font-size:11px;line-height:1.25;color:#516455;font-variant-numeric:tabular-nums; }
+.kt-visual #pesquisa .kt-az-abrir { display:grid;place-items:center;height:26px;border-radius:5px;background:#e6edde;color:#285740; }
+.kt-visual #pesquisa .kt-az-abrir::after {
+ content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-1px) rotate(45deg);
+}
+.kt-visual #pesquisa .kt-az-detalhe { padding:7px 8px;background:#f1eee1;border:1px solid #ddd9ca;border-inline-start:3px solid #b69350;border-radius:8px; }
+@media (min-width:720px) {
+ .kt-visual #pesquisa .kt-az-cartoes { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .kt-visual #pesquisa .kt-az-cartoes li:last-child:nth-child(odd) { grid-column:1/-1; }
+ .kt-visual #pesquisa .kt-az-cartao { padding-inline:12px; }
+}
+
+/* Acesso real: o formulário existente passa para o centro sem mudar a autenticação. */
+.kt-visual #inicio .kt-acesso-real{max-width:410px;border:1px solid var(--app-card-border);border-top:3px solid #b89758;border-radius:12px;overflow:hidden;padding:0!important;margin:clamp(12px,4vw,27px) auto;background:var(--app-card-bg)}
+.kt-visual #inicio .kt-acesso-real [data-login-panel]>div:first-child>p:first-of-type{background:var(--app-card-bg);border:0;justify-content:flex-start;padding:8px 13px 0}
+.kt-visual #inicio .kt-acesso-real [data-login-panel] h2{justify-content:flex-start;font-size:clamp(23px,6.5vw,32px);border:0;background:var(--app-card-bg);padding:3px 13px}
+.kt-visual #inicio .kt-acesso-real [data-login-panel]>div:first-child>p:last-child:not(:first-of-type){justify-content:flex-start;padding:4px 13px 8px;border:0}

@@ -1,0 +1,106 @@
+/* Catálogo interno: o mesmo verde, marfim e contraste do Início aprovado. */
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-catalog-suggestion]{
+ border-radius:0;background:#e8f1e7;border:1px solid #c6dbcb;
+ border-inline-start:4px solid #236445;min-height:56px;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-catalog-suggestion]>span:first-child{
+ background:#f9fcf6;color:#195537;border-radius:4px;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-catalog-suggestion]>span:nth-child(2)>span,
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-catalog-suggestion]>svg{color:#195537}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-catalog-suggestion]:focus-visible{outline-color:#195537}
+.kt-visual main:is(#catalogo,#catalogo-externo) article{border-color:#d6e4d7}
+.kt-visual dialog[data-kt-sugestao-catalogo]{
+ box-sizing:border-box;width:min(460px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 28px);
+ border:1px solid #c6dbcb;border-radius:12px;background:#fffefa;color:#173b2a;overflow:auto;
+}
+.kt-visual dialog[data-kt-sugestao-catalogo]>div:first-child{
+ background:#e8f1e7;border-color:#c6dbcb;padding:10px 14px;
+}
+.kt-visual [data-kt-sugestao-catalogo] h2 svg{color:#1b6140}
+.kt-visual [data-kt-sugestao-catalogo] > form{padding:14px;display:grid;gap:12px;margin:0}
+.kt-visual [data-kt-sugestao-catalogo] > form > *{margin-block:0!important;min-width:0}
+.kt-visual [data-kt-sugestao-catalogo] > form > p:first-child{
+ padding:8px 10px;background:#f2f6ec;border-inline-start:3px solid #447c59;color:#385645;
+}
+.kt-visual [data-kt-sugestao-catalogo] label{color:#244b36}
+.kt-visual [data-kt-sugestao-catalogo] input{
+ min-width:0;border-color:#b9d1c0;border-radius:5px;background:#fff;color:#173b2a;
+}
+.kt-visual [data-kt-sugestao-catalogo] :is(button,input,summary):focus-visible{
+ outline:2px solid #286747;outline-offset:2px;
+}
+.kt-visual [data-kt-sugestao-catalogo] summary{
+ display:list-item;padding:8px 0;color:#286747;font-size:13px;font-weight:700;cursor:pointer;
+}
+.kt-visual [data-kt-sugestao-catalogo] details[open] label{
+ display:block;margin-block:3px 4px;
+}
+.kt-visual [data-kt-sugestao-catalogo] > form > div:last-child{padding-block-start:10px;border-top:1px solid #d6e4d7}
+.kt-visual [data-kt-sugestao-catalogo] button[type="submit"],
+.kt-visual [data-kt-sugestao-catalogo] div:has([role="status"])>button{background:#145a39;border-radius:5px}
+.kt-visual [data-kt-sugestao-catalogo] form button[type="button"]{
+ border-color:#c6dbcb;color:#27533b;border-radius:5px;background:#f7faf4;
+}
+
+/* A seta abre o formulário no cartão, sem janela nem camada sobre a página. */
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]{
+ min-width:0;margin-block-end:12px;border:1px solid #c6dbcb;
+ border-inline-start:4px solid #236445;background:#fffefa;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]>summary{
+ display:flex;align-items:center;gap:9px;min-height:56px;padding:7px 9px;
+ margin:0;border:0;border-radius:0;cursor:pointer;list-style:none;text-align:left;color:#173b2a;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]>summary::-webkit-details-marker{display:none}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]>summary::after{
+ content:"";inline-size:9px;block-size:9px;flex:none;margin-inline:4px;
+ border:solid #195537;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha][open]>summary::after{transform:rotate(225deg)}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]>summary:focus-visible{
+ outline:2px solid #286747;outline-offset:-3px;
+}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]:not([open])>[data-kt-sugestao-conteudo]{display:none}
+.kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-conteudo]{border-top:1px solid #c6dbcb}
+
+/* Só os totais do repertório externo: não importa músicas ou packs do interno. */
+.kt-visual main#catalogo-externo section[aria-label="Músicas do Catálogo Externo"]{
+ border-radius:0;border-color:#d6e4d7;
+}
+.kt-visual main#catalogo-externo section[aria-label="Músicas do Catálogo Externo"]>div:first-child{
+ min-height:46px;background:#f0f3eb;color:#163d2b;border-block-end:1px solid #dfe6dc;
+ border-inline-start:4px solid #2c7952;padding-inline:11px;
+}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo]{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ margin:8px 8px 10px;border:1px solid #d5e0d4;border-radius:3px;background:#fffefa;
+}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo]>div{
+ min-height:87px;min-width:0;padding:8px 3px;display:grid;align-content:center;justify-items:center;gap:3px;
+}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo]>div+div{border-inline-start:1px solid #dbe5d9}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo] svg{width:18px;height:18px;color:#256d48}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo] strong{
+ font-size:clamp(20px,5.6vw,32px);font-weight:850;line-height:1;color:#0d5335;
+}
+.kt-visual main#catalogo-externo [data-kt-resumo-externo] span{font-size:12px;color:#405c4b;font-weight:700}
+.kt-visual main#catalogo-externo [data-kt-song-grid]>article{min-width:0}
+.kt-visual main#catalogo-externo [data-kt-song-grid]>article>:last-child>button{
+ min-width:0;width:100%;white-space:normal;
+}
+
+/* A grelha externa é contínua, com uma linha de 1 px entre os cartões. */
+.kt-visual main#catalogo-externo [data-kt-song-grid]{
+ gap:1px!important;
+ border:1px solid #bdcfc2;
+ background:#bdcfc2;
+}
+.kt-visual main#catalogo-externo [data-kt-song-grid]>article{
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+
+/* A última linha também é contínua quando fica só uma música. */
+.kt-visual main#catalogo-externo [data-kt-song-grid]>article:last-child:nth-child(odd){
+ grid-column:1/-1;
+}

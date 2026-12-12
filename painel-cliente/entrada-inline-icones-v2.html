@@ -8,6 +8,7 @@
 <script type="module" src="./entrada-inline.js?v=nome-login"></script>
 <script defer src="./entrada-inline-altura.js"></script>
 <style>
+#venue{display:none!important}
 .campo{position:relative}
 .campo input{padding-inline-start:42px}
 .icone-campo{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;fill:none;stroke:var(--app-body-text,#475569);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -16,7 +17,7 @@
 <body>
 <main>
  <p id="venue" class="venue" hidden></p>
- <script>if(new URLSearchParams(location.search).get("cliente")!=="lkmusic")document.getElementById("venue").hidden=false;</script>
+
  <form id="login" hidden>
   <div class="campo">
   <svg class="icone-campo" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg>
