@@ -52,3 +52,33 @@ main #login button[type=submit]:hover:not(:disabled){background:#a1e9c7}
 main #login :is(input,button):focus-visible{outline-color:#247450}
 main #status,main .kt-login-a-preparar{color:#e6f4ee}
 html,html body,html body main{background:#102a34!important}
+
+/* Preto, verde escuro e dourado do microfone; os campos mantêm contraste. */
+html,html body,html body main{background:#15241b!important}
+main #login .campo>label{color:#f5edda;font-size:14px}
+main #login input{height:56px;min-height:56px;background:#fffdf6;border-color:#cfbd96;color:#252b23}
+main #login .icone-campo{color:#35513d}
+main #login #toggle{background:#eee9d9;border-color:#cfbd96}
+main #login button[type=submit]{
+ color:#251b0c;
+ background:linear-gradient(105deg,#e1b665,#f2d89e);
+ border-color:#e6c47b;
+ min-height:57px;
+ box-shadow:0 5px 16px #d6a64c27;
+}
+main #login button[type=submit]:hover:not(:disabled){background:#f7dca4}
+main #login :is(input,button):focus-visible{outline-color:#326243}
+@media(min-width:710px){
+ main{padding:24px 46px 25px}
+ main #login{gap:20px}
+ main #login .campo{gap:8px}
+ main #login .campo>label{font-size:23px}
+ main #login input{
+  height:95px;min-height:95px;font-size:29px;
+  padding:12px 18px 12px 65px;border-radius:20px;
+ }
+ main #login .icone-campo{inset-inline-start:22px;width:27px;height:27px}
+ main #login .pw input{padding-right:119px}
+ main #login #toggle{width:109px;font-size:23px;border-radius:0 19px 19px 0}
+ main #login button[type=submit]{min-height:98px;font-size:30px;border-radius:20px}
+}
