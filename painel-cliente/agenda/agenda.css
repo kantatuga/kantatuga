@@ -123,3 +123,9 @@ html.kt-admin-footer.kt-agenda-route,html.kt-admin-footer.kt-agenda-route body{
 @media(max-width:980px){
  #stage-view .kt-percurso-nums{display:grid;gap:3px}
 }
+
+/* KantaTuga: dimensão do logótipo no respetivo campo. */
+#contents-editor #kt-app-logo-upload-format{
+ display:block;color:#554b68;font-size:.73rem;line-height:1.35;
+ margin:3px 0 5px;padding:4px 0;font-weight:600;overflow-wrap:anywhere;white-space:normal;
+}

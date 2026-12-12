@@ -178,3 +178,34 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
   else mount();
 })();
+
+/* KantaTuga: dimensão do logótipo no respetivo campo. */
+/* Formato para o campo Logótipo da app; não afeta banner, login ou outros formulários. */
+(() => {
+ 'use strict';
+ function mount(){
+  const input=document.getElementById('cp-logoFile');
+  if(!input||document.getElementById('kt-app-logo-upload-format')||typeof window.cpConvert!=='function')return;
+  const hint=document.createElement('small');hint.id='kt-app-logo-upload-format';hint.className='kt-app-logo-format';
+  hint.textContent='Recomendado: 250 × 250 px, em PNG transparente. Imagens retangulares ficam centradas, sem cortes. Até 10 MB.';
+  input.closest('label').after(hint);
+  input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'),hint.id].filter(Boolean).join(' '));
+  const original=window.cpConvert;
+  window.cpConvert=async function(file,type){
+   const appLogo=type==='logo'&&file&&input.files?.[0]===file;
+   const converted=await original.call(this,file,type);
+   if(!appLogo)return converted;
+   const image=new Image();image.src=converted;await image.decode();
+   const size=250;
+   if(image.naturalWidth===size&&image.naturalHeight===size)return converted;
+   const canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+   const ctx=canvas.getContext('2d');
+   if(!ctx||!image.naturalWidth||!image.naturalHeight)throw new Error('Não foi possível preparar o logótipo.');
+   const scale=size/Math.max(image.naturalWidth,image.naturalHeight);
+   const w=Math.min(size,Math.max(1,Math.round(image.naturalWidth*scale))),h=Math.min(size,Math.max(1,Math.round(image.naturalHeight*scale)));
+   ctx.drawImage(image,Math.floor((size-w)/2),Math.floor((size-h)/2),w,h);
+   return canvas.toDataURL('image/png');
+  };
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
