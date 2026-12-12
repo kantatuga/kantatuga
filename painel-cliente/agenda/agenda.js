@@ -124,3 +124,57 @@
  window.addEventListener('storage',e=>{if(e.key===storageKey){events=read();render();}});
  render();
 })();
+
+/* KantaTuga: resumo de leitura do Palco, independente da Agenda. */
+/* Resumo de leitura. Não escreve na fila, armazenamento ou Firebase. */
+(() => {
+  'use strict';
+  function mount() {
+    const grid = document.querySelector('#stage-view > .grid');
+    const queue = document.querySelector('#stage-view #rows');
+    const processed = document.querySelector('#stage-view #processed');
+    if (!grid || !queue || !processed || document.getElementById('kt-percurso-pedidos')) return;
+
+    const card = document.createElement('section');
+    card.id = 'kt-percurso-pedidos';
+    card.setAttribute('aria-labelledby', 'kt-percurso-title');
+    card.innerHTML = `<header class="kt-percurso-head">
+      <div><p>Resumo da sessão</p><h3 id="kt-percurso-title">Percurso dos pedidos</h3></div>
+      <strong data-total>0 pedidos</strong>
+    </header><div class="kt-percurso-bar" aria-hidden="true">
+      <span class="done" hidden></span><span class="playing" hidden></span><span class="waiting" hidden></span>
+    </div><dl class="kt-percurso-nums">
+      <div class="done"><dt>Concluídos</dt><dd>0</dd></div>
+      <div class="playing"><dt>Em palco</dt><dd>0</dd></div>
+      <div class="waiting"><dt>Em espera</dt><dd>0</dd></div>
+    </dl>`;
+    grid.append(card);
+
+    const counts = Array.from(card.querySelectorAll('dd'));
+    const segments = Array.from(card.querySelectorAll('.kt-percurso-bar > span'));
+    const total = card.querySelector('[data-total]');
+    let previous = '';
+    function sync() {
+      if (typeof rows === 'undefined' || typeof history === 'undefined' || typeof current !== 'function' ||
+        !Array.isArray(rows) || !Array.isArray(history)) return;
+      const active = current();
+      const numbers = [history.length, active ? 1 : 0, rows.filter(row => row.id !== active?.id).length];
+      const key = numbers.join('/');
+      if (key === previous) return;
+      previous = key;
+      const n = numbers.reduce((a, b) => a + b, 0);
+      total.textContent = n + (n === 1 ? ' pedido' : ' pedidos');
+      numbers.forEach((value, i) => {
+        counts[i].textContent = String(value);
+        segments[i].style.flexGrow = String(value);
+        segments[i].hidden = value === 0;
+      });
+    }
+    const observer = new MutationObserver(sync);
+    observer.observe(queue, {childList:true});
+    observer.observe(processed, {childList:true, characterData:true, subtree:true});
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();
