@@ -111,9 +111,6 @@ if(activation){
  form.elements.password.minLength=10;
  authNotice('Escolhe o teu nome de utilizador e uma palavra-passe com pelo menos 10 caracteres.');
 }
-if(ktTenantSlug)void get(clientProfile(ktTenantSlug)).then(snapshot=>{
- const n=snapshot.val()?.nome;if(n)getEl('operador-cliente').textContent=(ktTenantSlug==='lkmusic'&&n==='lkmusic'?'LK Music':n)+' · Gestão do evento';
-}).catch(()=>{});
 const back=getEl('operador-voltar');
 back.href=shortCustomerURL(ktTenantSlug).href;
 getEl('operador-inicio').href=back.href;getEl('operador-catalogo').href=back.href+'#catalogo';getEl('operador-pesquisa').href=back.href+'#pesquisa';getEl('operador-externo').href=back.href+'#catalogo-externo';

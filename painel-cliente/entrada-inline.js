@@ -4,7 +4,8 @@ import {getDatabase,ref,get} from 'https://www.gstatic.com/firebasejs/10.14.1/fi
 import {firebaseConfig} from './firebase-producao/config.js';
 
 const byId=id=>document.getElementById(id);
-const form=byId('login'), status=byId('status'), venue=byId('venue');
+const form=byId('login'), status=byId('status');
+byId('venue')?.remove();
 const say=text=>{status.textContent=text;};
 let sameOriginFrame=false;
 try{sameOriginFrame=window.parent!==window&&window.parent.location.origin===window.location.origin;}catch{}
@@ -32,7 +33,6 @@ if(!sameOriginFrame||slug==='kantatuga'||!(/^[a-z0-9][a-z0-9-]{0,40}$/).test(slu
    catch{await signOut(auth).catch(()=>{});}
   }
   form.hidden=false;
-  if(slug!=='lkmusic')void who().then(name=>{if(name)venue.textContent=name;}).catch(()=>{});
   byId('toggle').onclick=()=>{
    const p=form.elements.password,t=byId('toggle'),show=p.type==='password';
    p.type=show?'text':'password';t.textContent=show?'Ocultar':'Ver';t.setAttribute('aria-pressed',String(show));t.setAttribute('aria-label',show?'Ocultar palavra-passe':'Mostrar palavra-passe');
