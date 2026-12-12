@@ -1,0 +1,51 @@
+/* Frases do banner: sem alterações ao texto, à contagem ou às cores guardadas. */
+.kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span{
+ font-size:clamp(16px,2.1vw,21px)!important;
+ font-weight:740!important;
+ line-height:1.35!important;
+ letter-spacing:.025em!important;
+}
+.kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span:not([aria-hidden]){
+ padding-inline:10px!important;
+}
+.kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span[aria-hidden]{
+ opacity:1!important;
+}
+.kt-visual #root :is(div:has(>.animate-marquee),div:has(>.animate-marquee-reverse)){
+ padding-block:8px!important;
+}
+.kt-visual #root .animate-marquee{animation-duration:78s!important}
+.kt-visual #root .animate-marquee-reverse{animation-duration:88s!important}
+@media (hover:hover){
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse):hover{animation-play-state:paused!important}
+}
+@media (prefers-reduced-motion:reduce){
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse){
+  animation:none!important;transform:none!important;width:100%!important;
+ }
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div{
+  min-width:0;width:100%;justify-content:center;
+ }
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div+div,
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span+span{
+  display:none!important;
+ }
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span{
+  flex-wrap:wrap;justify-content:center;white-space:normal;
+ }
+ .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span:last-child[aria-hidden]{display:none}
+}
+
+/* A faixa verde e a faixa dourada distinguem-se sem misturar as frases. */
+.kt-visual #root div:has(>.animate-marquee){
+ background:linear-gradient(90deg,var(--kt-personalizada-marquee-top-from,#173427),var(--kt-personalizada-marquee-top-to,#234c35))!important;
+ color:var(--kt-personalizada-marquee-top-text,#fff5de)!important;
+}
+.kt-visual #root div:has(>.animate-marquee-reverse){
+ background:var(--kt-personalizada-marquee-bottom-bg,#e9cf93)!important;
+ color:var(--kt-personalizada-marquee-bottom-text,#2c2518)!important;
+ border-block-color:#b89553!important;
+}
+.kt-visual #root .animate-marquee-reverse span[aria-hidden]{
+ color:var(--kt-personalizada-marquee-bottom-dot,#754925)!important;
+}
