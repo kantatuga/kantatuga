@@ -1,3 +1,4 @@
+import {installOwnPasswordChange} from './palavra-passe.js?v=1';
 import {installCustomerContent} from './editor-conteudos.js';
 import {installSupport} from './mensagens.js';
 import {installApprovedSongs} from './aprovadas.js';
@@ -72,6 +73,8 @@ async function restore(){
   if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
   if(!armed)setMarker('');
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
+  if(ktTenantSlug)installOwnPasswordChange({auth,available:()=>ready&&!shell.hidden,confirmedUid:async()=>(await get(loginPath('uid'))).val()});
+
   if(ktTenantSlug)void import('./estatisticas-cartaz.js?v=link-curto-1').then(({installCustomerStatsPoster})=>{
    if(ready&&auth.currentUser)installCustomerStatsPoster({slug:ktTenantSlug,name:stageName,publicURL});
   }).catch(error=>console.warn('Estatísticas · cartaz indisponível',error));
