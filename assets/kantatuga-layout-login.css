@@ -236,7 +236,7 @@
 .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
  color:#f6ead1;
 }
-@media(min-width:740px) and (min-height:1100px) and (orientation:portrait){
+@media (min-width:700px) and (max-width:1099px), (min-width:1100px) and (min-height:1100px) and (orientation:portrait){
  /* No modo de computador do telemóvel, ocupa quase toda a largura útil. */
  .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe){
   width:min(94%,940px)!important;
@@ -265,5 +265,17 @@
  }
  .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button svg{
   width:23px;height:23px;
+ }
+}
+
+@media (max-width:699px){
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe)::before{
+  width:86px;height:86px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:first-child{
+  padding-top:57px;
+ }
+ .kt-visual main#inicio#inicio#inicio .kt-acesso-real:has(iframe) [data-login-panel]>div:last-child>button{
+  min-height:48px;
  }
 }

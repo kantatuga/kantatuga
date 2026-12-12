@@ -68,6 +68,17 @@ main #login button[type=submit]{
 }
 main #login button[type=submit]:hover:not(:disabled){background:#f7dca4}
 main #login :is(input,button):focus-visible{outline-color:#326243}
+@media(max-width:599px){
+ main #login input{height:61px;min-height:61px}
+ main #login button[type=submit]{min-height:64px;font-size:18px}
+}
+@media(min-width:600px) and (max-width:709px){
+ main{padding:18px 30px}
+ main #login{gap:16px}
+ main #login .campo>label{font-size:18px}
+ main #login input{height:74px;min-height:74px;font-size:21px}
+ main #login button[type=submit]{min-height:78px;font-size:23px}
+}
 @media(min-width:710px){
  main{padding:24px 46px 25px}
  main #login{gap:20px}
