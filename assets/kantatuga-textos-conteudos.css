@@ -1,0 +1,16 @@
+/* Texto corrido dos conteúdos: não mexe nos títulos, na navegação nem nas faixas. */
+.kt-visual #root main:is(#inicio:not(:has(.kt-acesso-real)),#catalogo,#catalogo-externo,#pesquisa)
+ :is(p,li,dd,blockquote):not(:is(
+  h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,button *,a[role="button"] *,summary *,
+  section[aria-label="Informação do Catálogo"]>.grid *,
+  [data-kt-resumo-externo] *,[data-kt-rodape-contactos] *,
+  [role="status"],[data-kt-fila-contagem] *
+  )),
+.kt-visual #root main:is(#inicio:not(:has(.kt-acesso-real)),#catalogo,#catalogo-externo,#pesquisa)
+ :is(p,li,dd,blockquote):not(:is(
+  h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,button *,a[role="button"] *,summary *,
+  section[aria-label="Informação do Catálogo"]>.grid *,
+  [data-kt-resumo-externo] *,[data-kt-rodape-contactos] *,[role="status"]
+  )) :is(b,strong):not(:is(h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,button *,a[role="button"] *,summary *)){
+ font-weight:400!important;
+}
