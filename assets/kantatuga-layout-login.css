@@ -22,11 +22,16 @@
  padding:clamp(12px,2.4vh,24px) 12px!important;
 }
 .kt-visual main#inicio#inicio#inicio .kt-acesso-real{
- width:min(100%,410px)!important;
+ width:min(100%,540px)!important;
+ max-width:540px;
  min-width:0;
  margin:0!important;
  justify-self:center;
  align-self:center;
+}
+/* O painel interior acompanha a largura do cartão, também no telemóvel. */
+.kt-visual main#inicio#inicio#inicio .kt-acesso-real [data-login-panel]{
+ max-width:none;
 }
 .kt-visual main#inicio#inicio#inicio:has(.kt-acesso-real)>[data-kt-rodape-contactos]{
  flex:none!important;
