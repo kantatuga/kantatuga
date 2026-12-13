@@ -184,3 +184,44 @@
  font-size:clamp(14px,1.25vw,17px)!important;
  line-height:1.35!important;
 }
+
+/* Atalhos acima do banner: símbolo legível e área de toque maior, na mesma barra. */
+.kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child{
+ gap:4px!important;
+ padding-inline:2px;
+}
+.kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child>:is(button,a){
+ width:clamp(34px,9vw,48px)!important;
+ min-width:clamp(34px,9vw,48px)!important;
+}
+.kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child>:is(button,a) svg{
+ inline-size:clamp(22px,5.6vw,26px)!important;
+ block-size:clamp(22px,5.6vw,26px)!important;
+}
+@media (max-width:540px){
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child{
+  gap:2px!important;
+  padding-inline:1px;
+ }
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:first-child>button{
+  font-size:clamp(12.5px,3.43vw,14.4px)!important;
+  padding-inline:0!important;
+  letter-spacing:-.05em;
+ }
+}
+@media (max-width:359px){
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child>:is(button,a){
+  width:clamp(24px,calc(20vw - 40px),32px)!important;
+  min-width:clamp(24px,calc(20vw - 40px),32px)!important;
+  height:52px!important;
+ }
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:last-child>:is(button,a) svg{
+  inline-size:20px!important;
+  block-size:20px!important;
+ }
+}
+@media (max-width:359px){
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:first-child>button{
+  letter-spacing:-.066em;
+ }
+}
