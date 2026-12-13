@@ -11,6 +11,6 @@
 
 /* A informação do rodapé ganha tamanho sem alterar os contactos nem os ícones. */
 .kt-visual #root footer>div>p{
- font-size:clamp(14px,1.2vw,17px)!important;
- line-height:1.45!important;
+ font-size:clamp(28px,2.4vw,34px)!important;
+ line-height:1.25!important;
 }
