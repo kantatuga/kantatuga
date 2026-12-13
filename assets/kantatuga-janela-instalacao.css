@@ -1,45 +1,66 @@
-/* Só a janela de ajuda aberta pelo ícone do telemóvel. */
+/* Só a janela pública aberta pelo ícone do telemóvel. */
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]{
  box-sizing:border-box;
- width:calc(100% - 12px);
- max-width:660px;
+ width:calc(100% - 8px);
+ max-width:760px;
+ min-height:min(422px,calc(100vh - 16px));
+ min-height:min(422px,calc(100dvh - 16px));
+ max-height:calc(100vh - 16px);
  max-height:calc(100dvh - 16px);
  overflow:auto;
  overscroll-behavior:contain;
+ border:2px solid #bd8a38;
+ border-radius:17px;
+ box-shadow:0 12px 42px #121e1bcc;
 }
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"][open]{display:flex;flex-direction:column}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>*{flex-shrink:0}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>:first-child{
  position:sticky;inset-block-start:0;z-index:1;
- padding-block:12px;
- background:var(--app-card-bg);
+ padding-block:15px;
+ background:linear-gradient(112deg,#183c2b,#263327 70%,#3c2a20);
+ color:#fff5df;
+ border-color:#bd8a38;
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>:first-child button{
+ color:#fff5df;
+ border:1px solid #cba760;
+ border-radius:9px;
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] h2{
- font-size:clamp(22px,3vw,30px);
+ font-size:clamp(25px,3vw,34px);
  line-height:1.15;
+ color:#f8e1ac;
  overflow-wrap:anywhere;
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>:first-child p,
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] input{
- font-size:clamp(14px,1.8vw,16px);
+ font-size:clamp(15px,1.8vw,17px);
  line-height:1.4;
 }
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>:first-child p{color:#fff5df}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){
- font-size:clamp(16px,2vw,18px);
- line-height:1.45;
- padding-block:clamp(14px,2.4vw,23px);
+ flex-grow:1;
+ font-size:clamp(18px,2vw,20px);
+ line-height:1.4;
+ padding-block:clamp(20px,3vw,29px);
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol>li+li{margin-block-start:8px}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol>li+li{margin-block-start:10px}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] :is(button,input){
- min-height:48px;
+ min-height:52px;
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] button{
- font-size:clamp(16px,2vw,18px);
+ font-size:clamp(17px,2vw,19px);
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] button svg{
- inline-size:20px;block-size:20px;flex:none;
+ inline-size:21px;block-size:21px;flex:none;
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] button:focus-visible{
+ outline:2px solid #bd8a38;outline-offset:-3px;
 }
 @media(min-width:640px){
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>:first-child,
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){
-  padding-inline:24px;
+  padding-inline:28px;
  }
 }
