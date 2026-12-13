@@ -74,3 +74,16 @@
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) li{
  text-wrap:balance;
 }
+
+/* O espaço livre fica repartido por cima e por baixo dos passos. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+@media(min-height:600px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
+  min-block-size:232px;
+  min-block-size:clamp(232px,30dvh,268px);
+ }
+}
