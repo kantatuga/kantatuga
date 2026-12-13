@@ -130,3 +130,29 @@
  white-space:normal!important;
  overflow-wrap:anywhere;
 }
+
+/* Indicadores de Músicas, Artistas e Packs: mais visíveis, nas mesmas três colunas. */
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div{
+ min-inline-size:0;
+ min-block-size:105px!important;
+}
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div>div:first-child{
+ inline-size:clamp(28px,2.7vw,38px)!important;
+ block-size:clamp(28px,2.7vw,38px)!important;
+ width:clamp(28px,2.7vw,38px)!important;
+ height:clamp(28px,2.7vw,38px)!important;
+}
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div>div:first-child svg{
+ width:clamp(22px,2.15vw,30px)!important;
+ height:clamp(22px,2.15vw,30px)!important;
+}
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child p:first-child{
+ font-size:clamp(15px,1.35vw,19px)!important;
+ line-height:1.35!important;
+}
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"]>.grid>div>div:last-child p:nth-child(2){
+ font-size:clamp(25px,6.65vw,38px)!important;
+ line-height:1.24!important;
+ white-space:nowrap!important;
+ font-variant-numeric:tabular-nums;
+}
