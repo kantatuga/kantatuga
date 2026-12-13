@@ -75,15 +75,35 @@
  text-wrap:balance;
 }
 
-/* O espaço livre fica repartido por cima e por baixo dos passos. */
+/* Mantém a janela e as barras no mesmo sítio ao mudar de sistema. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){
+ --kt-altura-instalar:492px;
+ block-size:min(var(--kt-altura-instalar),calc(100vh - 16px));
+ block-size:min(var(--kt-altura-instalar),calc(100dvh - 16px));
+ min-block-size:0;
+}
+@media(max-width:355px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:548px}
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(>div:nth-child(3)>p+ol){
+ --kt-altura-instalar:620px;
+}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
  display:flex;
+ flex:1 1 0%;
+ min-block-size:0;
  flex-direction:column;
- justify-content:center;
+ overflow:auto;
 }
-@media(min-height:600px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
-  min-block-size:232px;
-  min-block-size:clamp(232px,30dvh,268px);
- }
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>*{
+ flex-shrink:0;
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:first-child{margin-block-start:auto}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:last-child{margin-block-end:auto}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol),
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{
+ font-size:clamp(19px,2.2vw,21px);
+}
+@media(max-height:500px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){padding-block:12px}
 }
