@@ -51,6 +51,25 @@ const caminho=id=>base+(reservados.has(id)?'c/'+id+'-kt':id)+'/';
     <meta name="msapplication-TileColor" content="#7c3aed" />
     <meta name="format-detection" content="telephone=no" />
     <title>KantaTuga</title>
+    <script>
+      (() => {
+        const cliente = window.__KANTATUGA_CLIENTE_CAMINHO__ ?? new URLSearchParams(location.search).get('cliente');
+        if (!cliente || cliente === 'kantatuga' || !/^[a-z0-9][a-z0-9-]{0,40}$/.test(cliente)) return;
+        const title = document.querySelector('title');
+        const nomes = document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]');
+        const nomeInicial = cliente === 'lkmusic' ? 'LK Music' : cliente.split('-').filter(Boolean)
+          .map(parte => parte[0].toUpperCase() + parte.slice(1)).join(' ');
+        const atualizar = () => {
+          const nomePublicado = title.textContent.trim();
+          const nome = nomePublicado && !['KantaTuga', 'Catálogo do cliente', cliente].includes(nomePublicado)
+            ? nomePublicado : nomeInicial;
+          for (const meta of nomes) meta.content = nome;
+        };
+        atualizar();
+        // O catálogo já resolve o nome público; não é necessário consultar a base de dados de novo.
+        new MutationObserver(atualizar).observe(title, { childList: true, characterData: true, subtree: true });
+      })();
+    </script>
 
     <meta property="og:title" content="KantaTuga" />
 
