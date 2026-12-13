@@ -64,3 +64,13 @@
   padding-inline:28px;
  }
 }
+
+/* Mesma largura e alinhamento para as instruções dos dois sistemas. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){
+ max-inline-size:48ch;
+ margin-inline:auto;
+ text-align:center;
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) li{
+ text-wrap:balance;
+}
