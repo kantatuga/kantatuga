@@ -1,0 +1,19 @@
+/* Ecrãs largos: prolonga o layout até às laterais, sem alargar o formulário. */
+@media (min-width:1041px) and (hover:hover) and (pointer:fine){
+ body.kt-visual:has(main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa)) #root > div{
+  --stage-design-width:100%;
+  max-inline-size:100%;
+ }
+}
+
+/* Deixa a faixa dourada livre, incluindo o rebordo do microfone. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ .kt-visual main#inicio#inicio#inicio#inicio:has(.kt-acesso-real iframe)>div:first-child{
+  padding-top:56px!important;
+ }
+}
+@media (min-width:1024px) and (max-width:1099px) and (hover:hover) and (pointer:fine){
+ .kt-visual main#inicio#inicio#inicio#inicio:has(.kt-acesso-real iframe)>div:first-child{
+  padding-top:86px!important;
+ }
+}
