@@ -64,27 +64,6 @@
 .kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-em-linha]:not([open])>[data-kt-sugestao-conteudo]{display:none}
 .kt-visual main:is(#catalogo,#catalogo-externo) [data-kt-sugestao-conteudo]{border-top:1px solid #c6dbcb}
 
-/* Só os totais do repertório externo: não importa músicas ou packs do interno. */
-.kt-visual main#catalogo-externo section[aria-label="Músicas do Catálogo Externo"]{
- border-radius:0;border-color:#d6e4d7;
-}
-.kt-visual main#catalogo-externo section[aria-label="Músicas do Catálogo Externo"]>div:first-child{
- min-height:46px;background:#f0f3eb;color:#163d2b;border-block-end:1px solid #dfe6dc;
- border-inline-start:4px solid #2c7952;padding-inline:11px;
-}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo]{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- margin:8px 8px 10px;border:1px solid #d5e0d4;border-radius:3px;background:#fffefa;
-}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo]>div{
- min-height:87px;min-width:0;padding:8px 3px;display:grid;align-content:center;justify-items:center;gap:3px;
-}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo]>div+div{border-inline-start:1px solid #dbe5d9}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo] svg{width:18px;height:18px;color:#256d48}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo] strong{
- font-size:clamp(20px,5.6vw,32px);font-weight:850;line-height:1;color:#0d5335;
-}
-.kt-visual main#catalogo-externo [data-kt-resumo-externo] span{font-size:12px;color:#405c4b;font-weight:700}
 .kt-visual main#catalogo-externo [data-kt-song-grid]>article{min-width:0}
 .kt-visual main#catalogo-externo [data-kt-song-grid]>article>:last-child>button{
  min-width:0;width:100%;white-space:normal;
