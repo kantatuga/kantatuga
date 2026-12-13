@@ -67,14 +67,18 @@
  }
 }
 
-/* Mesma largura e alinhamento para as instruções dos dois sistemas. */
+/* Passos à esquerda, com as linhas corridas alinhadas pelo início do texto. */
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){
  max-inline-size:48ch;
  margin-inline:auto;
- text-align:center;
+ text-align:left;
+ list-style-position:outside;
+ padding-inline-start:1.21em;
+ font-size:clamp(26px,2.7vw,28px);
+ line-height:1.35;
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) li{
- text-wrap:balance;
+ text-wrap:pretty;
 }
 
 /* Mantém a janela e as barras no mesmo sítio ao mudar de sistema. */
@@ -84,8 +88,8 @@
  block-size:min(var(--kt-altura-instalar),calc(100dvh - 16px));
  min-block-size:0;
 }
-@media(max-width:355px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:590px}
+@media(max-width:639px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:610px}
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(>div:nth-child(3)>p+ol){
  --kt-altura-instalar:680px;
@@ -109,4 +113,8 @@
 @media(max-height:500px){
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){padding-block:12px;font-size:21px}
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{font-size:21px}
+}
+
+@media(max-height:500px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){font-size:23px}
 }
