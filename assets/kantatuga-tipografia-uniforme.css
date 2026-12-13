@@ -121,3 +121,12 @@
  padding-block:8px;
 }
 .kt-visual #root main#inicio [data-kt-pdf-inicio] .kt-pdf-inicio-botao svg{flex:none}
+
+/* O título do repertório fica ao nível do dos catálogos em PDF. */
+.kt-visual #root :is(main#inicio#inicio#inicio,main#catalogo#catalogo#catalogo,main#pesquisa#pesquisa#pesquisa) section[aria-label="Informação do Catálogo"] h2{
+ font-size:clamp(22px,2.25vw,32px)!important;
+ line-height:1.4!important;
+ min-inline-size:0;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+}
