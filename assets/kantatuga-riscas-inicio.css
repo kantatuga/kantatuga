@@ -1,0 +1,32 @@
+/* A mesma risca dourada, encostada às barras do Início, sem alterar a grelha. */
+.kt-visual #root>div:has(main#inicio #area-participantes):not(:has(#kt-admin-login-card)){
+ --kt-risca-inicio:#bd8a38;
+ --kt-risca-espessura:4px;
+}
+
+/* Aproveita o contorno que estes títulos já reservam. */
+.kt-visual #root main#inicio#inicio#inicio :is(section[aria-label="Informação do Catálogo"]>div:first-child,#kt-pdf-inicio-titulo,[data-kt-modelo-como]>div:first-child){
+ border-inline-start-color:var(--kt-risca-inicio,#bd8a38)!important;
+}
+
+/* Nas barras do palco, a risca é interior: não desloca texto, ícones ou estados. */
+.kt-visual #root main#inicio#inicio#inicio #area-participantes :is(
+ [data-kt-partes="area"],
+ [data-kt-partes="palco"]>div:first-child,
+ [data-kt-fila-cabecalho],
+ [data-kt-modelo-seguir]>summary
+){
+ box-shadow:inset var(--kt-risca-espessura,4px) 0 var(--kt-risca-inicio,#bd8a38)!important;
+}
+
+/* Fixa a risca à extremidade da faixa; só a frase continua a rolar. */
+.kt-visual #root>div:has(main#inicio #area-participantes):not(:has(#kt-admin-login-card)) :is(div:has(>.animate-marquee),div:has(>.animate-marquee-reverse))::after{
+ content:"";
+ position:absolute;
+ inset-block:0;
+ inset-inline-start:0;
+ inline-size:var(--kt-risca-espessura);
+ background:var(--kt-risca-inicio);
+ z-index:1;
+ pointer-events:none;
+}
