@@ -10,16 +10,22 @@
   "theme_color": "#7c3aed",
   "icons": [
     {
-      "src": "./pwa-192x192.png?v=13",
+      "src": "./assets/instalacao/microfone-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./pwa-512x512.png?v=13",
+      "src": "./assets/instalacao/microfone-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./assets/instalacao/microfone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
