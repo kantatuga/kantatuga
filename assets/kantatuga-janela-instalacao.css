@@ -67,20 +67,39 @@
  }
 }
 
-/* Passos à esquerda, com as linhas corridas alinhadas pelo início do texto. */
+/* Mesma fonte local e o mesmo corpo, sem variar por ecrã ou aparelho. */
+@font-face{
+ font-family:"KantaTuga Instruções";
+ src:url("./fontes/plus-jakarta-sans-regular-latin.woff2") format("woff2");
+ font-style:normal;
+ font-weight:400;
+ font-display:swap;
+}
+@layer kt-tipografia{
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]),
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) *{
+  font-family:"KantaTuga Instruções",system-ui,sans-serif!important;
+ }
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){
+ padding-inline:12px;
+}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){
- max-inline-size:48ch;
- margin-inline:auto;
+ box-sizing:border-box;
+ inline-size:100%;
+ max-inline-size:none;
+ margin-inline:0;
  text-align:left;
  list-style-position:outside;
- padding-inline-start:1.21em;
- font-size:clamp(26px,2.7vw,28px);
- line-height:1.35;
+ padding-inline-start:1.04em;
+ font-size:26px;
+ line-height:1.33;
+ overflow-wrap:anywhere;
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) li{
- text-wrap:pretty;
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]) :is(li,strong){
+ font-size:inherit;
+ line-height:inherit;
 }
-
 /* Mantém a janela e as barras no mesmo sítio ao mudar de sistema. */
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){
  --kt-altura-instalar:560px;
@@ -115,6 +134,3 @@
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{font-size:21px}
 }
 
-@media(max-height:500px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){font-size:23px}
-}
