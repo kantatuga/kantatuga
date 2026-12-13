@@ -1,0 +1,10 @@
+/* Uma só família e peso. Mantêm-se os tamanhos, cores e organização do site. */
+@layer kt-tipografia{
+ .kt-visual #root :where(nav,main,footer,section[aria-label^="Destaque"],dialog),
+ .kt-visual #root :where(nav,main,footer,section[aria-label^="Destaque"],dialog) :where(:not(svg,svg *)),
+ .kt-visual #root :where(nav,main,footer,section[aria-label^="Destaque"],dialog) :where(input,textarea)::placeholder{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;
+  font-weight:400!important;
+  font-synthesis:none;
+ }
+}
