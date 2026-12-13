@@ -123,7 +123,12 @@
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>*{
  flex-shrink:0;
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:first-child{margin-block-start:auto}
+/* O primeiro passo começa à mesma altura nos dois separadores, mesmo se
+   os textos ocuparem alturas diferentes ou o Android tiver instalação direta. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:first-child{margin-block-start:0}
+@media(min-height:620px){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){padding-block-start:32px}
+}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:last-child{margin-block-end:auto}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3),
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{
