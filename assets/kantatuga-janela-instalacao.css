@@ -9,6 +9,8 @@
  max-height:calc(100dvh - 16px);
  overflow:auto;
  overscroll-behavior:contain;
+ -webkit-text-size-adjust:100%;
+ text-size-adjust:100%;
  border:2px solid #bd8a38;
  border-radius:17px;
  box-shadow:0 12px 42px #121e1bcc;
@@ -77,16 +79,16 @@
 
 /* Mantém a janela e as barras no mesmo sítio ao mudar de sistema. */
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){
- --kt-altura-instalar:492px;
+ --kt-altura-instalar:560px;
  block-size:min(var(--kt-altura-instalar),calc(100vh - 16px));
  block-size:min(var(--kt-altura-instalar),calc(100dvh - 16px));
  min-block-size:0;
 }
 @media(max-width:355px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:548px}
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:590px}
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(>div:nth-child(3)>p+ol){
- --kt-altura-instalar:620px;
+ --kt-altura-instalar:680px;
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
  display:flex;
@@ -100,10 +102,11 @@
 }
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:first-child{margin-block-start:auto}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:last-child{margin-block-end:auto}
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol),
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3),
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{
- font-size:clamp(19px,2.2vw,21px);
+ font-size:clamp(23px,2.4vw,25px);
 }
 @media(max-height:500px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){padding-block:12px}
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){padding-block:12px;font-size:21px}
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{font-size:21px}
 }
