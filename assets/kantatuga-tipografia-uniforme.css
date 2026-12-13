@@ -220,3 +220,8 @@
   block-size:20px!important;
  }
 }
+@media (max-width:359px){
+ .kt-visual #root nav[aria-label="Navegação principal"]>div:first-child>div:first-child>button{
+  letter-spacing:-.066em;
+ }
+}
