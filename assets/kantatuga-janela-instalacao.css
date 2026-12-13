@@ -185,3 +185,8 @@
 @supports not (container-type:inline-size){
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]>li{min-block-size:0}
 }
+
+/* No iPhone, a lista é contínua: não reserva linhas vazias. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label="Passos no iPhone"]>li:nth-child(n){
+ min-block-size:0;
+}
