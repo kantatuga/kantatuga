@@ -1,9 +1,13 @@
 /* Frases do banner: sem alterações ao texto, à contagem ou às cores guardadas. */
 .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span{
- font-size:clamp(16px,2.1vw,21px)!important;
- font-weight:740!important;
+ font-size:clamp(14px,1.4vw,20px)!important;
  line-height:1.35!important;
  letter-spacing:.025em!important;
+}
+/* A regra antiga das faixas definia 8px nos textos interiores. */
+.kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span{
+ font-size:inherit!important;
+ line-height:inherit!important;
 }
 .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span:not([aria-hidden]){
  padding-inline:10px!important;
@@ -12,10 +16,13 @@
  opacity:1!important;
 }
 .kt-visual #root :is(div:has(>.animate-marquee),div:has(>.animate-marquee-reverse)){
- padding-block:8px!important;
+ box-sizing:border-box;
+ block-size:auto!important;
+ max-block-size:none!important;
+ padding-block:7px!important;
 }
-.kt-visual #root .animate-marquee{animation-duration:52s!important}
-.kt-visual #root .animate-marquee-reverse{animation-duration:60s!important}
+.kt-visual #root .animate-marquee{animation-duration:44s!important}
+.kt-visual #root .animate-marquee-reverse{animation-duration:50s!important}
 @media (hover:hover){
  .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse):hover{animation-play-state:paused!important}
 }
@@ -31,7 +38,7 @@
   display:none!important;
  }
  .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span{
-  flex-wrap:wrap;justify-content:center;white-space:normal;
+  flex-wrap:wrap;justify-content:center;white-space:normal;overflow-wrap:anywhere;
  }
  .kt-visual #root :is(.animate-marquee,.animate-marquee-reverse)>div>span>span:last-child[aria-hidden]{display:none}
 }
