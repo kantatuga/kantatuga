@@ -91,6 +91,7 @@
  margin-inline:0;
  text-align:left;
  list-style-position:outside;
+ list-style-type:decimal;
  padding-inline-start:1.04em;
  font-size:26px;
  line-height:1.33;
@@ -110,26 +111,26 @@
 @media(max-width:639px){
  .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]){--kt-altura-instalar:610px}
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(>div:nth-child(3)>p+ol){
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(>div:nth-child(3)>p+[data-kt-passos-pareados]){
  --kt-altura-instalar:680px;
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>[data-kt-passos-pareados]){
  display:flex;
  flex:1 1 0%;
  min-block-size:0;
  flex-direction:column;
  overflow:auto;
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>*{
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>[data-kt-passos-pareados])>*{
  flex-shrink:0;
 }
 /* O primeiro passo começa à mesma altura nos dois separadores, mesmo se
    os textos ocuparem alturas diferentes ou o Android tiver instalação direta. */
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:first-child{margin-block-start:0}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>[data-kt-passos-pareados])>:first-child{margin-block-start:0}
 @media(min-height:620px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol){padding-block-start:32px}
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>[data-kt-passos-pareados]){padding-block-start:32px}
 }
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>ol)>:last-child{margin-block-end:auto}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3):has(>[data-kt-passos-pareados])>:last-child{margin-block-end:auto}
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3),
 .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [aria-label="Tipo de telemóvel"]>button{
  font-size:clamp(23px,2.4vw,25px);
@@ -140,53 +141,36 @@
 }
 
 
-/* Os passos partilham a mesma grelha, mesmo quando as frases têm
-   comprimentos diferentes. As alturas são mínimas, nunca cortam texto. */
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"]>div:nth-child(3){
- container:kt-passos / inline-size;
-}
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol:is([aria-label="Passos no Android"],[aria-label="Passos no iPhone"]){
- --kt-linhas-passo-1:4;
- --kt-linhas-passo-2:5;
- --kt-linhas-passo-3:5;
-}
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]>li:nth-child(1){min-block-size:calc(var(--kt-linhas-passo-1) * 1.33em)}
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]>li:nth-child(2){min-block-size:calc(var(--kt-linhas-passo-2) * 1.33em)}
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]>li:nth-child(3){min-block-size:calc(var(--kt-linhas-passo-3) * 1.33em)}
-@container kt-passos (min-width:280px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-2:4}
-}
-@container kt-passos (min-width:295px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-3:4}
-}
-@container kt-passos (min-width:300px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-1:3}
-}
-@container kt-passos (min-width:354px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-3:3}
-}
-@container kt-passos (min-width:360px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-2:3}
-}
-@container kt-passos (min-width:415px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-1:2}
-}
-@container kt-passos (min-width:500px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-2:2}
-}
-@container kt-passos (min-width:515px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]{--kt-linhas-passo-3:2}
-}
 @media(min-width:380px) and (max-width:480px) and (min-height:685px){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]):not(:has(>div:nth-child(3)>p+ol)){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"]:has(ol[aria-label^="Passos no "]):not(:has(>div:nth-child(3)>p+[data-kt-passos-pareados])){
   --kt-altura-instalar:652px;
  }
 }
-@supports not (container-type:inline-size){
- .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label^="Passos no "]>li{min-block-size:0}
-}
 
-/* No iPhone, a lista é contínua: não reserva linhas vazias. */
-.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] ol[aria-label="Passos no iPhone"]>li:nth-child(n){
- min-block-size:0;
+/* As duas listas usam as mesmas três filas, com altura dada pelo texto.
+   A lista inativa só mede as filas: não é visível nem é anunciada. */
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados] ol>li>span{
+ display:block;
+}
+.kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados] ol[data-kt-lista-inativa]{
+ display:none;
+}
+@supports(grid-template-rows:subgrid){
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados]{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(3,auto);
+  row-gap:10px;
+ }
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados] ol{
+  display:grid;
+  grid-column:1;grid-row:1 / span 3;
+  grid-template-rows:subgrid;
+ }
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados] ol>li+li{margin-block-start:0}
+ .kt-visual #root dialog[aria-labelledby="kt-public-install-title"] [data-kt-passos-pareados] ol[data-kt-lista-inativa]{
+  display:grid;
+  visibility:hidden;
+  pointer-events:none;
+ }
 }
