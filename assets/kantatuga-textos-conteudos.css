@@ -15,10 +15,13 @@
  font-weight:400!important;
 }
 
-/* Quatro títulos assinalados no Início; os outros mantêm o peso. */
+/* Títulos assinalados no Início: mesma letra regular do cabeçalho dos PDF. */
 .kt-visual #root main#inicio#inicio#inicio #kt-pdf-inicio-titulo,
 .kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-partes="area"] h2,
 .kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-fila-cabecalho]>h3,
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-partes="bloco"]>[data-kt-modelo-seguir]>summary,
 .kt-visual #root main#inicio#inicio#inicio [data-kt-modelo-como]>div:first-child>h2{
+ font-family:"Plus Jakarta Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;
+ font-synthesis:none;
  font-weight:400!important;
 }
