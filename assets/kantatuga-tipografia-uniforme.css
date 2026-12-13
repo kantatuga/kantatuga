@@ -30,3 +30,76 @@
   text-align:center;
  }
 }
+
+/* Leitura do conteúdo: a grelha continua a ajustar-se ao ecrã, não ao tamanho da letra. */
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa){
+ --kt-leitura:clamp(14px,1.3vw,17px);
+ --kt-legenda:clamp(13px,1.15vw,15px);
+ --kt-subtitulo:clamp(17px,1.55vw,21px);
+ --kt-titulo:clamp(20px,2.1vw,30px);
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(p,label,summary,th,td){
+ font-size:var(--kt-leitura)!important;
+ line-height:1.35!important;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(h1,h2){
+ font-size:var(--kt-titulo)!important;
+ line-height:1.22!important;
+ overflow-wrap:anywhere;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(h3,h4){
+ font-size:var(--kt-subtitulo)!important;
+ line-height:1.24!important;
+ overflow-wrap:anywhere;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(input:not([type=checkbox],[type=radio]),select,textarea){
+ font-size:var(--kt-leitura)!important;
+ min-inline-size:0;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(button,summary),
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(button,summary) :where(span):not([aria-hidden]){
+ font-size:var(--kt-legenda)!important;
+ line-height:1.24!important;
+ white-space:normal;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(.truncate,.line-clamp-1,.line-clamp-2){
+ display:block;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ overflow:visible!important;
+ text-overflow:clip!important;
+ -webkit-line-clamp:unset!important;
+}
+.kt-visual #root main:is(#catalogo,#catalogo-externo) :where([class*="text-xs"],[class*="text-[10px]"],[class*="text-[11px]"]),
+.kt-visual #root main#pesquisa :where(.kt-az-eyebrow,.kt-az-total,.kt-az-info>span),
+.kt-visual #root main#inicio :where([data-kt-ref-fila-dados] span,[data-kt-palco-vazio-texto]>span,[data-kt-editorial-label]),
+.kt-visual #root main#inicio [aria-label="Informação do Catálogo"] :where(.grid>div>div:first-child,[class*="text-[10px]"]){
+ font-size:var(--kt-legenda)!important;
+ line-height:1.3!important;
+}
+.kt-visual #root main#pesquisa .kt-az-info>strong,
+.kt-visual #root main#inicio :where([data-kt-guia-passos] strong,[data-kt-palco-vazio-texto]>strong){
+ font-size:var(--kt-leitura)!important;
+}
+.kt-visual #root main#inicio #kt-admin-login-card [data-login-panel]>div:first-child>p:first-of-type{
+ font-size:clamp(13px,1.8vw,20px)!important;
+}
+/* Os cartões mais antigos tinham tamanhos fixos com um seletor próprio. */
+.kt-visual #root main#inicio#inicio#inicio :is(#kt-pdf-inicio-titulo,#area-participantes h2,[data-kt-modelo-como] h2),
+.kt-visual #root main#catalogo#catalogo#catalogo [aria-label="Informação do Catálogo"] h2{
+ font-size:var(--kt-titulo)!important;
+ line-height:1.22!important;
+}
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-fila-cabecalho]>h3,
+.kt-visual #root main#inicio#inicio#inicio #area-participantes [data-kt-modelo-seguir]>summary{
+ font-size:var(--kt-subtitulo)!important;
+ line-height:1.24!important;
+}
+.kt-visual #root main#inicio#inicio#inicio [data-kt-guia-passos] p,
+.kt-visual #root main#catalogo#catalogo#catalogo [aria-label="Informação do Catálogo"] .grid p:first-child{
+ font-size:var(--kt-leitura)!important;
+ line-height:1.35!important;
+}
+.kt-visual #root main:is(#inicio,#catalogo,#catalogo-externo,#pesquisa) :where(p,td,th){
+ overflow-wrap:anywhere;
+}

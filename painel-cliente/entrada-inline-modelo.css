@@ -140,3 +140,12 @@ main #login .campo>label{
   font-synthesis:none;
  }
 }
+
+/* Rótulos e ações legíveis no formulário do site, também em ecrãs estreitos. */
+main #login .campo>label{font-size:clamp(16px,3.8vw,25px)}
+main #login #toggle{font-size:clamp(14px,2.8vw,24px)}
+main #status,main .kt-login-a-preparar{font-size:14px}
+@media(max-width:599px){
+ main #login input{font-size:17px}
+ main #login button[type=submit]{font-size:20px}
+}
