@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt" translate="no">
+  <head>
+    <meta name="robots" content="noindex,nofollow">
+    <base href="/kantatuga/">
+    <script>
+    (() => {
+      const base='/kantatuga/',reservados=new Set('admin catalogo catalogo-externo externo pedir-externo pesquisa painel-cliente assets c'.split(' '));
+const chave=/^[a-z0-9][a-z0-9-]{0,40}$/;
+const caminho=id=>base+(reservados.has(id)?'c/'+id+'-kt':id)+'/';
+      const u=new URL(location.href),id=u.searchParams.get('cliente');
+      if(u.pathname!==base||u.searchParams.get('rota')!=='curta'||!id||id==='kantatuga'||!chave.test(id))return;
+      window.__KANTATUGA_CLIENTE_CAMINHO__=id;
+      u.searchParams.delete('cliente');u.searchParams.delete('rota');
+      u.pathname=caminho(id);
+      try{history.replaceState(history.state,'',u.href);}catch{}
+    })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="google" content="notranslate" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico?v=13" />
+    <link rel="icon" type="image/png" href="./pwa-192x192.png?v=13" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#7c3aed" />
+    <link rel="manifest" href="./manifest-publico.webmanifest" />
+    <script>
+      (function () {
+        var cliente = window.__KANTATUGA_CLIENTE_CAMINHO__ ?? new URLSearchParams(location.search).get('cliente');
+        if (cliente === null) return;
+        var manifest = document.querySelector('link[rel="manifest"]');
+        if (cliente === 'lkmusic') manifest.href = './manifest-publico-lk.webmanifest';
+        else {
+          manifest.remove();
+          // O atalho Android continua a abrir o URL curto deste cliente.
+          if (/^[a-z0-9][a-z0-9-]{0,40}$/.test(cliente) && cliente !== 'kantatuga') {
+            document.querySelector('link[rel="icon"][type="image/x-icon"]')?.remove();
+            var icon = document.querySelector('link[rel="icon"][type="image/png"]');
+            if (icon) {
+              icon.href = './assets/instalacao/microfone-192.png';
+              icon.setAttribute('sizes', '192x192');
+            }
+          }
+        }
+      })();
+    </script>
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/instalacao/microfone-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="KantaTuga" />
+    <meta name="application-name" content="KantaTuga" />
+    <meta name="msapplication-TileColor" content="#7c3aed" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>KantaTuga</title>
+    <script>
+      (() => {
+        const cliente = window.__KANTATUGA_CLIENTE_CAMINHO__ ?? new URLSearchParams(location.search).get('cliente');
+        if (!cliente || cliente === 'kantatuga' || !/^[a-z0-9][a-z0-9-]{0,40}$/.test(cliente)) return;
+        const title = document.querySelector('title');
+        const nomes = document.querySelectorAll('meta[name="apple-mobile-web-app-title"],meta[name="application-name"]');
+        const nomeInicial = cliente === 'lkmusic' ? 'LK Music' : cliente.split('-').filter(Boolean)
+          .map(parte => parte[0].toUpperCase() + parte.slice(1)).join(' ');
+        const atualizar = () => {
+          const nomePublicado = title.textContent.trim();
+          const nome = nomePublicado && !['KantaTuga', 'Catálogo do cliente', cliente].includes(nomePublicado)
+            ? nomePublicado : nomeInicial;
+          for (const meta of nomes) meta.content = nome;
+        };
+        atualizar();
+        // O catálogo já resolve o nome público; não é necessário consultar a base de dados de novo.
+        new MutationObserver(atualizar).observe(title, { childList: true, characterData: true, subtree: true });
+      })();
+    </script>
+
+    <meta property="og:title" content="KantaTuga" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://kantatuga.github.io/kantatuga/assets/instalacao/microfone-512.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Microfone do banner KantaTuga" />
+    <meta name="twitter:image" content="https://kantatuga.github.io/kantatuga/assets/instalacao/microfone-512.png" />
+    <meta name="twitter:image:alt" content="Microfone do banner KantaTuga" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="KantaTuga" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        window.__ANIMASOM_STATIC_HOST__ = true;
+        window.__KANTATUGA_CATALOGO_PUBLICADO__ = true;
+        window.__ANIMASOM_FIREBASE_DISABLED__ = true;
+        window.__pwaDeferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          window.__pwaDeferredPrompt = e;
+          window.dispatchEvent(new CustomEvent('pwa-install-available'));
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__pwaDeferredPrompt = null;
+          window.dispatchEvent(new CustomEvent('pwa-app-installed'));
+        });
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-kantatuga-piloto-v1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/ui-react-Besd9cb8.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-firestore-BhloDe1Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-auth-Q75Gg9Mh.js">
+    <link rel="modulepreload" crossorigin href="./assets/firebase-database-DZ__gxuf.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BlLK3vwh.css">
+    <link rel="stylesheet" href="/kantatuga/assets/kantatuga-menus-f68f26af92.css">
+  <link rel="stylesheet" href="/kantatuga/assets/kantatuga-login-icones.css">
+  <link rel="stylesheet" href="/kantatuga/assets/kantatuga-pesquisa-az.css">
+  <link rel="stylesheet" href="/kantatuga/assets/kantatuga-pesquisa-setas.css">
+  <link rel="stylesheet" href="/kantatuga/assets/kantatuga-notas-catalogos.css">
+    <link rel="stylesheet" href="/kantatuga/assets/kantatuga-setas-compactas.css">
+    <link rel="stylesheet" href="./assets/kantatuga-cartoes-banner.css">
+    <link rel="stylesheet" href="./assets/kantatuga-fila-coluna-20261211.css">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-cartoes-alinhados-20261211.css">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-layout.css?v=52b271f20ce4">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-layout-menus.css?v=0665abce3688">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-layout-catalogo-formulario.css?v=d27e2bc0bb04">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-layout-login.css?v=5844ccd08497">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-paleta-banner.css?v=19b597b26abb">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-frases-legiveis.css?v=c5996f9c5cbe">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-textos-conteudos.css?v=1abe823a5839">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-tipografia-uniforme.css?v=364d75d78c0b">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-faixas-desktop.css?v=e8b865f9fb73">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-icones-inicio.css?v=f58c9eb27f03">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-riscas-inicio.css?v=e7115f136ca4">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-janela-instalacao.css?v=d5c3309226b9">
+<link rel="stylesheet" href="/kantatuga/assets/kantatuga-layout-catalogo-resumo.css?v=d4d609d5877e">
+</head>
+  <body class="kt-visual bg-[#f8fafc] text-slate-900 antialiased selection:bg-violet-600 selection:text-white">
+    <div id="root">
+      <p id="kt-inicio-erro" role="status" hidden></p>
+      <noscript data-nosnippet>Ativa o JavaScript para consultar o catálogo.</noscript>
+    </div>
+    <script>
+      (function () {
+        function avisoDeFalha() {
+          var node = document.getElementById('kt-inicio-erro');
+          if (!node) return;
+          node.textContent = 'Não foi possível abrir o catálogo. Atualiza a página para tentar novamente.';
+          node.hidden = false;
+        }
+        window.addEventListener('error', function (e) {
+          var target = e.target;
+          if (target === window || (target && target.tagName === 'SCRIPT' && target.type === 'module' && target.src)) avisoDeFalha();
+        }, true);
+      })();
+    </script>
+  <script>
+   if (window.self === window.top && window.isSecureContext && 'serviceWorker' in navigator) {
+     /* A página de teste não instala o atalho público. */
+   }
+  </script>
+</body>
+</html>
