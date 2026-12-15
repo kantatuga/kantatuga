@@ -107,7 +107,7 @@ async function restore(){
   if(ktTenantSlug==='tugamaster'){
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r3.js');
+    tugamasterPresentation=await import('./tugamaster-palco-android-r4.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug==='tugamaster';
