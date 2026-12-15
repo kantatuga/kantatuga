@@ -106,12 +106,61 @@ async function restore(){
   // Preview theme only after the normal tenant and UID checks above.
   if(ktTenantSlug==='tugamaster'){
    try{
-    tugamasterPresentation=await import('./tugamaster-ensaio.js?v=2');
-    if(!auth.currentUser)return;
-    tugamasterPresentation.installTugamasterLayout(stageName,{
-     online:()=>dbOnline, active:()=>!!evActive()?.managed&&!rqRead().ended,
-     executing:()=>!!current(), elapsed:()=>fmt(elapsed()), stop:()=>finish()
+    const uid=auth.currentUser?.uid;
+    tugamasterPresentation=await import('./tugamaster-palco-v3.js');
+    if(!uid||auth.currentUser?.uid!==uid)return;
+    const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
+    const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug==='tugamaster';
+    await tugamasterPresentation.installTugamasterLayout(stageName,{
+     authorized:ownsView,
+     logout:()=>{if(ready&&ownsView())void leave(true);},
+     snapshot:()=>{
+      const e=evActive(), r=rqRead(), c=current();
+      const confirmation=getEl('session-confirm');
+      const undo=getEl('chamada-restauro');
+      const feedback=getEl('feedback').textContent.trim(), alert=getEl('ac-live-bar');
+      return {current:c?track(c):null,queue:rows.filter(x=>x.id!==c?.id).map(track),reserve:ktReserva.map(track),
+       finished:history.filter(x=>!ktSungHidden.has(x.id)).map(track),
+       approvals:rqWaiting(e?.id).map(x=>({...track(x),id:x.pendingId})),
+       time:elapsed(),total:duration(),recover:!!(c&&ktQueueRecovered),rules:rqLimitRead(),
+       session:e?.managed&&!r.ended?e.name:'',active:!!(e?.managed&&!r.ended),online:dbOnline,
+       receiving:!!(ready&&dbOnline&&armed&&r.open),
+       canCreate:!getEl('session-new').disabled,canEnd:!getEl('session-end').disabled,
+       notice:feedback||(!alert.hidden?alert.textContent:'')||getEl('session-status').textContent,
+       undo:undo.hidden?'':getEl('chamada-restauro-texto').textContent,
+       confirm:confirmation.hidden?'':getEl('session-confirm-text').textContent};
+     },
+     command:(type,arg={})=>{
+      if(!ready||!ownsView())return;
+      const e=evActive(), active=e?.managed&&!rqRead().ended;
+      if(type==='create'||type==='end'||type==='confirmEnd'||type==='cancelEnd'){
+       getEl({create:'session-new',end:'session-end',confirmEnd:'session-confirm-end',cancelEnd:'session-cancel-end'}[type]).click();return;
+      }
+      if(type==='resume'){getEl('kt-fila-retomar').click();return;}
+      if(type==='stop'){if(current())finish();return;}
+      if(type==='limit'){rqLimitSave({...rqLimitRead(),...arg});return;}
+      if(type==='undo'){getEl('chamada-anular').click();return;}
+      if(type==='clearFinished'){getEl('kt-clear-sung').click();return;}
+      if(!active)return;
+      if(type==='clear'){
+       if(current())return;
+       getEl('queue-clear').click();
+       if(window.confirm('Limpar os pedidos em espera da sessão?'))getEl('queue-clear-yes').click();
+       else getEl('queue-clear-no').click();
+      }else if(type==='call')chamadaStart(arg.id);
+      else if(type==='reserve')ktReservaEnviar(arg.id);
+      else if(type==='remove')chamadaRemove(arg.id);
+      else if(type==='move')chamadaMove(arg.id,arg.dir);
+      else if(type==='restore'){
+       const input=[...getEl('kt-piloto-reserva-lista').querySelectorAll('input')].find(x=>x.value===String(arg.id));
+       if(input){input.checked=true;input.dispatchEvent(new Event('change'));getEl('kt-piloto-reserva-voltar').click();}
+      }else if(type==='approve'){
+       const i=rqWaiting(e.id).findIndex(x=>x.pendingId===arg.id);
+       if(i>=0)getEl('rules-approval-list').children[i]?.querySelectorAll('button')[arg.allow?0:1]?.click();
+      }
+     }
     });
+    if(!ownsView())return;
    }catch(error){console.warn('Tugamaster · visual de ensaio indisponível',error);}
   }
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
