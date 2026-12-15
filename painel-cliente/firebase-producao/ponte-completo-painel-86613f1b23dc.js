@@ -107,7 +107,7 @@ async function restore(){
   if(ktTenantSlug==='tugamaster'){
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r5.js');
+    tugamasterPresentation=await import('./tugamaster-palco-android-r6.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const covers=new Map();
@@ -117,6 +117,7 @@ async function restore(){
      if(!/^\d+$/.test(imageCode))continue;
      covers.set(key,covers.has(key)?'':imageCode);
     }
+    const catalogDurationKnown=c=>!!c&&!/externo/i.test(c.origin||'')&&covers.has(coverKey(c.song,c.artist))&&Number.isFinite(c.length)&&c.length>0;
     const currentCover=c=>{
      const key=coverKey(c.song,c.artist);
      if(/externo/i.test(c.origin||'')){
@@ -126,9 +127,22 @@ async function restore(){
      const code=covers.get(coverKey(c.song,c.artist));
      return code?ktCatalogCovers+code+'.png':'';
     };
+    const metadata=new Map(catalogTracks.map(t=>[codeKey(String(t[0]).replace(/^#/,'')),t]));
+    let previousListing,viewCatalog;
+    function internalCatalog(){
+     if(previousListing===listingData)return viewCatalog;
+     const songs=listingData.map(({row:[code,artist,song]})=>{
+      const t=metadata.get(codeKey(code)),pack=t?.[3]||'', coverId=t?String(t[0]).replace(/^#/,''):'';
+      return {code:'#'+code,artist,song,pack,pos:t?ktPackPositions.get(t):null,
+       cover:/^\d+$/.test(coverId)?ktCatalogCovers+coverId+'.png':'',
+       filter:[artist,song,code,pack].map(norm).join(' ')};
+     });
+     viewCatalog={songs,artists:new Set(songs.map(t=>norm(t.artist))).size,packs:packLabels};
+     previousListing=listingData;return viewCatalog;
+    }
     const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug==='tugamaster';
     await tugamasterPresentation.installTugamasterLayout(stageName,{
-     authorized:ownsView,
+     authorized:ownsView,internalCatalog,
      logout:()=>{if(ready&&ownsView())void leave(true);},
      snapshot:()=>{
       const e=evActive(), r=rqRead(), c=current();
@@ -141,10 +155,10 @@ async function restore(){
       const confirmation=getEl('session-confirm');
       const undo=getEl('chamada-restauro');
       const feedback=getEl('feedback').textContent.trim(), alert=getEl('ac-live-bar');
-      return {current:c?{...track(c),cover:currentCover(c)}:null,queue:queue.map(track),nextCover:queue[0]?currentCover(queue[0]):'',reserve:ktReserva.map(track),
+      return {current:c?{...track(c),cover:currentCover(c)}:null,queue:queue.map(track),nextCover:queue[0]?currentCover(queue[0]):'',nextDuration:catalogDurationKnown(queue[0])?queue[0].length:0,reserve:ktReserva.map(track),
        finished:history.filter(x=>!ktSungHidden.has(x.id)).map(track),
        approvals:waiting.map(x=>({...track(x),id:x.pendingId})),participants,processed:completed.length,sessionSeconds,
-       time:elapsed(),total:duration(),recover:!!(c&&ktQueueRecovered),rules:rqLimitRead(),
+       time:elapsed(),total:duration(),totalVerified:!!c&&((audioId===c.id&&Number.isFinite(audio.duration)&&audio.duration>0)||catalogDurationKnown(c)),recover:!!(c&&ktQueueRecovered),rules:rqLimitRead(),
        session:active?e.name:'',active,online:dbOnline,
        receiving:!!(ready&&dbOnline&&armed&&r.open),
        canCreate:!getEl('session-new').disabled,canEnd:!getEl('session-end').disabled,
