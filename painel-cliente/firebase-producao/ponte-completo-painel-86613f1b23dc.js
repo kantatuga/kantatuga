@@ -107,23 +107,45 @@ async function restore(){
   if(ktTenantSlug==='tugamaster'){
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r4.js');
+    tugamasterPresentation=await import('./tugamaster-palco-android-r5.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
+    const covers=new Map();
+    const coverKey=(song,artist)=>JSON.stringify([norm(song),norm(artist)]);
+    for(const [code,artist,song] of catalogTracks){
+     const key=coverKey(song,artist), imageCode=String(code).replace(/^#/,'');
+     if(!/^\d+$/.test(imageCode))continue;
+     covers.set(key,covers.has(key)?'':imageCode);
+    }
+    const currentCover=c=>{
+     const key=coverKey(c.song,c.artist);
+     if(/externo/i.test(c.origin||'')){
+      const matches=externalSongs.filter(x=>coverKey(x.title,x.artist)===key&&coverOK(x.cover));
+      return matches.length===1?matches[0].cover:'';
+     }
+     const code=covers.get(coverKey(c.song,c.artist));
+     return code?ktCatalogCovers+code+'.png':'';
+    };
     const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug==='tugamaster';
     await tugamasterPresentation.installTugamasterLayout(stageName,{
      authorized:ownsView,
      logout:()=>{if(ready&&ownsView())void leave(true);},
      snapshot:()=>{
       const e=evActive(), r=rqRead(), c=current();
+      const active=!!(e?.managed&&!r.ended);
+      const completed=active?histState.live.filter(x=>x.eventId===e.id):[];
+      const waiting=active?rqWaiting(e.id):[];
+      const queue=rows.filter(x=>x.id!==c?.id);
+      const participants=active?new Set([...rows,...ktReserva,...waiting,...completed].map(x=>norm(x.person)).filter(Boolean)).size:0;
+      const sessionSeconds=active?Math.max(0,Math.floor((Date.now()-enteredAt)/1000)):0;
       const confirmation=getEl('session-confirm');
       const undo=getEl('chamada-restauro');
       const feedback=getEl('feedback').textContent.trim(), alert=getEl('ac-live-bar');
-      return {current:c?track(c):null,queue:rows.filter(x=>x.id!==c?.id).map(track),reserve:ktReserva.map(track),
+      return {current:c?{...track(c),cover:currentCover(c)}:null,queue:queue.map(track),nextCover:queue[0]?currentCover(queue[0]):'',reserve:ktReserva.map(track),
        finished:history.filter(x=>!ktSungHidden.has(x.id)).map(track),
-       approvals:rqWaiting(e?.id).map(x=>({...track(x),id:x.pendingId})),
+       approvals:waiting.map(x=>({...track(x),id:x.pendingId})),participants,processed:completed.length,sessionSeconds,
        time:elapsed(),total:duration(),recover:!!(c&&ktQueueRecovered),rules:rqLimitRead(),
-       session:e?.managed&&!r.ended?e.name:'',active:!!(e?.managed&&!r.ended),online:dbOnline,
+       session:active?e.name:'',active,online:dbOnline,
        receiving:!!(ready&&dbOnline&&armed&&r.open),
        canCreate:!getEl('session-new').disabled,canEnd:!getEl('session-end').disabled,
        notice:feedback||(!alert.hidden?alert.textContent:'')||getEl('session-status').textContent,
