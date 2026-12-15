@@ -2,7 +2,7 @@
 let installed;
 const svgNS='http://www.w3.org/2000/svg';
 const glyphs={
- mic:'M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3ZM5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
+ mic:'M15.9 1.8a5.8 5.8 0 0 1 5 8.7l-8.6-5a5.8 5.8 0 0 1 3.6-3.7ZM11.9 6.7l8.4 4.9a5.8 5.8 0 0 1-8.4-4.9Zm-.5 4.1a7 7 0 0 0 3.6 3.5l-9.8 8a1.8 1.8 0 0 1-2.5-2.4z',
  music:'M9 17V5l11-2v12M9 17a3 2 0 1 1-6 0 3 2 0 1 1 6 0Zm11-2a3 2 0 1 1-6 0 3 2 0 1 1 6 0Z',
  people:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-8a4 4 0 0 1 0 8',
  calendar:'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4',
@@ -21,13 +21,13 @@ const glyphs={
 const doc=document;
 const el=id=>doc.getElementById(id);
 function node(tag,cls='',content){const n=doc.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
-function icon(key){const n=doc.createElementNS(svgNS,'svg');n.setAttribute('viewBox','0 0 24 24');n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');const p=doc.createElementNS(svgNS,'path');p.setAttribute('d',glyphs[key]);n.append(p);return n;}
+function icon(key){const n=doc.createElementNS(svgNS,'svg');n.setAttribute('viewBox','0 0 24 24');n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');if(key==='mic')n.classList.add('tg-mic-solid');const p=doc.createElementNS(svgNS,'path');p.setAttribute('d',glyphs[key]);n.append(p);return n;}
 function button(text,fn,{glyph,cls='',label}={}){const b=node('button','tg-button '+cls);b.type='button';b.setAttribute('aria-label',label||text);b.title=label||text;if(glyph)b.append(icon(glyph));if(text)b.append(node('span','',text));b.addEventListener('click',fn);return b;}
 function text(n,value){if(n.textContent!==value)n.textContent=value;}
 const fmt=s=>[Math.floor((Number(s)||0)/60),Math.max(0,Math.floor(Number(s)||0))%60].map((n,i)=>i?String(n).padStart(2,'0'):String(n)).join(':');
 const fold=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLocaleLowerCase('pt-PT');
 async function loadStyle(){
- const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-v3.css',import.meta.url);
+ const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-v3.css?visual=2',import.meta.url);
  await new Promise((ok,no)=>{const timeout=setTimeout(()=>{link.remove();no(Error('Não foi possível carregar o visual.'));},3000);link.onload=()=>{clearTimeout(timeout);ok();};link.onerror=()=>{clearTimeout(timeout);link.remove();no(Error('Estilo indisponível.'));};doc.head.append(link);});
 }
 export async function installTugamasterLayout(accountName,api){
