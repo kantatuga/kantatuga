@@ -78,6 +78,55 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
  const canvas=byId('ev-poster-canvas'),download=byId('ev-poster-download'),status=byId('ev-poster-status');
  const notice=msg=>{status.hidden=!msg;status.textContent=msg;};
 
+ function recolor(c,x,y,w,h){
+  const pixels=c.getImageData(x,y,w,h),a=pixels.data;
+  for(let i=0;i<a.length;i+=4){
+   const r=a[i],g=a[i+1],b=a[i+2];
+   if(b<=g+5||r<=g+3)continue;
+   const h=Math.max(r,b),diff=h-g;
+   if(diff<14)continue;
+   const hue=r>=b?300+60*(r-b)/diff:240+60*(r-g)/diff;
+   if(hue<250||hue>310)continue;
+   const weight=Math.min(1,(diff-12)/32)*Math.min(1,(hue-250)/9,(310-hue)/9);
+   // Transforma apenas os roxos da arte em verde do banner. Preto, branco, dourado e banner intactos.
+   const lumi=.2126*r+.7152*g+.0722*b;
+   const mid=.60*h+.40*lumi;
+   a[i]=Math.round(r+(g*.95-mid*.02-r)*weight);
+   a[i+1]=Math.round(g+(mid-g)*weight);
+   a[i+2]=Math.round(b+(g+(mid-g)*.60-b)*weight);
+  }
+  c.putImageData(pixels,x,y);
+ }
+
+ function showCenteredPoster(){
+  const artwork=new Image();
+  artwork.onerror=()=>notice('Não foi possível abrir o cartaz. O QR Code acima continua disponível.');
+  artwork.onload=()=>{
+   try{
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}), w=canvas.width, h=canvas.height;
+    const sourceTop=251, sourceHeight=artwork.naturalHeight-sourceTop;
+    const scale=Math.min((w-60)/artwork.naturalWidth,(h-60)/sourceHeight);
+    const dw=artwork.naturalWidth*scale, dh=sourceHeight*scale, x=(w-dw)/2, y=(h-dh)/2;
+    ctx.fillStyle='#153e2e'; ctx.fillRect(0,0,w,h);
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(artwork,0,sourceTop,artwork.naturalWidth,sourceHeight,x,y,dw,dh);
+    recolor(ctx,Math.ceil(x),Math.ceil(y),Math.floor(x+dw)-Math.ceil(x),Math.floor(y+dh)-Math.ceil(y));
+    const qr=window.qrcode(0,'M'); qr.addData(qrUrl); qr.make();
+    const n=qr.getModuleCount(),pad=4;
+    const step=Math.floor((Math.floor(400*scale)-4)/(n+2*pad)),area=step*(n+2*pad);
+    if(step<1)throw Error('QR demasiado pequeno');
+    const left=Math.round(x+645*scale-area/2),top=Math.round(y+(657-sourceTop)*scale-area/2);
+    ctx.fillStyle='#fff'; ctx.fillRect(left,top,area,area);
+    ctx.fillStyle='#000';
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))ctx.fillRect(left+(j+pad)*step,top+(i+pad)*step,step,step);
+    canvas.setAttribute('aria-label','Cartaz para TV, '+name);
+    canvas.hidden=false; download.disabled=false; notice('');
+   }catch{notice('Não foi possível gerar o cartaz. O QR Code acima continua disponível.');}
+  };
+  artwork.src=new URL('./cartaz-tv-ensaio-centrado.webp',import.meta.url).href;
+ }
+ if(slug==='lkmusic')showCenteredPoster();
+ else {
  try{
   const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
   const code=window.qrcode(0,'M');code.addData(qrUrl);code.make();
@@ -94,6 +143,7 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
   ctx.fillStyle='#fff4db';ctx.font='25px system-ui,sans-serif';ctx.fillText(web,w/2,960,w-160);
   canvas.hidden=false;download.disabled=false;notice('');
  }catch{notice('Não foi possível gerar o cartaz. O QR Code acima continua disponível.');}
+ }
  download.addEventListener('click',()=>canvas.toBlob(blob=>{
   if(!blob){notice('Não foi possível descarregar o cartaz.');return;}
   const href=URL.createObjectURL(blob),link=document.createElement('a');
