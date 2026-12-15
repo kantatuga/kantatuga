@@ -16,7 +16,9 @@ const entryNotice=getEl('operador-estado'), entryForm=getEl('operador-login');
 const showLocalForm=ktActivationHash.startsWith('#ativar=')||window.top!==window;
 entry.dataset.ktEntryMode=showLocalForm?'form':'loading';
 const revealEntry=()=>document.documentElement.classList.remove('kt-opening-direct');
+let tugamasterPresentation;
 const showStage=show=>{
+ if(!show)tugamasterPresentation?.clearTugamasterLayout();
  if(show)revealEntry();
  shell.hidden=!show; shell.inert=!show; entry.hidden=show;
  if(!show)window.scrollTo(0,0);
@@ -101,6 +103,14 @@ async function restore(){
   armed=!!(key&&state.open&&state.id===key&&gate?.evento===key&&gate.aberto&&gate.ate>now());
   if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
   if(!armed)setMarker('');
+  // Preview theme only after the normal tenant and UID checks above.
+  if(ktTenantSlug==='tugamaster'){
+   try{
+    tugamasterPresentation=await import('./tugamaster-ensaio.js?v=1');
+    if(!auth.currentUser)return;
+    tugamasterPresentation.installTugamasterLayout(stageName);
+   }catch(error){console.warn('Tugamaster · visual de ensaio indisponível',error);}
+  }
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
   if(ktTenantSlug)installOwnPasswordChange({auth,available:()=>ready&&!shell.hidden,confirmedUid:async()=>(await get(loginPath('uid'))).val()});
 
