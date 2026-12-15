@@ -68,12 +68,12 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
  card.className='cat-section';card.id='ev-poster';card.setAttribute('aria-labelledby','ev-poster-title');
  card.innerHTML='<h2 id="ev-poster-title" class="panel-heading ev-heading"><span class="icon-cell" aria-hidden="true">'+titleIcon+'</span><span class="panel-label">Cartaz para TV</span></h2>'+
   '<div class="ev-poster-actions">'+
-  '<canvas id="ev-poster-canvas" width="1920" height="1080" role="img" aria-label="Miniatura do cartaz para TV" hidden></canvas>'+
+  '<canvas id="ev-poster-canvas" role="img" aria-label="Miniatura do cartaz para TV" hidden></canvas>'+
   '<div class="ev-poster-help"><strong id="ev-poster-name"></strong><p>O cartaz usa o QR Code da tua página pública.</p></div>'+
-  '<button id="ev-poster-download" class="btn purple" type="button" disabled>Descarregar PNG · 1920 × 1080</button>'+
+  '<button id="ev-poster-download" class="btn purple" type="button" disabled>Descarregar PNG</button>'+
   '</div><p id="ev-poster-status" class="ev-note" role="status" hidden></p>';
  view.append(card);
- byId('ev-poster-name').textContent=name+' · Full HD';
+ byId('ev-poster-name').textContent=name;
 
  const canvas=byId('ev-poster-canvas'),download=byId('ev-poster-download'),status=byId('ev-poster-status');
  const notice=msg=>{status.hidden=!msg;status.textContent=msg;};
@@ -103,23 +103,24 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
   artwork.onerror=()=>notice('Não foi possível abrir o cartaz. O QR Code acima continua disponível.');
   artwork.onload=()=>{
    try{
-    const ctx=canvas.getContext('2d',{willReadFrequently:true}), w=canvas.width, h=canvas.height;
     const sourceTop=251, sourceHeight=artwork.naturalHeight-sourceTop;
-    const scale=Math.min((w-60)/artwork.naturalWidth,(h-60)/sourceHeight);
-    const dw=artwork.naturalWidth*scale, dh=sourceHeight*scale, x=(w-dw)/2, y=(h-dh)/2;
-    ctx.fillStyle='#153e2e'; ctx.fillRect(0,0,w,h);
+    const h=1080, w=Math.round(h*artwork.naturalWidth/sourceHeight);
+    canvas.width=w; canvas.height=h; canvas.style.aspectRatio='auto';
+    const scaleX=w/artwork.naturalWidth, scaleY=h/sourceHeight;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
     ctx.imageSmoothingQuality='high';
-    ctx.drawImage(artwork,0,sourceTop,artwork.naturalWidth,sourceHeight,x,y,dw,dh);
-    recolor(ctx,Math.ceil(x),Math.ceil(y),Math.floor(x+dw)-Math.ceil(x),Math.floor(y+dh)-Math.ceil(y));
+    ctx.drawImage(artwork,0,sourceTop,artwork.naturalWidth,sourceHeight,0,0,w,h);
+    recolor(ctx,0,0,w,h);
     const qr=window.qrcode(0,'M'); qr.addData(qrUrl); qr.make();
     const n=qr.getModuleCount(),pad=4;
-    const step=Math.floor((Math.floor(400*scale)-4)/(n+2*pad)),area=step*(n+2*pad);
+    const step=Math.floor((Math.floor(400*Math.min(scaleX,scaleY))-4)/(n+2*pad)),area=step*(n+2*pad);
     if(step<1)throw Error('QR demasiado pequeno');
-    const left=Math.round(x+645*scale-area/2),top=Math.round(y+(657-sourceTop)*scale-area/2);
+    const left=Math.round(645*scaleX-area/2),top=Math.round((657-sourceTop)*scaleY-area/2);
     ctx.fillStyle='#fff'; ctx.fillRect(left,top,area,area);
     ctx.fillStyle='#000';
     for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))ctx.fillRect(left+(j+pad)*step,top+(i+pad)*step,step,step);
     canvas.setAttribute('aria-label','Cartaz para TV, '+name);
+    download.textContent='Descarregar PNG · '+w+' × '+h;
     canvas.hidden=false; download.disabled=false; notice('');
    }catch{notice('Não foi possível gerar o cartaz. O QR Code acima continua disponível.');}
   };
@@ -130,7 +131,7 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
  download.addEventListener('click',()=>canvas.toBlob(blob=>{
   if(!blob){notice('Não foi possível descarregar o cartaz.');return;}
   const href=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=href;link.download='Cartaz-TV-'+slug+'-1920x1080.png';
+  link.href=href;link.download='Cartaz-TV-'+slug+'-'+canvas.width+'x'+canvas.height+'.png';
   document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(href),3000);
  },'image/png'));
