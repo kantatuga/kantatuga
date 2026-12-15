@@ -125,25 +125,8 @@ export function installCustomerStatsPoster({slug,name,publicURL}){
   };
   artwork.src=new URL('./cartaz-tv-ensaio-centrado.webp',import.meta.url).href;
  }
- if(slug==='lkmusic')showCenteredPoster();
- else {
- try{
-  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
-  const code=window.qrcode(0,'M');code.addData(qrUrl);code.make();
-  const n=code.getModuleCount(),pad=4,step=Math.floor(510/(n+2*pad)),area=(n+2*pad)*step;
-  const left=Math.round((w-area)/2),top=Math.round((h-area)/2)+65;
-  ctx.fillStyle='#153e2e';ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='#c9a56b';ctx.lineWidth=7;ctx.strokeRect(30,30,w-60,h-60);
-  ctx.textAlign='center';ctx.fillStyle='#fff4db';ctx.font='52px system-ui,sans-serif';
-  ctx.fillText(name,w/2,135,w-160);
-  ctx.font='34px system-ui,sans-serif';ctx.fillText('Lê o QR Code para pedir uma música',w/2,220,w-160);
-  ctx.fillStyle='#fff';ctx.fillRect(left,top,area,area);
-  ctx.fillStyle='#101910';
-  for(let row=0;row<n;row++)for(let col=0;col<n;col++)if(code.isDark(row,col))ctx.fillRect(left+(col+pad)*step,top+(row+pad)*step,step,step);
-  ctx.fillStyle='#fff4db';ctx.font='25px system-ui,sans-serif';ctx.fillText(web,w/2,960,w-160);
-  canvas.hidden=false;download.disabled=false;notice('');
- }catch{notice('Não foi possível gerar o cartaz. O QR Code acima continua disponível.');}
- }
+ showCenteredPoster();
+
  download.addEventListener('click',()=>canvas.toBlob(blob=>{
   if(!blob){notice('Não foi possível descarregar o cartaz.');return;}
   const href=URL.createObjectURL(blob),link=document.createElement('a');
