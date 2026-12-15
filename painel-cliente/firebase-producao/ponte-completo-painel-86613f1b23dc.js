@@ -106,9 +106,12 @@ async function restore(){
   // Preview theme only after the normal tenant and UID checks above.
   if(ktTenantSlug==='tugamaster'){
    try{
-    tugamasterPresentation=await import('./tugamaster-ensaio.js?v=1');
+    tugamasterPresentation=await import('./tugamaster-ensaio.js?v=2');
     if(!auth.currentUser)return;
-    tugamasterPresentation.installTugamasterLayout(stageName);
+    tugamasterPresentation.installTugamasterLayout(stageName,{
+     online:()=>dbOnline, active:()=>!!evActive()?.managed&&!rqRead().ended,
+     executing:()=>!!current(), elapsed:()=>fmt(elapsed()), stop:()=>finish()
+    });
    }catch(error){console.warn('Tugamaster · visual de ensaio indisponível',error);}
   }
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
