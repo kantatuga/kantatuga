@@ -1,0 +1,18 @@
+
+.kt-palco-piloto #stage-view>.topgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch}
+.kt-palco-piloto #stage-view #palco,.kt-palco-piloto #stage-view .next-song{min-width:0;border-radius:0;box-shadow:none;background:#fff}
+.kt-palco-piloto #stage-view #palco .panel-heading,.kt-palco-piloto #stage-view #queue-title{background:#e6f0e8;color:#264c39;border-bottom:1px solid #518466}
+.kt-palco-piloto #stage-view .next-song .panel-heading{background:#f9efd6;color:#604016;border-bottom:1px solid #b98635}
+.kt-palco-piloto #stage-view #stage-status{border-radius:0;font-weight:400}
+.kt-palco-piloto #stage-view .track-card :is(h3,strong,p),.kt-palco-piloto #stage-view :is(.panel-heading,.panel-label,.queue-position){font-weight:400}
+.kt-palco-piloto #stage-view #queue-rules-card{border:0;border-top:2px solid #b68b3d;border-radius:0}
+.kt-palco-piloto #stage-view :is(.queue-call-yes,.queue-call-no,.queue-call-move){border-radius:0}
+@media(max-width:680px){.kt-palco-piloto #stage-view>.topgrid{grid-template-columns:minmax(0,1fr)}}
+
+#kt-piloto-reserva:not([hidden]){border-top:2px solid #b68b3d;color:#264c39;background:#fff}
+#kt-piloto-reserva header{display:grid;grid-template-columns:1fr auto;align-items:center;margin:0;padding:0;background:#e6f0e8}
+#kt-piloto-reserva h3,#kt-piloto-reserva p,#kt-piloto-reserva label{margin:0;padding:8px 12px;font:inherit;font-weight:400}
+#kt-piloto-reserva label{display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;border-top:1px solid #d6e5d9}
+#kt-piloto-reserva .btn{min-height:44px;margin:0;border-radius:0}
+.kt-palco-piloto .queue-call-actions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kt-palco-piloto .kt-piloto-reservar{color:#714b18;background:#f9efd6;border-radius:0}
