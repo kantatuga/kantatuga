@@ -109,7 +109,7 @@ async function restore(){
    const tenant=ktTenantSlug;
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./painel-clientes-r51.js');
+    tugamasterPresentation=await import('./painel-clientes-r52.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const covers=new Map();
