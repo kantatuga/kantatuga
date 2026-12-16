@@ -107,7 +107,7 @@ async function restore(){
   if(ktTenantSlug==='tugamaster'){
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r48.js');
+    tugamasterPresentation=await import('./tugamaster-palco-android-r49.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const covers=new Map();
@@ -395,7 +395,7 @@ async function sync(){
    setMarker(open?key:"");
    receptionState(open?'A receber pedidos automaticamente.':'Sem receção de pedidos nesta sessão.');
 
-   status(open?"Firebase ligado · Pedidos online abertos.":"Firebase ligado · Pedidos online fechados.");
+   status(ktTenantSlug==='tugamaster'?(open?'Firebase ligado · A receber pedidos automaticamente.':'Firebase ligado · A aguardar uma sessão ativa.'):(open?"Firebase ligado · Pedidos online abertos.":"Firebase ligado · Pedidos online fechados."));
   }
   if(!open){publicarFilaResumo(key,false,0);if(automatic)armed=false;return;}
   if(eventId!==key){recorded.clear();eventId=key;}
