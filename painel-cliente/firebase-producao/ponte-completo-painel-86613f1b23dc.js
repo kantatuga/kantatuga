@@ -107,7 +107,7 @@ async function restore(){
   if(ktTenantSlug==='tugamaster'){
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r15.js');
+    tugamasterPresentation=await import('./tugamaster-palco-android-r16.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const covers=new Map();
@@ -429,4 +429,5 @@ auth.onAuthStateChanged(u=>{if(!u&&ready&&!action.disabled){editor.close();suppo
 document.addEventListener('kt-session-update',sync);
 window.addEventListener('focus',sync);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync();});
+
 
