@@ -103,11 +103,13 @@ async function restore(){
   armed=!!(key&&state.open&&state.id===key&&gate?.evento===key&&gate.aberto&&gate.ate>now());
   if(!armed&&key&&state.id===key&&state.open&&!gate?.aberto)rqSet(false);
   if(!armed)setMarker('');
-  // Preview theme only after the normal tenant and UID checks above.
-  if(ktTenantSlug==='tugamaster'){
+  // The shared layout is the default for any authenticated tenant. The same
+  // UID and profile checks above remain the sole authority for operator access.
+  if(ktTenantSlug){
+   const tenant=ktTenantSlug;
    try{
     const uid=auth.currentUser?.uid;
-    tugamasterPresentation=await import('./tugamaster-palco-android-r50.js');
+    tugamasterPresentation=await import('./painel-clientes-r51.js');
     if(!uid||auth.currentUser?.uid!==uid)return;
     const track=r=>({id:r.id,person:r.person,song:r.song,artist:r.artist});
     const covers=new Map();
@@ -140,9 +142,9 @@ async function restore(){
      viewCatalog={songs,artists:new Set(songs.map(t=>norm(t.artist))).size,packs:packLabels};
      previousListing=listingData;return viewCatalog;
     }
-    const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug==='tugamaster';
+    const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug===tenant;
     await tugamasterPresentation.installTugamasterLayout(stageName,{
-     authorized:ownsView,internalCatalog,
+     authorized:ownsView,showClientDemo:tenant==='tugamaster',internalCatalog,
      logout:()=>{if(ready&&ownsView())void leave(true);},
      snapshot:()=>{
       const e=evActive(), r=rqRead(), c=current();
@@ -197,7 +199,7 @@ async function restore(){
      }
     });
     if(!ownsView())return;
-   }catch(error){console.warn('Tugamaster · visual de ensaio indisponível',error);}
+   }catch(error){console.warn('Painel · visual novo indisponível; a apresentar o painel anterior',error);}
   }
   ready=true;catForm.hidden=true;action.hidden=false;showStage(true);
   if(ktTenantSlug)installOwnPasswordChange({auth,available:()=>ready&&!shell.hidden,confirmedUid:async()=>(await get(loginPath('uid'))).val()});
@@ -395,7 +397,7 @@ async function sync(){
    setMarker(open?key:"");
    receptionState(open?'A receber pedidos automaticamente.':'Sem receção de pedidos nesta sessão.');
 
-   status(ktTenantSlug==='tugamaster'?(open?'Firebase ligado · A receber pedidos automaticamente.':'Firebase ligado · A aguardar uma sessão ativa.'):(open?"Firebase ligado · Pedidos online abertos.":"Firebase ligado · Pedidos online fechados."));
+   status(open?'Firebase ligado · A receber pedidos automaticamente.':'Firebase ligado · A aguardar uma sessão ativa.');
   }
   if(!open){publicarFilaResumo(key,false,0);if(automatic)armed=false;return;}
   if(eventId!==key){recorded.clear();eventId=key;}
