@@ -152,3 +152,10 @@
     justify-self:end;
   }
 }
+
+/* Unir a navegação ao topo, preservando apenas a área de segurança do ecrã. */
+.kt-visual #root header:has(> nav[aria-label][aria-labelledby="kt-nav-nome-idioma"]) {
+  margin-block-start:0!important;
+  padding-top:env(safe-area-inset-top,0px)!important;
+  border-block-start:0!important;
+}
