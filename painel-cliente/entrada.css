@@ -50,3 +50,23 @@
    visíveis, mesmo se o navegador ainda tiver a versão anterior do script. */
 #operador-entrada:not([data-kt-entry-mode="form"]):not(:has(input[autocomplete="new-password"])) :is(.operador-topo,.operador-nav,.operador-banner,.operador-ticker,.operador-badge,.operador-sub,#operador-login){display:none!important}
 #operador-entrada:not([data-kt-entry-mode="form"]):not(:has(input[autocomplete="new-password"])) .operador-area{min-height:100%}
+
+/* Activation from a client invitation: show only the current sign-up card. */
+#operador-entrada:has(#operador-password[autocomplete="new-password"]) :is(.operador-topo,.operador-nav,.operador-banner,.operador-ticker,.operador-badge){
+ display:none!important
+}
+#operador-entrada:has(#operador-password[autocomplete="new-password"]){
+ background:#edf4ee!important;border:0!important
+}
+#operador-entrada:has(#operador-password[autocomplete="new-password"]) .operador-area{
+ box-sizing:border-box;min-height:100%;padding:24px 16px
+}
+#operador-entrada:has(#operador-password[autocomplete="new-password"]) .operador-cartao{
+ box-sizing:border-box;width:min(100%,440px);border-top-color:#a88b4a
+}
+#operador-entrada:has(#operador-password[autocomplete="new-password"]) :is(#operador-estado,#operador-voltar){
+ color:#315a47
+}
+#operador-entrada:has(#operador-password[autocomplete="new-password"]) #operador-login :is(input,button):focus-visible{
+ outline-color:#245d45
+}
