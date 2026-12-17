@@ -40,7 +40,7 @@ export function nearSongEnd(elapsed,total,verified){
  return !!verified&&Number.isFinite(remaining)&&remaining>0&&remaining<=30;
 }
 async function loadStyle(){
- const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-android-r48.css?v=menu-compacto-clientes-1',import.meta.url);
+ const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-android-r48.css?v=menu-clientes-20261217',import.meta.url);
  await new Promise((ok,no)=>{const timeout=setTimeout(()=>{link.remove();no(Error('Não foi possível carregar o visual.'));},3000);link.onload=()=>{clearTimeout(timeout);ok();};link.onerror=()=>{clearTimeout(timeout);link.remove();no(Error('Estilo indisponível.'));};doc.head.append(link);});
 }
 export async function installTugamasterLayout(accountName,api){
@@ -237,6 +237,9 @@ export async function installTugamasterLayout(accountName,api){
  const compactClientMenu=api.showClientDemo!==true;
  if(compactClientMenu){
   top.classList.add('tg-client-account-only');
+  const panelLabel=node('span','tg-client-panel-label');
+  panelLabel.append(icon('mic'),node('span','','Painel de karaoke'));
+  top.prepend(panelLabel);
   nav.classList.remove('tg-nav');
   nav.classList.add('tg-client-menu-compact');
   const menuNames=['Palco Principal','Catálogo','Conteúdos Página','Agenda','Estatísticas','Suporte','Acesso','Sair'];

@@ -1310,11 +1310,16 @@ html.tugamaster-v3{--tg-title-gutter:8px}
 
 /* Compact cards for the existing client routes. No Master or rehearsal changes. */
 .tugamaster-v3 #inicio .tg-top.tg-client-account-only {
- position:static;grid-template-columns:1fr;min-height:33px;padding-block:4px;
+ position:static;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;column-gap:8px;min-height:33px;padding-block:4px;
 }
 .tugamaster-v3 #inicio .tg-top.tg-client-account-only>.tg-account {
- grid-column:1;justify-self:end;min-height:0;max-width:100%;border:0;padding:0;
+ grid-column:2;grid-row:1;justify-self:end;min-height:0;max-width:100%;border:0;padding:0;
 }
+.tugamaster-v3 #inicio .tg-top.tg-client-account-only>.tg-client-panel-label {
+ grid-column:1;grid-row:1;display:flex;align-items:center;gap:6px;min-width:0;
+ color:var(--tg-kt-cream,#f8ebcf);font-size:clamp(.75rem,2.7vw,.9rem);line-height:1.2;font-weight:400;
+}
+.tugamaster-v3 #inicio .tg-top.tg-client-account-only>.tg-client-panel-label>svg{width:15px;height:15px;color:#edc575}
 .tugamaster-v3 #inicio>.tg-client-menu-compact {
  box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
  gap:4px;margin:0;padding:10px clamp(6px,1.3vw,16px) 6px;flex:none;
@@ -1323,17 +1328,17 @@ html.tugamaster-v3{--tg-title-gutter:8px}
 .tugamaster-v3 #inicio>.tg-client-menu-compact[hidden]{display:none!important}
 .tugamaster-v3 #inicio .tg-client-menu-button {
  --tint:#dceee0;--ink:#276244;display:grid;grid-template-columns:minmax(0,1fr);
- grid-template-rows:auto 1fr;justify-items:center;gap:2px;box-sizing:border-box;
- min-width:0;min-height:44px;text-align:center;padding:2px;color:#193426;
+ grid-template-rows:auto 1fr;justify-items:center;gap:3px;box-sizing:border-box;
+ min-width:0;min-height:60px;text-align:center;padding:5px 3px;color:#193426;
  background:#f7fbf3;border:1px solid #dce7dc;border-radius:7px;
  text-decoration:none;font:inherit;cursor:pointer;white-space:normal;
 }
 .tg-client-menu-button[data-tone=amber]{--tint:#fff0d0;--ink:#815011}
 .tg-client-menu-button[data-tone=blue]{--tint:#e1f1f3;--ink:#235a69}
-.tg-client-menu-icon{display:grid;place-items:center;width:17px;height:17px;background:var(--tint);color:var(--ink);border-radius:5px}
-.tugamaster-v3 #inicio .tg-client-menu-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tg-client-menu-icon{display:grid;place-items:center;width:23px;height:23px;background:var(--tint);color:var(--ink);border-radius:5px}
+.tugamaster-v3 #inicio .tg-client-menu-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .tugamaster-v3 #inicio .tg-client-menu-icon svg.tg-mic-solid{fill:currentColor;stroke:none}
-.tg-client-menu-label{align-self:start;font-size:clamp(.65rem,2.4vw,.8rem);font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+.tg-client-menu-label{align-self:start;font-size:clamp(.74rem,3vw,.90rem);font-weight:650;line-height:1.15;overflow-wrap:anywhere}
 .tugamaster-v3 #inicio .tg-client-menu-button:is(:hover,[aria-current]){border-color:#82b491;background:#e1f3e5}
 .tugamaster-v3 #inicio .tg-client-menu-button:focus-visible{outline:2px solid #225f42;outline-offset:1px}
 @media(min-width:320px){.tugamaster-v3 #inicio>.tg-client-menu-compact{grid-template-columns:repeat(4,minmax(0,1fr))}}
