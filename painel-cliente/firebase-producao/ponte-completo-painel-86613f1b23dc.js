@@ -144,7 +144,7 @@ async function restore(){
     }
     const ownsView=()=>auth.currentUser?.uid===uid&&ktTenantSlug===tenant;
     await tugamasterPresentation.installTugamasterLayout(stageName,{
-     authorized:ownsView,showClientDemo:tenant==='tugamaster',internalCatalog,
+     authorized:ownsView,internalCatalog,
      logout:()=>{if(ready&&ownsView())void leave(true);},
      snapshot:()=>{
       const e=evActive(), r=rqRead(), c=current();
