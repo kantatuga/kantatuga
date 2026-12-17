@@ -40,7 +40,7 @@ export function nearSongEnd(elapsed,total,verified){
  return !!verified&&Number.isFinite(remaining)&&remaining>0&&remaining<=30;
 }
 async function loadStyle(){
- const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-android-r48.css',import.meta.url);
+ const link=node('link');link.rel='stylesheet';link.href=new URL('./tugamaster-palco-android-r48.css?v=menu-compacto-clientes-1',import.meta.url);
  await new Promise((ok,no)=>{const timeout=setTimeout(()=>{link.remove();no(Error('Não foi possível carregar o visual.'));},3000);link.onload=()=>{clearTimeout(timeout);ok();};link.onerror=()=>{clearTimeout(timeout);link.remove();no(Error('Estilo indisponível.'));};doc.head.append(link);});
 }
 export async function installTugamasterLayout(accountName,api){
@@ -233,6 +233,22 @@ export async function installTugamasterLayout(accountName,api){
  const menuLink=hash=>extraRoutes.find(item=>item.hash===hash).link;
  nav.append(stageLink,catalogLink,...(clientDemo?[clientDemo.clientsLink]:[]),menuLink('#conteudos-pagina'),agendaLink,
   menuLink('#estatisticas-evento'),menuLink('#suporte'),menuLink('#acesso'),leave);
+ // Presentation only. Reuse the same eight navigation nodes for every real client.
+ const compactClientMenu=api.showClientDemo!==true;
+ if(compactClientMenu){
+  top.classList.add('tg-client-account-only');
+  nav.classList.remove('tg-nav');
+  nav.classList.add('tg-client-menu-compact');
+  const menuNames=['Palco Principal','Catálogo','Conteúdos Página','Agenda','Estatísticas','Suporte','Acesso','Sair'];
+  const colors=['green','green','green','blue','blue','green','amber','green'];
+  Array.from(nav.children).forEach((item,i)=>{
+   item.classList.remove('tg-button','tg-nav-button','tg-logout');
+   item.classList.add('tg-client-menu-button');item.dataset.tone=colors[i];
+   const picture=node('span','tg-client-menu-icon');picture.append(...item.childNodes);
+   item.append(picture,node('span','tg-client-menu-label',menuNames[i]));
+  });
+  nav.hidden=true;banner.after(nav);
+ }
  const statistics=el('event-view'),report=statistics?.querySelector('#ev-export'),historyShortcut=statistics?.querySelector('.kt-history-shortcut');
  const historyLink=historyShortcut?.querySelector('a[href="#historico"]'),reportActions=node('div','tg-report-actions');
  const reportAnchor=doc.createComment('Original report location');
@@ -725,8 +741,8 @@ export async function installTugamasterLayout(accountName,api){
  doc.addEventListener('kt-session-update',()=>queueMicrotask(draw));
  const timer=setInterval(draw,300);
  addEventListener('pagehide',e=>{if(!e.persisted){clearInterval(timer);watcher.disconnect();monthlyWatch.disconnect();extObserver.disconnect();sugObserver.disconnect();agendaObserver.disconnect();accessObserver.disconnect();}});
- const enable=name=>{enabled=true;moveMonthly(true);setupExternal(true);setupSuggestions(true);setupAgenda(true);setupContest(true);text(accountText,name);setupExtras(true);top.hidden=banner.hidden=footer.hidden=false;doc.documentElement.classList.add('tugamaster-v3');route();};
- installed={enable,disable:()=>{enabled=false;restoreTitleIcons();if(clientDemo){clientDemo.clients.hidden=true;clientDemo.resetClientDemo();}catalogVisible=false;moveMonthly(false);setupExternal(false);setupSuggestions(false);setupAgenda(false);setupContest(false);setupExtras(false);main.classList.remove('tg-catalog-route');top.hidden=banner.hidden=catNav.hidden=stage.hidden=cat.hidden=footer.hidden=true;doc.documentElement.classList.remove('tugamaster-v3');}};
+ const enable=name=>{enabled=true;moveMonthly(true);setupExternal(true);setupSuggestions(true);setupAgenda(true);setupContest(true);text(accountText,name);setupExtras(true);top.hidden=banner.hidden=footer.hidden=false;if(compactClientMenu)nav.hidden=false;doc.documentElement.classList.add('tugamaster-v3');route();};
+ installed={enable,disable:()=>{enabled=false;restoreTitleIcons();if(clientDemo){clientDemo.clients.hidden=true;clientDemo.resetClientDemo();}catalogVisible=false;moveMonthly(false);setupExternal(false);setupSuggestions(false);setupAgenda(false);setupContest(false);setupExtras(false);main.classList.remove('tg-catalog-route');top.hidden=banner.hidden=catNav.hidden=stage.hidden=cat.hidden=footer.hidden=true;if(compactClientMenu)nav.hidden=true;doc.documentElement.classList.remove('tugamaster-v3');}};
  enable(accountName);
 }
 export function clearTugamasterLayout(){installed?.disable();}
